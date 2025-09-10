@@ -3,6 +3,7 @@ import tseslint from '@typescript-eslint/eslint-plugin';
 import tsparser from '@typescript-eslint/parser';
 import react from 'eslint-plugin-react';
 import prettier from 'eslint-plugin-prettier';
+import globals from "globals";
 
 export default [
   js.configs.recommended,
@@ -14,6 +15,12 @@ export default [
         ecmaFeatures: {
           jsx: true,
         },
+      },
+            ecmaVersion: "latest",
+      sourceType: "module",
+      globals: {
+        ...globals.browser, // ✅ adds document, window, etc.
+        ...globals.node,    // (optional) adds Node.js globals
       },
     },
     plugins: {
