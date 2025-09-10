@@ -1,8 +1,38 @@
-.DS_Store
-node_modules
-.idea
-package-lock.json
-/build
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+dist-ssr/
+out/
+build/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.*.local
+.env.local
+
+# Editor directories and files
 .vscode/
+!.vscode/extensions.json # Keep extensions.json if you want to share recommended extensions
 .idea/
-vite.config.*s.*
+.DS_Store # macOS specific
+Thumbs.db # Windows specific
+
+# Test coverage
+coverage/
+
+# Miscellaneous
+*.local # Generic local files
