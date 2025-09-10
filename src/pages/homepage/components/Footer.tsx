@@ -1,6 +1,6 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import Icon from '../../../components/AppIcon';
+import React from "react";
+import { Link } from "react-router-dom";
+import Icon from "../../../components/AppIcon";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -12,8 +12,8 @@ const Footer = () => {
         { label: "Search Properties", path: "/property-listings" },
         { label: "Mortgage Calculator", path: "/mortgage-calculator" },
         { label: "Buyer\'s Guide", path: "/buyers-guide" },
-        { label: "Neighborhood Info", path: "/neighborhoods" }
-      ]
+        { label: "Neighborhood Info", path: "/neighborhoods" },
+      ],
     },
     {
       title: "For Sellers",
@@ -21,8 +21,8 @@ const Footer = () => {
         { label: "List Your Property", path: "/list-property" },
         { label: "Home Valuation", path: "/home-valuation" },
         { label: "Seller\'s Guide", path: "/sellers-guide" },
-        { label: "Market Reports", path: "/market-reports" }
-      ]
+        { label: "Market Reports", path: "/market-reports" },
+      ],
     },
     {
       title: "For Agents",
@@ -30,8 +30,8 @@ const Footer = () => {
         { label: "Agent Dashboard", path: "/agent-dashboard" },
         { label: "Join Our Team", path: "/join-team" },
         { label: "Agent Resources", path: "/agent-resources" },
-        { label: "Training Center", path: "/training" }
-      ]
+        { label: "Training Center", path: "/training" },
+      ],
     },
     {
       title: "Company",
@@ -39,16 +39,16 @@ const Footer = () => {
         { label: "About Us", path: "/about" },
         { label: "Contact", path: "/contact" },
         { label: "Careers", path: "/careers" },
-        { label: "Press", path: "/press" }
-      ]
-    }
+        { label: "Press", path: "/press" },
+      ],
+    },
   ];
 
   const socialLinks = [
     { name: "Facebook", icon: "Facebook", url: "https://facebook.com" },
     { name: "Twitter", icon: "Twitter", url: "https://twitter.com" },
     { name: "Instagram", icon: "Instagram", url: "https://instagram.com" },
-    { name: "LinkedIn", icon: "Linkedin", url: "https://linkedin.com" }
+    { name: "LinkedIn", icon: "Linkedin", url: "https://linkedin.com" },
   ];
 
   return (
@@ -63,13 +63,16 @@ const Footer = () => {
                 <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
                   <Icon name="Home" size={20} color="white" />
                 </div>
-                <span className="text-xl font-semibold font-heading">EstateHub</span>
+                <span className="text-xl font-semibold font-heading">
+                  EstateHub
+                </span>
               </div>
               <p className="text-secondary-300 mb-6 leading-relaxed">
-                Your trusted partner in real estate. We connect buyers, sellers, and agents 
-                to create successful property transactions across the country.
+                Your trusted partner in real estate. We connect buyers, sellers,
+                and agents to create successful property transactions across the
+                country.
               </p>
-              
+
               {/* Contact Info */}
               <div className="space-y-2 mb-6">
                 <div className="flex items-center space-x-2 text-secondary-300">
@@ -133,7 +136,8 @@ const Footer = () => {
             <div className="mb-4 lg:mb-0">
               <h3 className="text-lg font-semibold mb-2">Stay Updated</h3>
               <p className="text-secondary-300">
-                Get the latest property listings and market insights delivered to your inbox.
+                Get the latest property listings and market insights delivered
+                to your inbox.
               </p>
             </div>
             <div className="flex w-full lg:w-auto">
@@ -144,9 +148,7 @@ const Footer = () => {
                          rounded-l-md text-white placeholder-secondary-300
                          focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-200"
               />
-              <button
-                className="px-6 py-2 bg-primary text-white rounded-r-md font-medium hover:bg-primary-700 transition-all duration-200 ease-out micro-interaction"
-              >
+              <button className="px-6 py-2 bg-primary text-white rounded-r-md font-medium hover:bg-primary-700 transition-all duration-200 ease-out micro-interaction">
                 Subscribe
               </button>
             </div>
@@ -160,26 +162,26 @@ const Footer = () => {
               © {currentYear} EstateHub. All rights reserved.
             </div>
             <div className="flex flex-wrap items-center space-x-6 text-sm">
-              <Link 
-                to="/privacy" 
+              <Link
+                to="/privacy"
                 className="text-secondary-300 hover:text-white transition-colors duration-200"
               >
                 Privacy Policy
               </Link>
-              <Link 
-                to="/terms" 
+              <Link
+                to="/terms"
                 className="text-secondary-300 hover:text-white transition-colors duration-200"
               >
                 Terms of Service
               </Link>
-              <Link 
-                to="/cookies" 
+              <Link
+                to="/cookies"
                 className="text-secondary-300 hover:text-white transition-colors duration-200"
               >
                 Cookie Policy
               </Link>
-              <Link 
-                to="/accessibility" 
+              <Link
+                to="/accessibility"
                 className="text-secondary-300 hover:text-white transition-colors duration-200"
               >
                 Accessibility

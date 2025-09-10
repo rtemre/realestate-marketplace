@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import Icon from '../../../components/AppIcon';
+import React, { useState, useEffect, useRef } from "react";
+import Icon from "../../../components/AppIcon";
 
 const QuickStats = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -7,43 +7,43 @@ const QuickStats = () => {
     properties: 0,
     cities: 0,
     transactions: 0,
-    agents: 0
+    agents: 0,
   });
   const sectionRef = useRef(null);
 
   const stats = [
     {
-      key: 'properties',
-      label: 'Active Properties',
+      key: "properties",
+      label: "Active Properties",
       value: 15420,
-      icon: 'Building',
-      suffix: '+',
-      color: 'text-primary'
+      icon: "Building",
+      suffix: "+",
+      color: "text-primary",
     },
     {
-      key: 'cities',
-      label: 'Cities Covered',
+      key: "cities",
+      label: "Cities Covered",
       value: 250,
-      icon: 'MapPin',
-      suffix: '+',
-      color: 'text-accent'
+      icon: "MapPin",
+      suffix: "+",
+      color: "text-accent",
     },
     {
-      key: 'transactions',
-      label: 'Successful Sales',
+      key: "transactions",
+      label: "Successful Sales",
       value: 8750,
-      icon: 'TrendingUp',
-      suffix: '+',
-      color: 'text-success'
+      icon: "TrendingUp",
+      suffix: "+",
+      color: "text-success",
     },
     {
-      key: 'agents',
-      label: 'Expert Agents',
+      key: "agents",
+      label: "Expert Agents",
       value: 1200,
-      icon: 'Users',
-      suffix: '+',
-      color: 'text-warning'
-    }
+      icon: "Users",
+      suffix: "+",
+      color: "text-warning",
+    },
   ];
 
   useEffect(() => {
@@ -75,11 +75,14 @@ const QuickStats = () => {
 
       const timer = setInterval(() => {
         currentStep++;
-        const currentValue = Math.min(Math.floor(increment * currentStep), stat.value);
-        
-        setAnimatedValues(prev => ({
+        const currentValue = Math.min(
+          Math.floor(increment * currentStep),
+          stat.value
+        );
+
+        setAnimatedValues((prev) => ({
           ...prev,
-          [stat.key]: currentValue
+          [stat.key]: currentValue,
         }));
 
         if (currentStep >= steps) {
@@ -102,7 +105,8 @@ const QuickStats = () => {
             Trusted by Thousands
           </h2>
           <p className="text-lg text-text-secondary max-w-2xl mx-auto">
-            Join our growing community of satisfied buyers, sellers, and agents who have found success through our platform
+            Join our growing community of satisfied buyers, sellers, and agents
+            who have found success through our platform
           </p>
         </div>
 
@@ -115,15 +119,19 @@ const QuickStats = () => {
                        hover:shadow-elevation-2 transition-all duration-300 ease-out micro-interaction"
             >
               {/* Icon */}
-              <div className={`w-16 h-16 mx-auto mb-4 rounded-full bg-opacity-10 flex items-center justify-center
-                             ${stat.color === 'text-primary' ? 'bg-primary' :
-                               stat.color === 'text-accent' ? 'bg-accent' :
-                               stat.color === 'text-success'? 'bg-success' : 'bg-warning'}`}>
-                <Icon 
-                  name={stat.icon} 
-                  size={32} 
-                  className={stat.color}
-                />
+              <div
+                className={`w-16 h-16 mx-auto mb-4 rounded-full bg-opacity-10 flex items-center justify-center
+                             ${
+                               stat.color === "text-primary"
+                                 ? "bg-primary"
+                                 : stat.color === "text-accent"
+                                   ? "bg-accent"
+                                   : stat.color === "text-success"
+                                     ? "bg-success"
+                                     : "bg-warning"
+                             }`}
+              >
+                <Icon name={stat.icon} size={32} className={stat.color} />
               </div>
 
               {/* Animated Number */}
@@ -131,15 +139,15 @@ const QuickStats = () => {
                 <span className="text-3xl lg:text-4xl font-bold text-text-primary font-data">
                   {formatNumber(animatedValues[stat.key])}
                 </span>
-                <span className={`text-2xl lg:text-3xl font-bold ${stat.color}`}>
+                <span
+                  className={`text-2xl lg:text-3xl font-bold ${stat.color}`}
+                >
                   {stat.suffix}
                 </span>
               </div>
 
               {/* Label */}
-              <p className="text-text-secondary font-medium">
-                {stat.label}
-              </p>
+              <p className="text-text-secondary font-medium">{stat.label}</p>
             </div>
           ))}
         </div>
@@ -152,8 +160,12 @@ const QuickStats = () => {
                 <Icon name="Shield" size={24} className="text-success" />
               </div>
               <div className="text-left">
-                <p className="font-semibold text-text-primary">Verified Listings</p>
-                <p className="text-sm text-text-secondary">All properties verified</p>
+                <p className="font-semibold text-text-primary">
+                  Verified Listings
+                </p>
+                <p className="text-sm text-text-secondary">
+                  All properties verified
+                </p>
               </div>
             </div>
 
@@ -163,7 +175,9 @@ const QuickStats = () => {
               </div>
               <div className="text-left">
                 <p className="font-semibold text-text-primary">24/7 Support</p>
-                <p className="text-sm text-text-secondary">Always here to help</p>
+                <p className="text-sm text-text-secondary">
+                  Always here to help
+                </p>
               </div>
             </div>
 
@@ -173,7 +187,9 @@ const QuickStats = () => {
               </div>
               <div className="text-left">
                 <p className="font-semibold text-text-primary">Award Winning</p>
-                <p className="text-sm text-text-secondary">Industry recognized</p>
+                <p className="text-sm text-text-secondary">
+                  Industry recognized
+                </p>
               </div>
             </div>
           </div>

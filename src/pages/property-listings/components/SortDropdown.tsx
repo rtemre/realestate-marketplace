@@ -1,17 +1,17 @@
-import React, { useState, useRef, useEffect } from 'react';
-import Icon from '../../../components/AppIcon';
+import React, { useState, useRef, useEffect } from "react";
+import Icon from "../../../components/AppIcon";
 
 const SortDropdown = ({ value, onChange }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
   const sortOptions = [
-    { value: 'relevance', label: 'Best Match', icon: 'Star' },
-    { value: 'price-low', label: 'Price: Low to High', icon: 'TrendingUp' },
-    { value: 'price-high', label: 'Price: High to Low', icon: 'TrendingDown' },
-    { value: 'newest', label: 'Newest First', icon: 'Clock' },
-    { value: 'oldest', label: 'Oldest First', icon: 'History' },
-    { value: 'size', label: 'Largest First', icon: 'Maximize' }
+    { value: "relevance", label: "Best Match", icon: "Star" },
+    { value: "price-low", label: "Price: Low to High", icon: "TrendingUp" },
+    { value: "price-high", label: "Price: High to Low", icon: "TrendingDown" },
+    { value: "newest", label: "Newest First", icon: "Clock" },
+    { value: "oldest", label: "Oldest First", icon: "History" },
+    { value: "size", label: "Largest First", icon: "Maximize" },
   ];
 
   useEffect(() => {
@@ -22,19 +22,19 @@ const SortDropdown = ({ value, onChange }) => {
     };
 
     const handleEscape = (event) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         setIsOpen(false);
       }
     };
 
     if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-      document.addEventListener('keydown', handleEscape);
+      document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("keydown", handleEscape);
     }
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleEscape);
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
     };
   }, [isOpen]);
 
@@ -43,7 +43,8 @@ const SortDropdown = ({ value, onChange }) => {
     setIsOpen(false);
   };
 
-  const selectedOption = sortOptions.find(option => option.value === value) || sortOptions[0];
+  const selectedOption =
+    sortOptions.find((option) => option.value === value) || sortOptions[0];
 
   return (
     <div className="relative" ref={dropdownRef}>
@@ -56,20 +57,26 @@ const SortDropdown = ({ value, onChange }) => {
         aria-expanded={isOpen}
         aria-haspopup="true"
       >
-        <Icon name={selectedOption.icon} size={16} className="text-text-secondary" />
+        <Icon
+          name={selectedOption.icon}
+          size={16}
+          className="text-text-secondary"
+        />
         <span>Sort: {selectedOption.label}</span>
-        <Icon 
-          name="ChevronDown" 
-          size={16} 
+        <Icon
+          name="ChevronDown"
+          size={16}
           className={`text-text-secondary transition-transform duration-200 ${
-            isOpen ? 'rotate-180' : ''
+            isOpen ? "rotate-180" : ""
           }`}
         />
       </button>
 
       {isOpen && (
-        <div className="absolute top-full mt-1 right-0 w-56 bg-surface rounded-md 
-                      shadow-elevation-3 border border-border z-dropdown">
+        <div
+          className="absolute top-full mt-1 right-0 w-56 bg-surface rounded-md 
+                      shadow-elevation-3 border border-border z-dropdown"
+        >
           <div className="py-1">
             {sortOptions.map((option) => (
               <button
@@ -77,14 +84,19 @@ const SortDropdown = ({ value, onChange }) => {
                 onClick={() => handleSelect(option.value)}
                 className={`w-full flex items-center space-x-3 px-4 py-2 text-sm text-left
                            transition-colors duration-200 ${
-                  option.value === value
-                    ? 'bg-primary-100 text-primary' :'text-text-secondary hover:text-text-primary hover:bg-secondary-100'
-                }`}
+                             option.value === value
+                               ? "bg-primary-100 text-primary"
+                               : "text-text-secondary hover:text-text-primary hover:bg-secondary-100"
+                           }`}
               >
-                <Icon 
-                  name={option.icon} 
-                  size={16} 
-                  className={option.value === value ? 'text-primary' : 'text-text-secondary'}
+                <Icon
+                  name={option.icon}
+                  size={16}
+                  className={
+                    option.value === value
+                      ? "text-primary"
+                      : "text-text-secondary"
+                  }
                 />
                 <span className="flex-1">{option.label}</span>
                 {option.value === value && (

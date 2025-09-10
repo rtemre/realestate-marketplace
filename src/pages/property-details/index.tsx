@@ -1,29 +1,29 @@
 // src/pages/property-details/index.tsx
-import React, { useState, useEffect } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
-import Header from '../../components/ui/Header';
-import Icon from '../../components/AppIcon';
-import Image from '../../components/AppImage';
+import React, { useState, useEffect } from "react";
+import { useSearchParams, Link } from "react-router-dom";
+import Header from "../../components/ui/Header";
+import Icon from "../../components/AppIcon";
+import Image from "../../components/AppImage";
 
 // Import components
-import ImageGallery from './components/ImageGallery';
-import PropertyOverview from './components/PropertyOverview';
-import PropertyTabs from './components/PropertyTabs';
-import MortgageCalculator from './components/MortgageCalculator';
-import ContactForm from './components/ContactForm';
-import SimilarProperties from './components/SimilarProperties';
-import LoadingState from './components/LoadingState';
+import ImageGallery from "./components/ImageGallery";
+import PropertyOverview from "./components/PropertyOverview";
+import PropertyTabs from "./components/PropertyTabs";
+import MortgageCalculator from "./components/MortgageCalculator";
+import ContactForm from "./components/ContactForm";
+import SimilarProperties from "./components/SimilarProperties";
+import LoadingState from "./components/LoadingState";
 
 const PropertyDetails = () => {
   const [searchParams] = useSearchParams();
   const [property, setProperty] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isSaved, setIsSaved] = useState(false);
-  const [activeTab, setActiveTab] = useState('description');
+  const [activeTab, setActiveTab] = useState("description");
   const [showMortgageCalculator, setShowMortgageCalculator] = useState(false);
   const [showContactForm, setShowContactForm] = useState(false);
 
-  const propertyId = searchParams.get('id');
+  const propertyId = searchParams.get("id");
 
   // Mock property data - in real app this would come from API
   const mockProperty = {
@@ -44,7 +44,7 @@ const PropertyDetails = () => {
       "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
       "https://images.pexels.com/photos/2121121/pexels-photo-2121121.jpeg?auto=compress&cs=tinysrgb&w=800",
       "https://images.pixabay.com/photo/2016/12/30/07/59/kitchen-1940174_1280.jpg?auto=compress&cs=tinysrgb&w=800",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop"
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop",
     ],
     agent: {
       name: "Sarah Johnson",
@@ -53,9 +53,9 @@ const PropertyDetails = () => {
       avatar: "https://randomuser.me/api/portraits/women/32.jpg",
       rating: 4.8,
       reviewsCount: 127,
-      bio: "Sarah is a dedicated real estate professional with over 10 years of experience in the downtown market. She specializes in luxury apartments and condominiums."
+      bio: "Sarah is a dedicated real estate professional with over 10 years of experience in the downtown market. She specializes in luxury apartments and condominiums.",
     },
-    coordinates: { lat: 40.7128, lng: -74.0060 },
+    coordinates: { lat: 40.7128, lng: -74.006 },
     daysOnMarket: 15,
     mls: "MLS-2024-001234",
     description: `Beautiful modern apartment in the heart of downtown with stunning city views and premium amenities. This spacious 2-bedroom, 2-bathroom unit features floor-to-ceiling windows, hardwood floors, and a gourmet kitchen with stainless steel appliances.
@@ -65,7 +65,7 @@ The open floor plan creates a seamless flow between the living, dining, and kitc
 Building amenities include a fitness center, rooftop pool, 24-hour concierge service, and valet parking. Located within walking distance of restaurants, shopping, and public transportation with easy access to major highways.`,
     amenities: [
       "24-Hour Concierge",
-      "Fitness Center", 
+      "Fitness Center",
       "Rooftop Pool",
       "Valet Parking",
       "Pet Friendly",
@@ -73,27 +73,27 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
       "Balcony",
       "Central Air",
       "Hardwood Floors",
-      "Stainless Steel Appliances"
+      "Stainless Steel Appliances",
     ],
     schools: [
       {
         name: "Downtown Elementary School",
         type: "Elementary",
         rating: 8,
-        distance: "0.3 miles"
+        distance: "0.3 miles",
       },
       {
-        name: "Central Middle School", 
+        name: "Central Middle School",
         type: "Middle School",
         rating: 7,
-        distance: "0.5 miles"
+        distance: "0.5 miles",
       },
       {
         name: "Metropolitan High School",
         type: "High School",
         rating: 9,
-        distance: "0.7 miles"
-      }
+        distance: "0.7 miles",
+      },
     ],
     neighborhood: {
       walkScore: 92,
@@ -101,18 +101,22 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
       bikeScore: 78,
       nearbyPlaces: [
         { name: "Central Park", type: "Park", distance: "0.2 miles" },
-        { name: "Downtown Shopping Center", type: "Shopping", distance: "0.1 miles" },
+        {
+          name: "Downtown Shopping Center",
+          type: "Shopping",
+          distance: "0.1 miles",
+        },
         { name: "Metro Station", type: "Transit", distance: "0.3 miles" },
-        { name: "Whole Foods Market", type: "Grocery", distance: "0.4 miles" }
-      ]
+        { name: "Whole Foods Market", type: "Grocery", distance: "0.4 miles" },
+      ],
     },
     propertyHistory: [
       { date: "2024-01-15", event: "Listed for Sale", price: 450000 },
       { date: "2023-12-01", event: "Price Reduction", price: 465000 },
-      { date: "2023-10-20", event: "Listed for Sale", price: 475000 }
+      { date: "2023-10-20", event: "Listed for Sale", price: 475000 },
     ],
     virtualTour: "https://example.com/virtual-tour",
-    video: "https://example.com/property-video"
+    video: "https://example.com/property-video",
   };
 
   const similarProperties = [
@@ -124,7 +128,9 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
       bedrooms: 4,
       bathrooms: 3,
       sqft: 2800,
-      images: ["https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=800"]
+      images: [
+        "https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=800",
+      ],
     },
     {
       id: 3,
@@ -134,7 +140,9 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
       bedrooms: 1,
       bathrooms: 1,
       sqft: 650,
-      images: ["https://images.pixabay.com/photo/2016/11/18/17/20/living-room-1835923_1280.jpg?auto=compress&cs=tinysrgb&w=800"]
+      images: [
+        "https://images.pixabay.com/photo/2016/11/18/17/20/living-room-1835923_1280.jpg?auto=compress&cs=tinysrgb&w=800",
+      ],
     },
     {
       id: 4,
@@ -144,8 +152,10 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
       bedrooms: 3,
       bathrooms: 2,
       sqft: 1800,
-      images: ["https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&h=600&fit=crop"]
-    }
+      images: [
+        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&h=600&fit=crop",
+      ],
+    },
   ];
 
   useEffect(() => {
@@ -174,7 +184,7 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
       navigator.share({
         title: property?.title,
         text: `Check out this property: ${property?.title}`,
-        url: window.location.href
+        url: window.location.href,
       });
     } else {
       // Fallback to copy to clipboard
@@ -184,9 +194,9 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
 
   const getBreadcrumbs = () => {
     const breadcrumbs = [
-      { label: 'Home', path: '/homepage' },
-      { label: 'Properties', path: '/property-listings' },
-      { label: property?.title || 'Property Details', path: null }
+      { label: "Home", path: "/homepage" },
+      { label: "Properties", path: "/property-listings" },
+      { label: property?.title || "Property Details", path: null },
     ];
     return breadcrumbs;
   };
@@ -207,12 +217,17 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
         <main className="pt-16 lg:pt-18">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div className="text-center">
-              <Icon name="Home" size={64} className="text-secondary mx-auto mb-4" />
+              <Icon
+                name="Home"
+                size={64}
+                className="text-secondary mx-auto mb-4"
+              />
               <h1 className="text-2xl font-bold text-text-primary mb-2">
                 Property Not Found
               </h1>
               <p className="text-text-secondary mb-6">
-                The property you're looking for doesn't exist or has been removed.
+                The property you're looking for doesn't exist or has been
+                removed.
               </p>
               <Link
                 to="/property-listings"
@@ -231,7 +246,7 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      
+
       <main className="pt-16 lg:pt-18">
         {/* Breadcrumb */}
         <div className="bg-surface border-b border-border">
@@ -240,7 +255,11 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
               {getBreadcrumbs().map((crumb, index) => (
                 <React.Fragment key={index}>
                   {index > 0 && (
-                    <Icon name="ChevronRight" size={14} className="text-text-secondary" />
+                    <Icon
+                      name="ChevronRight"
+                      size={14}
+                      className="text-text-secondary"
+                    />
                   )}
                   {crumb.path ? (
                     <Link
@@ -250,7 +269,9 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span className="text-text-primary font-medium truncate">{crumb.label}</span>
+                    <span className="text-text-primary font-medium truncate">
+                      {crumb.label}
+                    </span>
                   )}
                 </React.Fragment>
               ))}
@@ -265,11 +286,16 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
               <button
                 onClick={handleSave}
                 className={`p-2 rounded-md transition-all duration-200 ${
-                  isSaved 
-                    ? 'bg-error text-white' :'bg-secondary-100 text-text-secondary hover:bg-error hover:text-white'
+                  isSaved
+                    ? "bg-error text-white"
+                    : "bg-secondary-100 text-text-secondary hover:bg-error hover:text-white"
                 }`}
               >
-                <Icon name="Heart" size={18} fill={isSaved ? "currentColor" : "none"} />
+                <Icon
+                  name="Heart"
+                  size={18}
+                  fill={isSaved ? "currentColor" : "none"}
+                />
               </button>
               <button
                 onClick={handleShare}
@@ -298,7 +324,7 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
             {/* Left Column - Main Content */}
             <div className="lg:col-span-2 space-y-6">
               {/* Image Gallery */}
-              <ImageGallery 
+              <ImageGallery
                 images={property.images}
                 title={property.title}
                 virtualTour={property.virtualTour}
@@ -306,7 +332,7 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
               />
 
               {/* Property Overview */}
-              <PropertyOverview 
+              <PropertyOverview
                 property={property}
                 isSaved={isSaved}
                 onSave={handleSave}
@@ -315,7 +341,7 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
               />
 
               {/* Property Tabs */}
-              <PropertyTabs 
+              <PropertyTabs
                 property={property}
                 activeTab={activeTab}
                 onTabChange={setActiveTab}
@@ -326,34 +352,38 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
             <div className="space-y-6">
               {/* Mortgage Calculator */}
               <div className="hidden lg:block">
-                <MortgageCalculator 
-                  propertyPrice={property.price}
-                />
+                <MortgageCalculator propertyPrice={property.price} />
               </div>
 
               {/* Mobile Mortgage Calculator Toggle */}
               <div className="lg:hidden">
                 <button
-                  onClick={() => setShowMortgageCalculator(!showMortgageCalculator)}
+                  onClick={() =>
+                    setShowMortgageCalculator(!showMortgageCalculator)
+                  }
                   className="w-full flex items-center justify-between p-4 bg-surface border border-border rounded-lg hover:shadow-elevation-2 transition-all duration-200"
                 >
                   <div className="flex items-center space-x-3">
-                    <Icon name="Calculator" size={20} className="text-primary" />
-                    <span className="font-medium text-text-primary">Mortgage Calculator</span>
+                    <Icon
+                      name="Calculator"
+                      size={20}
+                      className="text-primary"
+                    />
+                    <span className="font-medium text-text-primary">
+                      Mortgage Calculator
+                    </span>
                   </div>
-                  <Icon 
-                    name="ChevronDown" 
-                    size={16} 
+                  <Icon
+                    name="ChevronDown"
+                    size={16}
                     className={`text-text-secondary transition-transform duration-200 ${
-                      showMortgageCalculator ? 'rotate-180' : ''
-                    }`} 
+                      showMortgageCalculator ? "rotate-180" : ""
+                    }`}
                   />
                 </button>
                 {showMortgageCalculator && (
                   <div className="mt-4">
-                    <MortgageCalculator 
-                      propertyPrice={property.price}
-                    />
+                    <MortgageCalculator propertyPrice={property.price} />
                   </div>
                 )}
               </div>
@@ -367,7 +397,9 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
                     className="w-16 h-16 rounded-full object-cover"
                   />
                   <div className="flex-1">
-                    <h3 className="font-semibold text-text-primary">{property.agent.name}</h3>
+                    <h3 className="font-semibold text-text-primary">
+                      {property.agent.name}
+                    </h3>
                     <div className="flex items-center space-x-1 mb-1">
                       <div className="flex items-center">
                         {[...Array(5)].map((_, i) => (
@@ -375,21 +407,26 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
                             key={i}
                             name="Star"
                             size={14}
-                            className={i < Math.floor(property.agent.rating) ? 'text-warning fill-current' : 'text-secondary-300'}
+                            className={
+                              i < Math.floor(property.agent.rating)
+                                ? "text-warning fill-current"
+                                : "text-secondary-300"
+                            }
                           />
                         ))}
                       </div>
                       <span className="text-sm text-text-secondary">
-                        {property.agent.rating} ({property.agent.reviewsCount} reviews)
+                        {property.agent.rating} ({property.agent.reviewsCount}{" "}
+                        reviews)
                       </span>
                     </div>
                   </div>
                 </div>
-                
+
                 <p className="text-sm text-text-secondary mb-4">
                   {property.agent.bio}
                 </p>
-                
+
                 <div className="space-y-3">
                   <button
                     onClick={() => setShowContactForm(true)}
@@ -398,7 +435,7 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
                     <Icon name="MessageCircle" size={16} />
                     <span>Send Message</span>
                   </button>
-                  
+
                   <div className="grid grid-cols-2 gap-2">
                     <button className="flex items-center justify-center space-x-2 bg-accent-100 text-accent-600 py-2 rounded-md hover:bg-accent hover:text-white transition-all duration-200">
                       <Icon name="Phone" size={16} />

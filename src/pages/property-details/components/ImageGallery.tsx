@@ -1,7 +1,7 @@
 // src/pages/property-details/components/ImageGallery.tsx
-import React, { useState, useEffect, useRef } from 'react';
-import Icon from '../../../components/AppIcon';
-import Image from '../../../components/AppImage';
+import React, { useState, useEffect, useRef } from "react";
+import Icon from "../../../components/AppIcon";
+import Image from "../../../components/AppImage";
 
 const ImageGallery = ({ images = [], title, virtualTour, video }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -13,28 +13,24 @@ const ImageGallery = ({ images = [], title, virtualTour, video }) => {
   const minSwipeDistance = 50;
 
   const handlePrevious = () => {
-    setCurrentImageIndex(prev => 
-      prev === 0 ? images.length - 1 : prev - 1
-    );
+    setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   };
 
   const handleNext = () => {
-    setCurrentImageIndex(prev => 
-      prev === images.length - 1 ? 0 : prev + 1
-    );
+    setCurrentImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
   };
 
   const handleThumbnailClick = (index) => {
     setCurrentImageIndex(index);
-    
+
     // Scroll thumbnail into view
     if (thumbnailsRef.current) {
       const thumbnail = thumbnailsRef.current.children[index];
       if (thumbnail) {
         thumbnail.scrollIntoView({
-          behavior: 'smooth',
-          block: 'nearest',
-          inline: 'center'
+          behavior: "smooth",
+          block: "nearest",
+          inline: "center",
         });
       }
     }
@@ -42,9 +38,9 @@ const ImageGallery = ({ images = [], title, virtualTour, video }) => {
 
   const handleKeyDown = (e) => {
     if (isFullscreen) {
-      if (e.key === 'ArrowLeft') handlePrevious();
-      if (e.key === 'ArrowRight') handleNext();
-      if (e.key === 'Escape') setIsFullscreen(false);
+      if (e.key === "ArrowLeft") handlePrevious();
+      if (e.key === "ArrowRight") handleNext();
+      if (e.key === "Escape") setIsFullscreen(false);
     }
   };
 
@@ -59,7 +55,7 @@ const ImageGallery = ({ images = [], title, virtualTour, video }) => {
 
   const handleTouchEnd = () => {
     if (!touchStart || !touchEnd) return;
-    
+
     const distance = touchStart - touchEnd;
     const isLeftSwipe = distance > minSwipeDistance;
     const isRightSwipe = distance < -minSwipeDistance;
@@ -69,19 +65,19 @@ const ImageGallery = ({ images = [], title, virtualTour, video }) => {
   };
 
   useEffect(() => {
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isFullscreen]);
 
   useEffect(() => {
     if (isFullscreen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     }
-    
+
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     };
   }, [isFullscreen]);
 
@@ -89,7 +85,11 @@ const ImageGallery = ({ images = [], title, virtualTour, video }) => {
     return (
       <div className="w-full h-64 md:h-96 bg-secondary-100 rounded-lg flex items-center justify-center">
         <div className="text-center">
-          <Icon name="ImageOff" size={48} className="text-secondary mx-auto mb-2" />
+          <Icon
+            name="ImageOff"
+            size={48}
+            className="text-secondary mx-auto mb-2"
+          />
           <p className="text-text-secondary">No images available</p>
         </div>
       </div>
@@ -108,7 +108,7 @@ const ImageGallery = ({ images = [], title, virtualTour, video }) => {
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
         />
-        
+
         {/* Navigation Arrows */}
         {images.length > 1 && (
           <>
@@ -138,24 +138,24 @@ const ImageGallery = ({ images = [], title, virtualTour, video }) => {
         <div className="absolute bottom-4 right-4 flex items-center space-x-2">
           {virtualTour && (
             <button
-              onClick={() => window.open(virtualTour, '_blank')}
+              onClick={() => window.open(virtualTour, "_blank")}
               className="flex items-center space-x-2 bg-surface/90 hover:bg-surface px-3 py-2 rounded-md text-sm font-medium transition-all duration-200"
             >
               <Icon name="Camera" size={16} />
               <span className="hidden sm:inline">Virtual Tour</span>
             </button>
           )}
-          
+
           {video && (
             <button
-              onClick={() => window.open(video, '_blank')}
+              onClick={() => window.open(video, "_blank")}
               className="flex items-center space-x-2 bg-surface/90 hover:bg-surface px-3 py-2 rounded-md text-sm font-medium transition-all duration-200"
             >
               <Icon name="Play" size={16} />
               <span className="hidden sm:inline">Video</span>
             </button>
           )}
-          
+
           <button
             onClick={() => setIsFullscreen(true)}
             className="flex items-center space-x-2 bg-surface/90 hover:bg-surface px-3 py-2 rounded-md text-sm font-medium transition-all duration-200"
@@ -170,7 +170,7 @@ const ImageGallery = ({ images = [], title, virtualTour, video }) => {
       {/* Thumbnail Navigation */}
       {images.length > 1 && (
         <div className="relative">
-          <div 
+          <div
             ref={thumbnailsRef}
             className="flex space-x-2 overflow-x-auto pb-2 no-scrollbar"
           >
@@ -180,8 +180,8 @@ const ImageGallery = ({ images = [], title, virtualTour, video }) => {
                 onClick={() => handleThumbnailClick(index)}
                 className={`flex-shrink-0 w-20 h-20 md:w-24 md:h-24 rounded-md overflow-hidden transition-all duration-200 ${
                   index === currentImageIndex
-                    ? 'ring-2 ring-primary shadow-elevation-2'
-                    : 'hover:shadow-elevation-1'
+                    ? "ring-2 ring-primary shadow-elevation-2"
+                    : "hover:shadow-elevation-1"
                 }`}
               >
                 <Image
@@ -207,7 +207,7 @@ const ImageGallery = ({ images = [], title, virtualTour, video }) => {
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
             />
-            
+
             {/* Close Button */}
             <button
               onClick={() => setIsFullscreen(false)}
@@ -216,7 +216,7 @@ const ImageGallery = ({ images = [], title, virtualTour, video }) => {
             >
               <Icon name="X" size={24} />
             </button>
-            
+
             {/* Navigation */}
             {images.length > 1 && (
               <>
@@ -236,7 +236,7 @@ const ImageGallery = ({ images = [], title, virtualTour, video }) => {
                 </button>
               </>
             )}
-            
+
             {/* Image Counter */}
             <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 bg-black/50 text-white px-4 py-2 rounded-md text-sm">
               {currentImageIndex + 1} / {images.length}

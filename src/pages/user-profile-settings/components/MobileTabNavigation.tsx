@@ -1,37 +1,41 @@
 // src/pages/user-profile-settings/components/MobileTabNavigation.tsx
-import React, { useRef, useEffect } from 'react';
-import Icon from '../../../components/AppIcon';
+import React, { useRef, useEffect } from "react";
+import Icon from "../../../components/AppIcon";
 
-const MobileTabNavigation = ({ 
-  tabs, 
-  activeTab, 
-  onTabChange, 
-  isMenuOpen, 
-  onMenuToggle 
+const MobileTabNavigation = ({
+  tabs,
+  activeTab,
+  onTabChange,
+  isMenuOpen,
+  onMenuToggle,
 }) => {
-  const activeTabData = tabs.find(tab => tab.id === activeTab);
+  const activeTabData = tabs.find((tab) => tab.id === activeTab);
   const menuRef = useRef(null);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (menuRef.current && !menuRef.current.contains(event.target) && isMenuOpen) {
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(event.target) &&
+        isMenuOpen
+      ) {
         onMenuToggle();
       }
     };
 
     if (isMenuOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-      document.addEventListener('touchstart', handleClickOutside);
+      document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("touchstart", handleClickOutside);
       // Prevent body scroll when menu is open
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     }
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('touchstart', handleClickOutside);
-      document.body.style.overflow = 'unset';
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
+      document.body.style.overflow = "unset";
     };
   }, [isMenuOpen, onMenuToggle]);
 
@@ -47,21 +51,21 @@ const MobileTabNavigation = ({
           aria-label={`Current tab: ${activeTabData?.label}. Click to open menu.`}
         >
           <div className="flex items-center space-x-3">
-            <Icon 
-              name={activeTabData?.icon} 
-              size={20} 
-              className="text-primary" 
+            <Icon
+              name={activeTabData?.icon}
+              size={20}
+              className="text-primary"
             />
             <span className="font-medium text-text-primary">
               {activeTabData?.label}
             </span>
           </div>
-          <Icon 
-            name="ChevronDown" 
-            size={20} 
+          <Icon
+            name="ChevronDown"
+            size={20}
             className={`text-text-secondary transition-transform duration-200 ${
-              isMenuOpen ? 'rotate-180' : ''
-            }`} 
+              isMenuOpen ? "rotate-180" : ""
+            }`}
           />
         </button>
 
@@ -75,14 +79,17 @@ const MobileTabNavigation = ({
                   onClick={() => onTabChange(tab.id)}
                   className={`w-full flex items-center space-x-3 px-4 py-3 text-left transition-colors duration-200 focus:outline-none focus:bg-secondary-100 ${
                     activeTab === tab.id
-                      ? 'bg-primary-100 text-primary border-r-2 border-primary' :'text-text-secondary hover:text-text-primary hover:bg-secondary-100'
+                      ? "bg-primary-100 text-primary border-r-2 border-primary"
+                      : "text-text-secondary hover:text-text-primary hover:bg-secondary-100"
                   }`}
-                  aria-current={activeTab === tab.id ? 'page' : undefined}
+                  aria-current={activeTab === tab.id ? "page" : undefined}
                 >
-                  <Icon 
-                    name={tab.icon} 
-                    size={18} 
-                    className={activeTab === tab.id ? 'text-primary' : 'text-current'} 
+                  <Icon
+                    name={tab.icon}
+                    size={18}
+                    className={
+                      activeTab === tab.id ? "text-primary" : "text-current"
+                    }
                   />
                   <span className="font-medium">{tab.label}</span>
                 </button>
@@ -91,10 +98,10 @@ const MobileTabNavigation = ({
           </div>
         )}
       </div>
-      
+
       {/* Overlay for mobile menu */}
       {isMenuOpen && (
-        <div 
+        <div
           className="fixed inset-0 bg-black bg-opacity-25 z-modal lg:hidden"
           onClick={onMenuToggle}
           aria-hidden="true"

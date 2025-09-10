@@ -1,8 +1,8 @@
 // src/pages/property-details/components/SimilarProperties.tsx
-import React, { useState, useRef } from 'react';
-import { Link } from 'react-router-dom';
-import Icon from '../../../components/AppIcon';
-import Image from '../../../components/AppImage';
+import React, { useState, useRef } from "react";
+import { Link } from "react-router-dom";
+import Icon from "../../../components/AppIcon";
+import Image from "../../../components/AppImage";
 
 const SimilarProperties = ({ properties = [] }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -16,33 +16,36 @@ const SimilarProperties = ({ properties = [] }) => {
       "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop",
       "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop",
       "https://images.pixabay.com/photo/2017/04/10/22/28/residence-2219972_1280.jpg",
-      "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&h=600&fit=crop"
+      "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&h=600&fit=crop",
     ];
 
     // Check if property has outdated images
-    const hasOutdatedImages = property?.images?.some(img => 
-      !img?.includes('w=800') || 
-      img?.includes('very-old-image-url') ||
-      img?.includes('outdated-photo')
+    const hasOutdatedImages = property?.images?.some(
+      (img) =>
+        !img?.includes("w=800") ||
+        img?.includes("very-old-image-url") ||
+        img?.includes("outdated-photo")
     );
 
     return {
       ...property,
-      images: hasOutdatedImages ? updatedImages : (property?.images || updatedImages)
+      images: hasOutdatedImages
+        ? updatedImages
+        : property?.images || updatedImages,
     };
   };
 
   const formatPrice = (price) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(price);
   };
 
   const formatNumber = (num) => {
-    return new Intl.NumberFormat('en-US').format(num);
+    return new Intl.NumberFormat("en-US").format(num);
   };
 
   const scrollToIndex = (index) => {
@@ -50,18 +53,19 @@ const SimilarProperties = ({ properties = [] }) => {
       const cardWidth = containerRef.current.children[0]?.offsetWidth || 0;
       const gap = 16; // gap-4 = 1rem = 16px
       const scrollPosition = index * (cardWidth + gap);
-      
+
       containerRef.current.scrollTo({
         left: scrollPosition,
-        behavior: 'smooth'
+        behavior: "smooth",
       });
-      
+
       setCurrentIndex(index);
     }
   };
 
   const handlePrevious = () => {
-    const newIndex = currentIndex > 0 ? currentIndex - 1 : Math.max(0, properties?.length - 3);
+    const newIndex =
+      currentIndex > 0 ? currentIndex - 1 : Math.max(0, properties?.length - 3);
     scrollToIndex(newIndex);
   };
 
@@ -90,10 +94,12 @@ const SimilarProperties = ({ properties = [] }) => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-text-primary">Similar Properties</h2>
+          <h2 className="text-2xl font-bold text-text-primary">
+            Similar Properties
+          </h2>
           <p className="text-text-secondary">Properties you might also like</p>
         </div>
-        
+
         {/* Desktop Navigation */}
         {properties?.length > 3 && (
           <div className="hidden md:flex items-center space-x-2">
@@ -117,10 +123,10 @@ const SimilarProperties = ({ properties = [] }) => {
 
       {/* Properties Carousel */}
       <div className="relative">
-        <div 
+        <div
           ref={containerRef}
           className="flex space-x-4 overflow-x-auto pb-4 no-scrollbar"
-          style={{ scrollSnapType: 'x mandatory' }}
+          style={{ scrollSnapType: "x mandatory" }}
         >
           {properties?.map((property) => {
             const updatedProperty = updatePropertyImages(property);
@@ -129,7 +135,7 @@ const SimilarProperties = ({ properties = [] }) => {
                 key={property?.id}
                 to={`/property-details?id=${property?.id}`}
                 className="flex-shrink-0 w-80 md:w-96 group"
-                style={{ scrollSnapAlign: 'start' }}
+                style={{ scrollSnapAlign: "start" }}
               >
                 <div className="card hover:shadow-elevation-3 transition-all duration-200 overflow-hidden">
                   {/* Property Image */}
@@ -139,7 +145,7 @@ const SimilarProperties = ({ properties = [] }) => {
                       alt={property?.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
-                    
+
                     {/* Quick Actions */}
                     <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                       <button
@@ -166,11 +172,11 @@ const SimilarProperties = ({ properties = [] }) => {
                         {formatPrice(property?.price)}
                       </p>
                     </div>
-                    
+
                     <p className="text-text-secondary text-sm mb-3 line-clamp-1">
                       {property?.address}
                     </p>
-                    
+
                     {/* Property Features */}
                     <div className="flex items-center space-x-4 text-sm text-text-secondary">
                       <div className="flex items-center space-x-1">
@@ -196,16 +202,18 @@ const SimilarProperties = ({ properties = [] }) => {
         {/* Mobile Navigation Dots */}
         {properties?.length > 1 && (
           <div className="flex md:hidden justify-center space-x-2 mt-4">
-            {Array.from({ length: Math.ceil(properties?.length / 1) }).map((_, index) => (
-              <button
-                key={index}
-                onClick={() => scrollToIndex(index)}
-                className={`w-2 h-2 rounded-full transition-all duration-200 ${
-                  index === currentIndex ? 'bg-primary' : 'bg-secondary-300'
-                }`}
-                aria-label={`Go to property ${index + 1}`}
-              />
-            ))}
+            {Array.from({ length: Math.ceil(properties?.length / 1) }).map(
+              (_, index) => (
+                <button
+                  key={index}
+                  onClick={() => scrollToIndex(index)}
+                  className={`w-2 h-2 rounded-full transition-all duration-200 ${
+                    index === currentIndex ? "bg-primary" : "bg-secondary-300"
+                  }`}
+                  aria-label={`Go to property ${index + 1}`}
+                />
+              )
+            )}
           </div>
         )}
       </div>

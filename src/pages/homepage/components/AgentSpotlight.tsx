@@ -1,7 +1,7 @@
-import React, { useState, useRef } from 'react';
-import { Link } from 'react-router-dom';
-import Icon from '../../../components/AppIcon';
-import Image from '../../../components/AppImage';
+import React, { useState, useRef } from "react";
+import { Link } from "react-router-dom";
+import Icon from "../../../components/AppIcon";
+import Image from "../../../components/AppImage";
 
 const AgentSpotlight = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -21,7 +21,11 @@ const AgentSpotlight = () => {
       phone: "+1 (555) 123-4567",
       email: "sarah.johnson@estatehub.com",
       bio: `Sarah has been helping families find their dream homes in Manhattan for over 8 years. Her expertise in luxury properties and dedication to client satisfaction has earned her numerous industry awards.`,
-      achievements: ["Top 1% Agent 2023", "Customer Choice Award", "Luxury Specialist"]
+      achievements: [
+        "Top 1% Agent 2023",
+        "Customer Choice Award",
+        "Luxury Specialist",
+      ],
     },
     {
       id: 2,
@@ -36,7 +40,11 @@ const AgentSpotlight = () => {
       phone: "+1 (555) 234-5678",
       email: "michael.chen@estatehub.com",
       bio: `Michael specializes in investment properties and has helped countless clients build their real estate portfolios. His analytical approach and market knowledge make him a trusted advisor.`,
-      achievements: ["Investment Expert 2023", "Rising Star Award", "Market Analyst"]
+      achievements: [
+        "Investment Expert 2023",
+        "Rising Star Award",
+        "Market Analyst",
+      ],
     },
     {
       id: 3,
@@ -51,7 +59,11 @@ const AgentSpotlight = () => {
       phone: "+1 (555) 345-6789",
       email: "elena.rodriguez@estatehub.com",
       bio: `Elena is Miami's premier luxury property consultant, specializing in waterfront estates and high-end condominiums. Her bilingual skills and cultural expertise serve diverse clientele.`,
-      achievements: ["Luxury Leader 2023", "Multilingual Expert", "Waterfront Specialist"]
+      achievements: [
+        "Luxury Leader 2023",
+        "Multilingual Expert",
+        "Waterfront Specialist",
+      ],
     },
     {
       id: 4,
@@ -66,8 +78,12 @@ const AgentSpotlight = () => {
       phone: "+1 (555) 456-7890",
       email: "david.kim@estatehub.com",
       bio: `David focuses on sustainable and family-friendly properties in Portland. His commitment to environmental responsibility and community values resonates with eco-conscious buyers.`,
-      achievements: ["Green Building Expert", "Family Advocate", "Community Leader"]
-    }
+      achievements: [
+        "Green Building Expert",
+        "Family Advocate",
+        "Community Leader",
+      ],
+    },
   ];
 
   const nextSlide = () => {
@@ -89,20 +105,37 @@ const AgentSpotlight = () => {
 
     for (let i = 0; i < fullStars; i++) {
       stars.push(
-        <Icon key={i} name="Star" size={16} className="text-warning" fill="currentColor" />
+        <Icon
+          key={i}
+          name="Star"
+          size={16}
+          className="text-warning"
+          fill="currentColor"
+        />
       );
     }
 
     if (hasHalfStar) {
       stars.push(
-        <Icon key="half" name="Star" size={16} className="text-warning" fill="currentColor" />
+        <Icon
+          key="half"
+          name="Star"
+          size={16}
+          className="text-warning"
+          fill="currentColor"
+        />
       );
     }
 
     const remainingStars = 5 - Math.ceil(rating);
     for (let i = 0; i < remainingStars; i++) {
       stars.push(
-        <Icon key={`empty-${i}`} name="Star" size={16} className="text-secondary-300" />
+        <Icon
+          key={`empty-${i}`}
+          name="Star"
+          size={16}
+          className="text-secondary-300"
+        />
       );
     }
 
@@ -118,14 +151,15 @@ const AgentSpotlight = () => {
             Meet Our Top Agents
           </h2>
           <p className="text-lg text-text-secondary max-w-2xl mx-auto">
-            Work with industry-leading professionals who are committed to helping you achieve your real estate goals
+            Work with industry-leading professionals who are committed to
+            helping you achieve your real estate goals
           </p>
         </div>
 
         {/* Agent Carousel */}
         <div className="relative">
           <div className="overflow-hidden" ref={carouselRef}>
-            <div 
+            <div
               className="flex transition-transform duration-500 ease-out"
               style={{ transform: `translateX(-${currentSlide * 100}%)` }}
             >
@@ -154,9 +188,15 @@ const AgentSpotlight = () => {
                               <h3 className="text-2xl font-bold text-text-primary mb-1">
                                 {agent.name}
                               </h3>
-                              <p className="text-primary font-medium mb-2">{agent.title}</p>
+                              <p className="text-primary font-medium mb-2">
+                                {agent.title}
+                              </p>
                               <p className="text-text-secondary flex items-center">
-                                <Icon name="MapPin" size={16} className="mr-1" />
+                                <Icon
+                                  name="MapPin"
+                                  size={16}
+                                  className="mr-1"
+                                />
                                 {agent.location}
                               </p>
                             </div>
@@ -170,13 +210,18 @@ const AgentSpotlight = () => {
                                 </span>
                               </div>
                               <div className="text-sm text-text-secondary">
-                                <span className="font-semibold text-text-primary">{agent.salesCount}</span> sales
+                                <span className="font-semibold text-text-primary">
+                                  {agent.salesCount}
+                                </span>{" "}
+                                sales
                               </div>
                             </div>
 
                             {/* Specialties */}
                             <div className="mb-4">
-                              <p className="text-sm font-medium text-text-primary mb-2">Specialties:</p>
+                              <p className="text-sm font-medium text-text-primary mb-2">
+                                Specialties:
+                              </p>
                               <div className="flex flex-wrap gap-2">
                                 {agent.specialties.map((specialty) => (
                                   <span
@@ -198,14 +243,20 @@ const AgentSpotlight = () => {
 
                             {/* Achievements */}
                             <div className="mb-6">
-                              <p className="text-sm font-medium text-text-primary mb-2">Achievements:</p>
+                              <p className="text-sm font-medium text-text-primary mb-2">
+                                Achievements:
+                              </p>
                               <div className="flex flex-wrap gap-2">
                                 {agent.achievements.map((achievement) => (
                                   <span
                                     key={achievement}
                                     className="px-2 py-1 bg-success-100 text-success text-xs rounded"
                                   >
-                                    <Icon name="Award" size={12} className="inline mr-1" />
+                                    <Icon
+                                      name="Award"
+                                      size={12}
+                                      className="inline mr-1"
+                                    />
                                     {achievement}
                                   </span>
                                 ))}
@@ -214,13 +265,23 @@ const AgentSpotlight = () => {
 
                             {/* Contact Actions */}
                             <div className="flex flex-col sm:flex-row gap-3">
-                              <button className="flex-1 bg-primary text-white px-4 py-2 rounded-md font-medium
-                                               hover:bg-primary-700 transition-all duration-200 ease-out micro-interaction">
-                                <Icon name="MessageCircle" size={16} className="inline mr-2" />
+                              <button
+                                className="flex-1 bg-primary text-white px-4 py-2 rounded-md font-medium
+                                               hover:bg-primary-700 transition-all duration-200 ease-out micro-interaction"
+                              >
+                                <Icon
+                                  name="MessageCircle"
+                                  size={16}
+                                  className="inline mr-2"
+                                />
                                 Contact Agent
                               </button>
                               <button className="flex-1 bg-accent-100 text-accent-600 px-4 py-2 rounded-md font-medium hover:bg-accent-500 hover:text-white transition-all duration-200 ease-out micro-interaction">
-                                <Icon name="Phone" size={16} className="inline mr-2" />
+                                <Icon
+                                  name="Phone"
+                                  size={16}
+                                  className="inline mr-2"
+                                />
                                 Call Now
                               </button>
                             </div>
@@ -262,8 +323,9 @@ const AgentSpotlight = () => {
                 key={index}
                 onClick={() => goToSlide(index)}
                 className={`w-3 h-3 rounded-full transition-all duration-200 ${
-                  index === currentSlide 
-                    ? 'bg-primary scale-110' :'bg-secondary-300 hover:bg-secondary-400'
+                  index === currentSlide
+                    ? "bg-primary scale-110"
+                    : "bg-secondary-300 hover:bg-secondary-400"
                 }`}
                 aria-label={`Go to agent ${index + 1}`}
               />

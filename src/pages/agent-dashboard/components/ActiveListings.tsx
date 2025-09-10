@@ -1,63 +1,67 @@
 // src/pages/agent-dashboard/components/ActiveListings.tsx
-import React, { useState } from 'react';
-import Icon from '../../../components/AppIcon';
+import React, { useState } from "react";
+import Icon from "../../../components/AppIcon";
 
-const ActiveListings = ({ selectedListings = [], onSelectionChange, onBulkAction }) => {
+const ActiveListings = ({
+  selectedListings = [],
+  onSelectionChange,
+  onBulkAction,
+}) => {
   const [editingPrice, setEditingPrice] = useState(null);
-  const [newPrice, setNewPrice] = useState('');
-  const [sortField, setSortField] = useState('address');
-  const [sortDirection, setSortDirection] = useState('asc');
+  const [newPrice, setNewPrice] = useState("");
+  const [sortField, setSortField] = useState("address");
+  const [sortDirection, setSortDirection] = useState("asc");
 
   const listings = [
     {
       id: 1,
-      address: '123 Oak Street, Downtown',
+      address: "123 Oak Street, Downtown",
       price: 450000,
-      status: 'Active',
+      status: "Active",
       daysOnMarket: 12,
       leadCount: 8,
-      type: 'House',
+      type: "House",
       bedrooms: 3,
-      bathrooms: 2
+      bathrooms: 2,
     },
     {
       id: 2,
-      address: '456 Pine Avenue, Suburbs',
+      address: "456 Pine Avenue, Suburbs",
       price: 320000,
-      status: 'Pending',
+      status: "Pending",
       daysOnMarket: 25,
       leadCount: 15,
-      type: 'Condo',
+      type: "Condo",
       bedrooms: 2,
-      bathrooms: 2
+      bathrooms: 2,
     },
     {
       id: 3,
-      address: '789 Maple Drive, Uptown',
+      address: "789 Maple Drive, Uptown",
       price: 675000,
-      status: 'Active',
+      status: "Active",
       daysOnMarket: 5,
       leadCount: 12,
-      type: 'House',
+      type: "House",
       bedrooms: 4,
-      bathrooms: 3
+      bathrooms: 3,
     },
     {
       id: 4,
-      address: '321 Elm Court, Historic',
+      address: "321 Elm Court, Historic",
       price: 525000,
-      status: 'Under Contract',
+      status: "Under Contract",
       daysOnMarket: 18,
       leadCount: 6,
-      type: 'Townhouse',
+      type: "Townhouse",
       bedrooms: 3,
-      bathrooms: 2.5
-    }
+      bathrooms: 2.5,
+    },
   ];
 
   const handleSelectAll = (e) => {
     if (e.target.checked) {
-      onSelectionChange?.(listings?.map(listing => listing?.id));
+      onSelectionChange?.(listings?.map((listing) => listing?.id));
     } else {
       onSelectionChange?.([]);
     }
@@ -67,7 +71,7 @@ const ActiveListings = ({ selectedListings = [], onSelectionChange, onBulkAction
     if (checked) {
       onSelectionChange?.([...selectedListings, listingId]);
     } else {
-      onSelectionChange?.(selectedListings?.filter(id => id !== listingId));
+      onSelectionChange?.(selectedListings?.filter((id) => id !== listingId));
     }
   };
 
@@ -89,38 +93,38 @@ const ActiveListings = ({ selectedListings = [], onSelectionChange, onBulkAction
       // Implement price update logic
     }
     setEditingPrice(null);
-    setNewPrice('');
+    setNewPrice("");
   };
 
   const handlePriceCancel = () => {
     setEditingPrice(null);
-    setNewPrice('');
+    setNewPrice("");
   };
 
   const handleSort = (field) => {
     if (sortField === field) {
-      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+      setSortDirection(sortDirection === "asc" ? "desc" : "asc");
     } else {
       setSortField(field);
-      setSortDirection('asc');
+      setSortDirection("asc");
     }
   };
 
   const getStatusColor = (status) => {
     const statusMap = {
-      'Active': 'bg-success-100 text-success',
-      'Pending': 'bg-warning-100 text-warning',
-      'Under Contract': 'bg-primary-100 text-primary',
-      'Sold': 'bg-secondary-100 text-secondary-600'
+      Active: "bg-success-100 text-success",
+      Pending: "bg-warning-100 text-warning",
+      "Under Contract": "bg-primary-100 text-primary",
+      Sold: "bg-secondary-100 text-secondary-600",
     };
     return statusMap[status] || statusMap.Active;
   };
 
   const formatPrice = (price) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      minimumFractionDigits: 0
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: 0,
     }).format(price);
   };
 
@@ -131,18 +135,20 @@ const ActiveListings = ({ selectedListings = [], onSelectionChange, onBulkAction
           <h3 className="text-lg font-semibold text-text-primary font-heading mb-4 md:mb-0">
             Active Listings ({listings?.length})
           </h3>
-          
+
           {selectedListings?.length > 0 && (
             <div className="flex items-center space-x-2">
               <span className="text-sm text-text-secondary">
                 {selectedListings?.length} selected
               </span>
-              <select 
+              <select
                 onChange={(e) => handleBulkActionClick(e.target.value)}
                 className="border border-border rounded-md px-3 py-1 text-sm focus:border-border-focus focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
                 defaultValue=""
               >
-                <option value="" disabled>Bulk Actions</option>
+                <option value="" disabled>
+                  Bulk Actions
+                </option>
                 <option value="status-update">Update Status</option>
                 <option value="price-change">Price Change</option>
                 <option value="marketing-campaign">Marketing Campaign</option>
@@ -151,7 +157,7 @@ const ActiveListings = ({ selectedListings = [], onSelectionChange, onBulkAction
           )}
         </div>
       </div>
-      
+
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead className="bg-secondary-100">
@@ -165,8 +171,8 @@ const ActiveListings = ({ selectedListings = [], onSelectionChange, onBulkAction
                 />
               </th>
               <th className="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">
-                <button 
-                  onClick={() => handleSort('address')}
+                <button
+                  onClick={() => handleSort("address")}
                   className="flex items-center space-x-1 hover:text-text-primary transition-colors duration-200"
                 >
                   <span>Property</span>
@@ -174,8 +180,8 @@ const ActiveListings = ({ selectedListings = [], onSelectionChange, onBulkAction
                 </button>
               </th>
               <th className="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">
-                <button 
-                  onClick={() => handleSort('price')}
+                <button
+                  onClick={() => handleSort("price")}
                   className="flex items-center space-x-1 hover:text-text-primary transition-colors duration-200"
                 >
                   <span>Price</span>
@@ -186,8 +192,8 @@ const ActiveListings = ({ selectedListings = [], onSelectionChange, onBulkAction
                 Status
               </th>
               <th className="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">
-                <button 
-                  onClick={() => handleSort('daysOnMarket')}
+                <button
+                  onClick={() => handleSort("daysOnMarket")}
                   className="flex items-center space-x-1 hover:text-text-primary transition-colors duration-200"
                 >
                   <span>Days on Market</span>
@@ -195,8 +201,8 @@ const ActiveListings = ({ selectedListings = [], onSelectionChange, onBulkAction
                 </button>
               </th>
               <th className="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">
-                <button 
-                  onClick={() => handleSort('leadCount')}
+                <button
+                  onClick={() => handleSort("leadCount")}
                   className="flex items-center space-x-1 hover:text-text-primary transition-colors duration-200"
                 >
                   <span>Leads</span>
@@ -210,12 +216,17 @@ const ActiveListings = ({ selectedListings = [], onSelectionChange, onBulkAction
           </thead>
           <tbody className="divide-y divide-border">
             {listings?.map((listing) => (
-              <tr key={listing?.id} className="hover:bg-secondary-100 transition-colors duration-200">
+              <tr
+                key={listing?.id}
+                className="hover:bg-secondary-100 transition-colors duration-200"
+              >
                 <td className="px-6 py-4">
                   <input
                     type="checkbox"
                     checked={selectedListings?.includes(listing?.id)}
-                    onChange={(e) => handleSelectListing(listing?.id, e.target.checked)}
+                    onChange={(e) =>
+                      handleSelectListing(listing?.id, e.target.checked)
+                    }
                     className="rounded border-border text-primary focus:ring-primary-500"
                   />
                 </td>
@@ -225,7 +236,8 @@ const ActiveListings = ({ selectedListings = [], onSelectionChange, onBulkAction
                       {listing?.address}
                     </div>
                     <div className="text-sm text-text-secondary">
-                      {listing?.type} • {listing?.bedrooms}bd, {listing?.bathrooms}ba
+                      {listing?.type} • {listing?.bedrooms}bd,{" "}
+                      {listing?.bathrooms}ba
                     </div>
                   </div>
                 </td>
@@ -254,7 +266,9 @@ const ActiveListings = ({ selectedListings = [], onSelectionChange, onBulkAction
                     </div>
                   ) : (
                     <button
-                      onClick={() => handlePriceEdit(listing?.id, listing?.price)}
+                      onClick={() =>
+                        handlePriceEdit(listing?.id, listing?.price)
+                      }
                       className="text-sm font-medium text-text-primary hover:text-primary transition-colors duration-200"
                     >
                       {formatPrice(listing?.price)}
@@ -262,7 +276,9 @@ const ActiveListings = ({ selectedListings = [], onSelectionChange, onBulkAction
                   )}
                 </td>
                 <td className="px-6 py-4">
-                  <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-md ${getStatusColor(listing?.status)}`}>
+                  <span
+                    className={`inline-flex px-2 py-1 text-xs font-medium rounded-md ${getStatusColor(listing?.status)}`}
+                  >
                     {listing?.status}
                   </span>
                 </td>
@@ -271,8 +287,14 @@ const ActiveListings = ({ selectedListings = [], onSelectionChange, onBulkAction
                 </td>
                 <td className="px-6 py-4">
                   <div className="flex items-center space-x-1">
-                    <Icon name="Users" size={16} className="text-text-secondary" />
-                    <span className="text-sm text-text-primary">{listing?.leadCount}</span>
+                    <Icon
+                      name="Users"
+                      size={16}
+                      className="text-text-secondary"
+                    />
+                    <span className="text-sm text-text-primary">
+                      {listing?.leadCount}
+                    </span>
                   </div>
                 </td>
                 <td className="px-6 py-4 text-right">
@@ -293,10 +315,14 @@ const ActiveListings = ({ selectedListings = [], onSelectionChange, onBulkAction
           </tbody>
         </table>
       </div>
-      
+
       {listings?.length === 0 && (
         <div className="text-center py-12">
-          <Icon name="Home" size={48} className="mx-auto text-secondary-300 mb-3" />
+          <Icon
+            name="Home"
+            size={48}
+            className="mx-auto text-secondary-300 mb-3"
+          />
           <p className="text-text-secondary">No active listings found</p>
         </div>
       )}

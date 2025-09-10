@@ -1,15 +1,15 @@
-import React, { useState } from 'react';
-import Icon from '../AppIcon';
+import React, { useState } from "react";
+import Icon from "../AppIcon";
 
-const PropertyActionToolbar = ({ 
-  property, 
-  variant = 'card', 
+const PropertyActionToolbar = ({
+  property,
+  variant = "card",
   user,
   onSave,
   onShare,
   onContact,
   onScheduleTour,
-  className = ''
+  className = "",
 }) => {
   const [isSaved, setIsSaved] = useState(property?.isSaved || false);
   const [isShareMenuOpen, setIsShareMenuOpen] = useState(false);
@@ -19,44 +19,49 @@ const PropertyActionToolbar = ({
     try {
       const newSavedState = !isSaved;
       setIsSaved(newSavedState);
-      
+
       if (onSave) {
         await onSave(property.id, newSavedState);
       }
-      
+
       // Show toast notification
-      const message = newSavedState ? 'Property saved to favorites' : 'Property removed from favorites';
-      showToast(message, 'success');
+      const message = newSavedState
+        ? "Property saved to favorites"
+        : "Property removed from favorites";
+      showToast(message, "success");
     } catch (error) {
       setIsSaved(!isSaved); // Revert on error
-      showToast('Failed to update saved status', 'error');
+      showToast("Failed to update saved status", "error");
     }
   };
 
   const handleShare = (platform) => {
     const url = window.location.href;
-    const title = `Check out this property: ${property?.title || 'Property Listing'}`;
-    
+    const title = `Check out this property: ${property?.title || "Property Listing"}`;
+
     const shareUrls = {
       facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
       twitter: `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
       linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
       email: `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`${title}\n\n${url}`)}`,
-      copy: url
+      copy: url,
     };
 
-    if (platform === 'copy') {
-      navigator.clipboard.writeText(url).then(() => {
-        showToast('Link copied to clipboard', 'success');
-      }).catch(() => {
-        showToast('Failed to copy link', 'error');
-      });
+    if (platform === "copy") {
+      navigator.clipboard
+        .writeText(url)
+        .then(() => {
+          showToast("Link copied to clipboard", "success");
+        })
+        .catch(() => {
+          showToast("Failed to copy link", "error");
+        });
     } else {
-      window.open(shareUrls[platform], '_blank', 'width=600,height=400');
+      window.open(shareUrls[platform], "_blank", "width=600,height=400");
     }
 
     setIsShareMenuOpen(false);
-    
+
     if (onShare) {
       onShare(platform, property.id);
     }
@@ -75,26 +80,32 @@ const PropertyActionToolbar = ({
       onScheduleTour(property.id);
     } else {
       // Default behavior - open scheduling modal or navigate to scheduling page
-      showToast('Tour scheduling feature coming soon', 'info');
+      showToast("Tour scheduling feature coming soon", "info");
     }
   };
 
   const showToast = (message, type) => {
     // Simple toast implementation - in real app this would use a toast library
-    const toast = document.createElement('div');
+    const toast = document.createElement("div");
     toast.className = `fixed top-4 right-4 px-4 py-2 rounded-md text-white z-modal toast-slide-in
-                      ${type === 'success' ? 'bg-success' : 
-                        type === 'error' ? 'bg-error' : 
-                        type === 'warning' ? 'bg-warning' : 'bg-primary'}`;
+                      ${
+                        type === "success"
+                          ? "bg-success"
+                          : type === "error"
+                            ? "bg-error"
+                            : type === "warning"
+                              ? "bg-warning"
+                              : "bg-primary"
+                      }`;
     toast.textContent = message;
     document.body.appendChild(toast);
-    
+
     setTimeout(() => {
       toast.remove();
     }, 3000);
   };
 
-  if (variant === 'card') {
+  if (variant === "card") {
     return (
       <div className={`flex items-center justify-between ${className}`}>
         <div className="flex items-center space-x-2">
@@ -102,12 +113,18 @@ const PropertyActionToolbar = ({
           <button
             onClick={handleSave}
             className={`p-2 rounded-full transition-all duration-200 ease-out micro-interaction
-                       ${isSaved 
-                         ? 'bg-error-100 text-error hover:bg-error-500 hover:text-white' :'bg-secondary-100 text-text-secondary hover:bg-secondary-200 hover:text-text-primary'
+                       ${
+                         isSaved
+                           ? "bg-error-100 text-error hover:bg-error-500 hover:text-white"
+                           : "bg-secondary-100 text-text-secondary hover:bg-secondary-200 hover:text-text-primary"
                        }`}
-            aria-label={isSaved ? 'Remove from favorites' : 'Add to favorites'}
+            aria-label={isSaved ? "Remove from favorites" : "Add to favorites"}
           >
-            <Icon name={isSaved ? "Heart" : "Heart"} size={18} fill={isSaved ? "currentColor" : "none"} />
+            <Icon
+              name={isSaved ? "Heart" : "Heart"}
+              size={18}
+              fill={isSaved ? "currentColor" : "none"}
+            />
           </button>
 
           {/* Share Button */}
@@ -123,15 +140,25 @@ const PropertyActionToolbar = ({
             </button>
 
             {isShareMenuOpen && (
-              <div className="absolute top-full mt-2 right-0 w-48 bg-surface rounded-md 
-                            shadow-elevation-3 border border-border z-dropdown">
+              <div
+                className="absolute top-full mt-2 right-0 w-48 bg-surface rounded-md 
+                            shadow-elevation-3 border border-border z-dropdown"
+              >
                 <div className="py-2">
                   {[
-                    { platform: 'facebook', label: 'Facebook', icon: 'Facebook' },
-                    { platform: 'twitter', label: 'Twitter', icon: 'Twitter' },
-                    { platform: 'linkedin', label: 'LinkedIn', icon: 'Linkedin' },
-                    { platform: 'email', label: 'Email', icon: 'Mail' },
-                    { platform: 'copy', label: 'Copy Link', icon: 'Copy' }
+                    {
+                      platform: "facebook",
+                      label: "Facebook",
+                      icon: "Facebook",
+                    },
+                    { platform: "twitter", label: "Twitter", icon: "Twitter" },
+                    {
+                      platform: "linkedin",
+                      label: "LinkedIn",
+                      icon: "Linkedin",
+                    },
+                    { platform: "email", label: "Email", icon: "Mail" },
+                    { platform: "copy", label: "Copy Link", icon: "Copy" },
                   ].map((item) => (
                     <button
                       key={item.platform}
@@ -173,7 +200,7 @@ const PropertyActionToolbar = ({
     );
   }
 
-  if (variant === 'detail') {
+  if (variant === "detail") {
     return (
       <div className={`space-y-4 ${className}`}>
         {/* Primary Actions */}
@@ -187,7 +214,7 @@ const PropertyActionToolbar = ({
             <Icon name="Calendar" size={20} className="inline mr-2" />
             Schedule a Tour
           </button>
-          
+
           <button
             onClick={handleContact}
             className="flex-1 bg-accent text-white px-6 py-3 rounded-md font-semibold
@@ -204,13 +231,19 @@ const PropertyActionToolbar = ({
           <button
             onClick={handleSave}
             className={`flex items-center space-x-2 px-4 py-2 rounded-md transition-all duration-200 ease-out
-                       ${isSaved 
-                         ? 'bg-error-100 text-error hover:bg-error-500 hover:text-white' :'bg-secondary-100 text-text-secondary hover:bg-secondary-200 hover:text-text-primary'
+                       ${
+                         isSaved
+                           ? "bg-error-100 text-error hover:bg-error-500 hover:text-white"
+                           : "bg-secondary-100 text-text-secondary hover:bg-secondary-200 hover:text-text-primary"
                        }`}
           >
-            <Icon name="Heart" size={18} fill={isSaved ? "currentColor" : "none"} />
+            <Icon
+              name="Heart"
+              size={18}
+              fill={isSaved ? "currentColor" : "none"}
+            />
             <span className="text-sm font-medium">
-              {isSaved ? 'Saved' : 'Save Property'}
+              {isSaved ? "Saved" : "Save Property"}
             </span>
           </button>
 
@@ -226,15 +259,25 @@ const PropertyActionToolbar = ({
             </button>
 
             {isShareMenuOpen && (
-              <div className="absolute bottom-full mb-2 left-1/2 transform -translate-x-1/2 w-48 
-                            bg-surface rounded-md shadow-elevation-3 border border-border z-dropdown">
+              <div
+                className="absolute bottom-full mb-2 left-1/2 transform -translate-x-1/2 w-48 
+                            bg-surface rounded-md shadow-elevation-3 border border-border z-dropdown"
+              >
                 <div className="py-2">
                   {[
-                    { platform: 'facebook', label: 'Facebook', icon: 'Facebook' },
-                    { platform: 'twitter', label: 'Twitter', icon: 'Twitter' },
-                    { platform: 'linkedin', label: 'LinkedIn', icon: 'Linkedin' },
-                    { platform: 'email', label: 'Email', icon: 'Mail' },
-                    { platform: 'copy', label: 'Copy Link', icon: 'Copy' }
+                    {
+                      platform: "facebook",
+                      label: "Facebook",
+                      icon: "Facebook",
+                    },
+                    { platform: "twitter", label: "Twitter", icon: "Twitter" },
+                    {
+                      platform: "linkedin",
+                      label: "LinkedIn",
+                      icon: "Linkedin",
+                    },
+                    { platform: "email", label: "Email", icon: "Mail" },
+                    { platform: "copy", label: "Copy Link", icon: "Copy" },
                   ].map((item) => (
                     <button
                       key={item.platform}
@@ -290,22 +333,30 @@ const PropertyActionToolbar = ({
   }
 
   // Floating variant for mobile
-  if (variant === 'floating') {
+  if (variant === "floating") {
     return (
-      <div className={`fixed bottom-4 left-4 right-4 bg-surface border border-border 
-                      rounded-lg shadow-elevation-4 p-4 z-header ${className}`}>
+      <div
+        className={`fixed bottom-4 left-4 right-4 bg-surface border border-border 
+                      rounded-lg shadow-elevation-4 p-4 z-header ${className}`}
+      >
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <button
               onClick={handleSave}
               className={`p-2 rounded-full transition-all duration-200 ease-out
-                         ${isSaved 
-                           ? 'bg-error-100 text-error' :'bg-secondary-100 text-text-secondary'
+                         ${
+                           isSaved
+                             ? "bg-error-100 text-error"
+                             : "bg-secondary-100 text-text-secondary"
                          }`}
             >
-              <Icon name="Heart" size={20} fill={isSaved ? "currentColor" : "none"} />
+              <Icon
+                name="Heart"
+                size={20}
+                fill={isSaved ? "currentColor" : "none"}
+              />
             </button>
-            
+
             <button
               onClick={() => setIsShareMenuOpen(!isShareMenuOpen)}
               className="p-2 rounded-full bg-secondary-100 text-text-secondary"

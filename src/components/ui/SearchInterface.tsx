@@ -1,44 +1,50 @@
-import React, { useState, useRef, useEffect } from 'react';
-import Icon from '../AppIcon';
+import React, { useState, useRef, useEffect } from "react";
+import Icon from "../AppIcon";
 
-const SearchInterface = ({ variant = 'hero', onSearch, initialFilters = {} }) => {
-  const [searchQuery, setSearchQuery] = useState(initialFilters.query || '');
-  const [location, setLocation] = useState(initialFilters.location || '');
-  const [propertyType, setPropertyType] = useState(initialFilters.propertyType || '');
-  const [priceRange, setPriceRange] = useState(initialFilters.priceRange || '');
+const SearchInterface = ({
+  variant = "hero",
+  onSearch,
+  initialFilters = {},
+}) => {
+  const [searchQuery, setSearchQuery] = useState(initialFilters.query || "");
+  const [location, setLocation] = useState(initialFilters.location || "");
+  const [propertyType, setPropertyType] = useState(
+    initialFilters.propertyType || ""
+  );
+  const [priceRange, setPriceRange] = useState(initialFilters.priceRange || "");
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
   const filtersRef = useRef(null);
   const locationRef = useRef(null);
 
   const propertyTypes = [
-    { value: '', label: 'All Types' },
-    { value: 'house', label: 'House' },
-    { value: 'apartment', label: 'Apartment' },
-    { value: 'condo', label: 'Condo' },
-    { value: 'townhouse', label: 'Townhouse' },
-    { value: 'commercial', label: 'Commercial' }
+    { value: "", label: "All Types" },
+    { value: "house", label: "House" },
+    { value: "apartment", label: "Apartment" },
+    { value: "condo", label: "Condo" },
+    { value: "townhouse", label: "Townhouse" },
+    { value: "commercial", label: "Commercial" },
   ];
 
   const priceRanges = [
-    { value: '', label: 'Any Price' },
-    { value: '0-200000', label: 'Under $200K' },
-    { value: '200000-400000', label: '$200K - $400K' },
-    { value: '400000-600000', label: '$400K - $600K' },
-    { value: '600000-800000', label: '$600K - $800K' },
-    { value: '800000-1000000', label: '$800K - $1M' },
-    { value: '1000000+', label: 'Over $1M' }
+    { value: "", label: "Any Price" },
+    { value: "0-200000", label: "Under $200K" },
+    { value: "200000-400000", label: "$200K - $400K" },
+    { value: "400000-600000", label: "$400K - $600K" },
+    { value: "600000-800000", label: "$600K - $800K" },
+    { value: "800000-1000000", label: "$800K - $1M" },
+    { value: "1000000+", label: "Over $1M" },
   ];
 
   const locationSuggestions = [
-    'New York, NY',
-    'Los Angeles, CA',
-    'Chicago, IL',
-    'Houston, TX',
-    'Phoenix, AZ',
-    'Philadelphia, PA',
-    'San Antonio, TX',
-    'San Diego, CA'
+    "New York, NY",
+    "Los Angeles, CA",
+    "Chicago, IL",
+    "Houston, TX",
+    "Phoenix, AZ",
+    "Philadelphia, PA",
+    "San Antonio, TX",
+    "San Diego, CA",
   ];
 
   useEffect(() => {
@@ -51,8 +57,8 @@ const SearchInterface = ({ variant = 'hero', onSearch, initialFilters = {} }) =>
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const handleSearch = (e) => {
@@ -61,9 +67,9 @@ const SearchInterface = ({ variant = 'hero', onSearch, initialFilters = {} }) =>
       query: searchQuery,
       location,
       propertyType,
-      priceRange
+      priceRange,
     };
-    
+
     if (onSearch) {
       onSearch(searchParams);
     } else {
@@ -82,15 +88,16 @@ const SearchInterface = ({ variant = 'hero', onSearch, initialFilters = {} }) =>
   };
 
   const clearFilters = () => {
-    setSearchQuery('');
-    setLocation('');
-    setPropertyType('');
-    setPriceRange('');
+    setSearchQuery("");
+    setLocation("");
+    setPropertyType("");
+    setPriceRange("");
   };
 
-  const hasActiveFilters = searchQuery || location || propertyType || priceRange;
+  const hasActiveFilters =
+    searchQuery || location || propertyType || priceRange;
 
-  if (variant === 'hero') {
+  if (variant === "hero") {
     return (
       <div className="w-full max-w-4xl mx-auto">
         <form onSubmit={handleSearch} className="space-y-4">
@@ -117,27 +124,31 @@ const SearchInterface = ({ variant = 'hero', onSearch, initialFilters = {} }) =>
             <div className="relative" ref={locationRef}>
               <button
                 type="button"
-                onClick={() => setIsLocationDropdownOpen(!isLocationDropdownOpen)}
+                onClick={() =>
+                  setIsLocationDropdownOpen(!isLocationDropdownOpen)
+                }
                 className="flex items-center space-x-2 px-4 py-2 bg-surface border border-border 
                          rounded-md hover:bg-secondary-100 transition-all duration-200 ease-out
                          micro-interaction"
               >
                 <Icon name="MapPin" size={16} />
                 <span className="text-sm font-medium">
-                  {location || 'Location'}
+                  {location || "Location"}
                 </span>
-                <Icon 
-                  name="ChevronDown" 
-                  size={16} 
+                <Icon
+                  name="ChevronDown"
+                  size={16}
                   className={`transition-transform duration-200 ${
-                    isLocationDropdownOpen ? 'rotate-180' : ''
+                    isLocationDropdownOpen ? "rotate-180" : ""
                   }`}
                 />
               </button>
 
               {isLocationDropdownOpen && (
-                <div className="absolute top-full mt-1 w-64 bg-surface rounded-md shadow-elevation-3 
-                              border border-border z-dropdown">
+                <div
+                  className="absolute top-full mt-1 w-64 bg-surface rounded-md shadow-elevation-3 
+                              border border-border z-dropdown"
+                >
                   <div className="p-2">
                     <input
                       type="text"
@@ -150,8 +161,10 @@ const SearchInterface = ({ variant = 'hero', onSearch, initialFilters = {} }) =>
                   </div>
                   <div className="max-h-48 overflow-y-auto">
                     {locationSuggestions
-                      .filter(suggestion => 
-                        suggestion.toLowerCase().includes(location.toLowerCase())
+                      .filter((suggestion) =>
+                        suggestion
+                          .toLowerCase()
+                          .includes(location.toLowerCase())
                       )
                       .map((suggestion) => (
                         <button
@@ -225,7 +238,7 @@ const SearchInterface = ({ variant = 'hero', onSearch, initialFilters = {} }) =>
 
           {/* Advanced Filters Panel */}
           {isFiltersOpen && (
-            <div 
+            <div
               ref={filtersRef}
               className="bg-surface border border-border rounded-lg p-6 shadow-elevation-2
                        progressive-disclosure"

@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import SearchInterface from '../../../components/ui/SearchInterface';
-import Image from '../../../components/AppImage';
+import React, { useState } from "react";
+import SearchInterface from "../../../components/ui/SearchInterface";
+import Image from "../../../components/AppImage";
 
 const HeroSection = ({ onSearch }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -8,16 +8,16 @@ const HeroSection = ({ onSearch }) => {
   const heroImages = [
     {
       url: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
-      alt: "Modern luxury home exterior"
+      alt: "Modern luxury home exterior",
     },
     {
       url: "https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=2070&q=80",
-      alt: "Beautiful residential neighborhood"
+      alt: "Beautiful residential neighborhood",
     },
     {
       url: "https://images.pixabay.com/photo/2016/06/24/10/47/house-1477041_1280.jpg?auto=compress&cs=tinysrgb&w=2070&q=80",
-      alt: "Contemporary home with garden"
-    }
+      alt: "Contemporary home with garden",
+    },
   ];
 
   return (
@@ -28,7 +28,7 @@ const HeroSection = ({ onSearch }) => {
           <div
             key={index}
             className={`absolute inset-0 transition-opacity duration-1000 ${
-              index === currentSlide ? 'opacity-100' : 'opacity-0'
+              index === currentSlide ? "opacity-100" : "opacity-0"
             }`}
           >
             <Image
@@ -38,7 +38,7 @@ const HeroSection = ({ onSearch }) => {
             />
           </div>
         ))}
-        
+
         {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60"></div>
       </div>
@@ -51,8 +51,8 @@ const HeroSection = ({ onSearch }) => {
               Find Your Dream Home
             </h1>
             <p className="text-lg md:text-xl lg:text-2xl text-white/90 max-w-3xl mx-auto mb-8">
-              Discover the perfect property from thousands of listings across the country. 
-              Your next home is just a search away.
+              Discover the perfect property from thousands of listings across
+              the country. Your next home is just a search away.
             </p>
           </div>
 
@@ -64,11 +64,11 @@ const HeroSection = ({ onSearch }) => {
           {/* Quick Search Tags */}
           <div className="flex flex-wrap justify-center gap-3 mt-8">
             {[
-              'Apartments in NYC',
-              'Houses under $500K',
-              'Luxury Condos',
-              'Pet-Friendly Rentals',
-              'Waterfront Properties'
+              "Apartments in NYC",
+              "Houses under $500K",
+              "Luxury Condos",
+              "Pet-Friendly Rentals",
+              "Waterfront Properties",
             ].map((tag) => (
               <button
                 key={tag}
@@ -91,8 +91,9 @@ const HeroSection = ({ onSearch }) => {
             key={index}
             onClick={() => setCurrentSlide(index)}
             className={`w-3 h-3 rounded-full transition-all duration-200 ${
-              index === currentSlide 
-                ? 'bg-white scale-110' :'bg-white/50 hover:bg-white/75'
+              index === currentSlide
+                ? "bg-white scale-110"
+                : "bg-white/50 hover:bg-white/75"
             }`}
             aria-label={`Go to slide ${index + 1}`}
           />

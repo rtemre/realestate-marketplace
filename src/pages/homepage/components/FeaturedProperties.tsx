@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import Icon from '../../../components/AppIcon';
-import Image from '../../../components/AppImage';
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import Icon from "../../../components/AppIcon";
+import Image from "../../../components/AppImage";
 
 const FeaturedProperties = () => {
   const [savedProperties, setSavedProperties] = useState(new Set());
@@ -16,13 +16,14 @@ const FeaturedProperties = () => {
       bathrooms: 2,
       sqft: 1200,
       type: "Condo",
-      image: "https://images.pexels.com/photos/2121121/pexels-photo-2121121.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop",
+      image:
+        "https://images.pexels.com/photos/2121121/pexels-photo-2121121.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop",
       agent: {
         name: "Sarah Johnson",
-        photo: "https://randomuser.me/api/portraits/women/32.jpg"
+        photo: "https://randomuser.me/api/portraits/women/32.jpg",
       },
       featured: true,
-      daysOnMarket: 5
+      daysOnMarket: 5,
     },
     {
       id: 2,
@@ -33,13 +34,14 @@ const FeaturedProperties = () => {
       bathrooms: 3,
       sqft: 2400,
       type: "House",
-      image: "https://images.pixabay.com/photo/2016/11/18/17/46/house-1836070_1280.jpg",
+      image:
+        "https://images.pixabay.com/photo/2016/11/18/17/46/house-1836070_1280.jpg",
       agent: {
         name: "Michael Chen",
-        photo: "https://randomuser.me/api/portraits/men/45.jpg"
+        photo: "https://randomuser.me/api/portraits/men/45.jpg",
       },
       featured: true,
-      daysOnMarket: 12
+      daysOnMarket: 12,
     },
     {
       id: 3,
@@ -50,13 +52,14 @@ const FeaturedProperties = () => {
       bathrooms: 2.5,
       sqft: 1800,
       type: "Condo",
-      image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop",
+      image:
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop",
       agent: {
         name: "Elena Rodriguez",
-        photo: "https://randomuser.me/api/portraits/women/28.jpg"
+        photo: "https://randomuser.me/api/portraits/women/28.jpg",
       },
       featured: true,
-      daysOnMarket: 3
+      daysOnMarket: 3,
     },
     {
       id: 4,
@@ -67,13 +70,14 @@ const FeaturedProperties = () => {
       bathrooms: 2,
       sqft: 1600,
       type: "Townhouse",
-      image: "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop",
+      image:
+        "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop",
       agent: {
         name: "David Kim",
-        photo: "https://randomuser.me/api/portraits/men/33.jpg"
+        photo: "https://randomuser.me/api/portraits/men/33.jpg",
       },
       featured: true,
-      daysOnMarket: 8
+      daysOnMarket: 8,
     },
     {
       id: 5,
@@ -84,13 +88,14 @@ const FeaturedProperties = () => {
       bathrooms: 3,
       sqft: 2200,
       type: "House",
-      image: "https://images.pixabay.com/photo/2017/04/10/22/28/residence-2219972_1280.jpg",
+      image:
+        "https://images.pixabay.com/photo/2017/04/10/22/28/residence-2219972_1280.jpg",
       agent: {
         name: "Jennifer Walsh",
-        photo: "https://randomuser.me/api/portraits/women/41.jpg"
+        photo: "https://randomuser.me/api/portraits/women/41.jpg",
       },
       featured: true,
-      daysOnMarket: 15
+      daysOnMarket: 15,
     },
     {
       id: 6,
@@ -101,27 +106,28 @@ const FeaturedProperties = () => {
       bathrooms: 1,
       sqft: 650,
       type: "Apartment",
-      image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
+      image:
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
       agent: {
         name: "Robert Taylor",
-        photo: "https://randomuser.me/api/portraits/men/52.jpg"
+        photo: "https://randomuser.me/api/portraits/men/52.jpg",
       },
       featured: true,
-      daysOnMarket: 7
-    }
+      daysOnMarket: 7,
+    },
   ];
 
   const formatPrice = (price) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(price);
   };
 
   const handleSaveProperty = (propertyId) => {
-    setSavedProperties(prev => {
+    setSavedProperties((prev) => {
       const newSaved = new Set(prev);
       if (newSaved.has(propertyId)) {
         newSaved.delete(propertyId);
@@ -141,7 +147,8 @@ const FeaturedProperties = () => {
             Featured Properties
           </h2>
           <p className="text-lg text-text-secondary max-w-2xl mx-auto">
-            Discover our handpicked selection of premium properties from top locations across the country
+            Discover our handpicked selection of premium properties from top
+            locations across the country
           </p>
         </div>
 
@@ -160,7 +167,7 @@ const FeaturedProperties = () => {
                   alt={property.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
-                
+
                 {/* Property Type Badge */}
                 <div className="absolute top-3 left-3">
                   <span className="bg-primary text-white px-2 py-1 rounded-md text-xs font-medium">
@@ -172,15 +179,23 @@ const FeaturedProperties = () => {
                 <button
                   onClick={() => handleSaveProperty(property.id)}
                   className={`absolute top-3 right-3 p-2 rounded-full transition-all duration-200
-                           ${savedProperties.has(property.id)
-                             ? 'bg-error text-white' :'bg-white/90 text-text-secondary hover:bg-white hover:text-error'
+                           ${
+                             savedProperties.has(property.id)
+                               ? "bg-error text-white"
+                               : "bg-white/90 text-text-secondary hover:bg-white hover:text-error"
                            }`}
-                  aria-label={savedProperties.has(property.id) ? 'Remove from favorites' : 'Add to favorites'}
+                  aria-label={
+                    savedProperties.has(property.id)
+                      ? "Remove from favorites"
+                      : "Add to favorites"
+                  }
                 >
-                  <Icon 
-                    name="Heart" 
-                    size={16} 
-                    fill={savedProperties.has(property.id) ? "currentColor" : "none"}
+                  <Icon
+                    name="Heart"
+                    size={16}
+                    fill={
+                      savedProperties.has(property.id) ? "currentColor" : "none"
+                    }
                   />
                 </button>
 
@@ -238,9 +253,11 @@ const FeaturedProperties = () => {
                       alt={property.agent.name}
                       className="w-8 h-8 rounded-full object-cover"
                     />
-                    <span className="text-sm text-text-secondary">{property.agent.name}</span>
+                    <span className="text-sm text-text-secondary">
+                      {property.agent.name}
+                    </span>
                   </div>
-                  
+
                   <Link
                     to={`/property-details?id=${property.id}`}
                     className="text-sm font-medium text-primary hover:text-primary-700 transition-colors"

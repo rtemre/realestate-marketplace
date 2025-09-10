@@ -1,14 +1,14 @@
 // src/pages/agent-dashboard/index.tsx
-import React, { useState, useEffect } from 'react';
-import Header from '../../components/ui/Header';
-import PerformanceMetrics from './components/PerformanceMetrics';
-import RecentActivity from './components/RecentActivity';
-import QuickActions from './components/QuickActions';
-import ActiveListings from './components/ActiveListings';
-import LeadManagement from './components/LeadManagement';
-import UpcomingShowings from './components/UpcomingShowings';
-import AnalyticsSection from './components/AnalyticsSection';
-import QuickListingForm from './components/QuickListingForm';
+import React, { useState, useEffect } from "react";
+import Header from "../../components/ui/Header";
+import PerformanceMetrics from "./components/PerformanceMetrics";
+import RecentActivity from "./components/RecentActivity";
+import QuickActions from "./components/QuickActions";
+import ActiveListings from "./components/ActiveListings";
+import LeadManagement from "./components/LeadManagement";
+import UpcomingShowings from "./components/UpcomingShowings";
+import AnalyticsSection from "./components/AnalyticsSection";
+import QuickListingForm from "./components/QuickListingForm";
 
 const AgentDashboard = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -25,16 +25,20 @@ const AgentDashboard = () => {
     // Simulate real-time notifications
     const notificationTimer = setInterval(() => {
       const mockNotifications = [
-        'New lead inquiry for 123 Oak Street',
-        'Price reduction approved for 456 Pine Ave',
-        'Showing scheduled for tomorrow at 2 PM'
+        "New lead inquiry for 123 Oak Street",
+        "Price reduction approved for 456 Pine Ave",
+        "Showing scheduled for tomorrow at 2 PM",
       ];
-      const randomNotification = mockNotifications[Math.floor(Math.random() * mockNotifications.length)];
-      setNotifications(prev => [{
-        id: Date.now(),
-        message: randomNotification,
-        timestamp: new Date()
-      }, ...prev.slice(0, 4)]);
+      const randomNotification =
+        mockNotifications[Math.floor(Math.random() * mockNotifications.length)];
+      setNotifications((prev) => [
+        {
+          id: Date.now(),
+          message: randomNotification,
+          timestamp: new Date(),
+        },
+        ...prev.slice(0, 4),
+      ]);
     }, 30000);
 
     return () => {
@@ -53,7 +57,7 @@ const AgentDashboard = () => {
   };
 
   const handleListingSubmit = (listingData) => {
-    console.log('New listing data:', listingData);
+    console.log("New listing data:", listingData);
     setShowQuickListingForm(false);
     // Implement listing creation logic
   };
@@ -69,17 +73,20 @@ const AgentDashboard = () => {
               <div className="h-8 bg-secondary-100 rounded w-1/3 mb-4 skeleton"></div>
               <div className="h-4 bg-secondary-100 rounded w-1/2 skeleton"></div>
             </div>
-            
+
             {/* Metrics Skeleton */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
               {[...Array(4)].map((_, i) => (
-                <div key={i} className="bg-surface p-6 rounded-lg shadow-elevation-1">
+                <div
+                  key={i}
+                  className="bg-surface p-6 rounded-lg shadow-elevation-1"
+                >
                   <div className="h-4 bg-secondary-100 rounded w-1/2 mb-2 skeleton"></div>
                   <div className="h-8 bg-secondary-100 rounded w-3/4 skeleton"></div>
                 </div>
               ))}
             </div>
-            
+
             {/* Content Skeleton */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               <div className="lg:col-span-2">
@@ -100,7 +107,7 @@ const AgentDashboard = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      
+
       <main className="pt-16 lg:pt-18">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Dashboard Header */}
@@ -134,14 +141,14 @@ const AgentDashboard = () => {
             <div className="lg:col-span-2 space-y-8">
               {/* Quick Actions */}
               <QuickActions onQuickListing={handleQuickListing} />
-              
+
               {/* Active Listings Table */}
-              <ActiveListings 
+              <ActiveListings
                 selectedListings={selectedListings}
                 onSelectionChange={setSelectedListings}
                 onBulkAction={handleBulkAction}
               />
-              
+
               {/* Analytics Section */}
               <AnalyticsSection />
             </div>
@@ -150,10 +157,10 @@ const AgentDashboard = () => {
             <div className="space-y-8">
               {/* Recent Activity */}
               <RecentActivity notifications={notifications} />
-              
+
               {/* Lead Management */}
               <LeadManagement />
-              
+
               {/* Upcoming Showings */}
               <UpcomingShowings />
             </div>
@@ -163,7 +170,7 @@ const AgentDashboard = () => {
 
       {/* Quick Listing Form Modal */}
       {showQuickListingForm && (
-        <QuickListingForm 
+        <QuickListingForm
           onClose={() => setShowQuickListingForm(false)}
           onSubmit={handleListingSubmit}
         />

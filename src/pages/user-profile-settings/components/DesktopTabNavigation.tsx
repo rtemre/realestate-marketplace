@@ -1,6 +1,6 @@
 // src/pages/user-profile-settings/components/DesktopTabNavigation.tsx
-import React from 'react';
-import Icon from '../../../components/AppIcon';
+import React from "react";
+import Icon from "../../../components/AppIcon";
 
 const DesktopTabNavigation = ({ tabs, activeTab, onTabChange }) => {
   return (
@@ -12,13 +12,14 @@ const DesktopTabNavigation = ({ tabs, activeTab, onTabChange }) => {
             onClick={() => onTabChange(tab.id)}
             className={`w-full flex items-center space-x-3 px-4 py-3 rounded-md text-left font-medium transition-all duration-200 micro-interaction focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 ${
               activeTab === tab.id
-                ? 'bg-primary-100 text-primary border border-primary-500' :'text-text-secondary hover:text-text-primary hover:bg-secondary-100'
+                ? "bg-primary-100 text-primary border border-primary-500"
+                : "text-text-secondary hover:text-text-primary hover:bg-secondary-100"
             }`}
           >
-            <Icon 
-              name={tab.icon} 
-              size={20} 
-              className={activeTab === tab.id ? 'text-primary' : 'text-current'} 
+            <Icon
+              name={tab.icon}
+              size={20}
+              className={activeTab === tab.id ? "text-primary" : "text-current"}
             />
             <span className="truncate">{tab.label}</span>
           </button>

@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import Icon from '../../../components/AppIcon';
-import Image from '../../../components/AppImage';
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import Icon from "../../../components/AppIcon";
+import Image from "../../../components/AppImage";
 
-const PropertyCard = ({ 
-  property, 
-  variant = 'card', 
-  onSave, 
-  isHighlighted = false 
+const PropertyCard = ({
+  property,
+  variant = "card",
+  onSave,
+  isHighlighted = false,
 }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -19,32 +19,35 @@ const PropertyCard = ({
     "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&h=600&fit=crop",
     "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop",
     "https://images.pixabay.com/photo/2017/04/10/22/28/residence-2219972_1280.jpg",
-    "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&h=600&fit=crop"
+    "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&h=600&fit=crop",
   ];
 
   // Use updated images if property images are outdated or from common old sources
-  const shouldUpdateImages = property?.images?.some(img => 
-    img?.includes('photo-1545324418-cc1a3fa10c00') || 
-    img?.includes('photo-1396122') ||
-    img?.includes('photo-1438832') ||
-    img?.includes('kitchen-1336160') ||
-    img?.includes('very-old-image-urls') ||
-    !img?.includes('w=800') // Check if image doesn't have proper sizing parameters
+  const shouldUpdateImages = property?.images?.some(
+    (img) =>
+      img?.includes("photo-1545324418-cc1a3fa10c00") ||
+      img?.includes("photo-1396122") ||
+      img?.includes("photo-1438832") ||
+      img?.includes("kitchen-1336160") ||
+      img?.includes("very-old-image-urls") ||
+      !img?.includes("w=800") // Check if image doesn't have proper sizing parameters
   );
 
-  const displayImages = shouldUpdateImages ? updatedImages : (property?.images || updatedImages);
+  const displayImages = shouldUpdateImages
+    ? updatedImages
+    : property?.images || updatedImages;
 
   const formatPrice = (price) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(price);
   };
 
   const formatNumber = (num) => {
-    return new Intl.NumberFormat('en-US').format(num);
+    return new Intl.NumberFormat("en-US").format(num);
   };
 
   const handleSave = (e) => {
@@ -58,13 +61,13 @@ const PropertyCard = ({
   const handleImageNavigation = (direction, e) => {
     e.preventDefault();
     e.stopPropagation();
-    
-    if (direction === 'next') {
-      setCurrentImageIndex((prev) => 
+
+    if (direction === "next") {
+      setCurrentImageIndex((prev) =>
         prev === displayImages?.length - 1 ? 0 : prev + 1
       );
     } else {
-      setCurrentImageIndex((prev) => 
+      setCurrentImageIndex((prev) =>
         prev === 0 ? displayImages?.length - 1 : prev - 1
       );
     }
@@ -74,15 +77,15 @@ const PropertyCard = ({
     e.preventDefault();
     e.stopPropagation();
     // Handle contact agent action
-    window.open(`tel:${property?.agent?.phone}`, '_self');
+    window.open(`tel:${property?.agent?.phone}`, "_self");
   };
 
-  if (variant === 'list') {
+  if (variant === "list") {
     return (
       <Link
         to={`/property-details?id=${property?.id}`}
         className={`block card hover:shadow-elevation-2 transition-all duration-200 ease-out
-                   ${isHighlighted ? 'ring-2 ring-primary shadow-elevation-2' : ''}`}
+                   ${isHighlighted ? "ring-2 ring-primary shadow-elevation-2" : ""}`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
@@ -95,12 +98,12 @@ const PropertyCard = ({
                 alt={property?.title}
                 className="w-full h-full object-cover"
               />
-              
+
               {/* Image Navigation */}
               {displayImages?.length > 1 && isHovered && (
                 <>
                   <button
-                    onClick={(e) => handleImageNavigation('prev', e)}
+                    onClick={(e) => handleImageNavigation("prev", e)}
                     className="absolute left-2 top-1/2 transform -translate-y-1/2 w-6 h-6 
                              bg-surface/90 rounded-full flex items-center justify-center
                              hover:bg-surface transition-all duration-200"
@@ -108,7 +111,7 @@ const PropertyCard = ({
                     <Icon name="ChevronLeft" size={14} />
                   </button>
                   <button
-                    onClick={(e) => handleImageNavigation('next', e)}
+                    onClick={(e) => handleImageNavigation("next", e)}
                     className="absolute right-2 top-1/2 transform -translate-y-1/2 w-6 h-6 
                              bg-surface/90 rounded-full flex items-center justify-center
                              hover:bg-surface transition-all duration-200"
@@ -120,13 +123,15 @@ const PropertyCard = ({
 
               {/* Image Indicators */}
               {displayImages?.length > 1 && (
-                <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 
-                              flex space-x-1">
+                <div
+                  className="absolute bottom-2 left-1/2 transform -translate-x-1/2 
+                              flex space-x-1"
+                >
                   {displayImages?.map((_, index) => (
                     <div
                       key={index}
                       className={`w-1.5 h-1.5 rounded-full transition-all duration-200 ${
-                        index === currentImageIndex ? 'bg-white' : 'bg-white/50'
+                        index === currentImageIndex ? "bg-white" : "bg-white/50"
                       }`}
                     />
                   ))}
@@ -138,14 +143,15 @@ const PropertyCard = ({
                 onClick={handleSave}
                 className={`absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center
                            transition-all duration-200 ease-out ${
-                  property?.isSaved
-                    ? 'bg-error text-white' :'bg-surface/90 text-text-secondary hover:bg-surface hover:text-error'
-                }`}
+                             property?.isSaved
+                               ? "bg-error text-white"
+                               : "bg-surface/90 text-text-secondary hover:bg-surface hover:text-error"
+                           }`}
               >
-                <Icon 
-                  name="Heart" 
-                  size={16} 
-                  fill={property?.isSaved ? "currentColor" : "none"} 
+                <Icon
+                  name="Heart"
+                  size={16}
+                  fill={property?.isSaved ? "currentColor" : "none"}
                 />
               </button>
             </div>
@@ -161,7 +167,7 @@ const PropertyCard = ({
                     {formatPrice(property?.price)}
                   </p>
                 </div>
-                
+
                 {property?.daysOnMarket <= 7 && (
                   <span className="bg-success-100 text-success px-2 py-1 rounded-md text-xs font-medium">
                     New
@@ -236,12 +242,12 @@ const PropertyCard = ({
           alt={property?.title}
           className="w-full h-full object-cover"
         />
-        
+
         {/* Image Navigation */}
         {displayImages?.length > 1 && (
           <>
             <button
-              onClick={(e) => handleImageNavigation('prev', e)}
+              onClick={(e) => handleImageNavigation("prev", e)}
               className="absolute left-2 top-1/2 transform -translate-y-1/2 w-8 h-8 
                        bg-surface/90 rounded-full flex items-center justify-center
                        hover:bg-surface transition-all duration-200"
@@ -249,7 +255,7 @@ const PropertyCard = ({
               <Icon name="ChevronLeft" size={16} />
             </button>
             <button
-              onClick={(e) => handleImageNavigation('next', e)}
+              onClick={(e) => handleImageNavigation("next", e)}
               className="absolute right-2 top-1/2 transform -translate-y-1/2 w-8 h-8 
                        bg-surface/90 rounded-full flex items-center justify-center
                        hover:bg-surface transition-all duration-200"
@@ -261,13 +267,15 @@ const PropertyCard = ({
 
         {/* Image Indicators */}
         {displayImages?.length > 1 && (
-          <div className="absolute bottom-3 left-1/2 transform -translate-x-1/2 
-                        flex space-x-1">
+          <div
+            className="absolute bottom-3 left-1/2 transform -translate-x-1/2 
+                        flex space-x-1"
+          >
             {displayImages?.map((_, index) => (
               <div
                 key={index}
                 className={`w-2 h-2 rounded-full transition-all duration-200 ${
-                  index === currentImageIndex ? 'bg-white' : 'bg-white/50'
+                  index === currentImageIndex ? "bg-white" : "bg-white/50"
                 }`}
               />
             ))}
@@ -279,14 +287,15 @@ const PropertyCard = ({
           onClick={handleSave}
           className={`absolute top-3 right-3 w-10 h-10 rounded-full flex items-center justify-center
                      transition-all duration-200 ease-out ${
-            property?.isSaved
-              ? 'bg-error text-white' :'bg-surface/90 text-text-secondary hover:bg-surface hover:text-error'
-          }`}
+                       property?.isSaved
+                         ? "bg-error text-white"
+                         : "bg-surface/90 text-text-secondary hover:bg-surface hover:text-error"
+                     }`}
         >
-          <Icon 
-            name="Heart" 
-            size={18} 
-            fill={property?.isSaved ? "currentColor" : "none"} 
+          <Icon
+            name="Heart"
+            size={18}
+            fill={property?.isSaved ? "currentColor" : "none"}
           />
         </button>
 

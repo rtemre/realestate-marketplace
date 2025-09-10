@@ -1,12 +1,12 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import Icon from '../AppIcon';
+import React, { useState, useRef, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import Icon from "../AppIcon";
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const location = useLocation();
   const userMenuRef = useRef(null);
   const mobileMenuRef = useRef(null);
@@ -14,42 +14,42 @@ const Header = () => {
   // Mock user data - in real app this would come from context/props
   const user = {
     isAuthenticated: true,
-    role: 'agent', // 'buyer', 'seller', 'agent'
-    name: 'John Smith',
-    avatar: '/assets/images/avatar.jpg'
+    role: "agent", // 'buyer', 'seller', 'agent'
+    name: "John Smith",
+    avatar: "/assets/images/avatar.jpg",
   };
 
   const navigationItems = [
     {
-      label: 'Search Properties',
-      path: '/property-listings',
-      icon: 'Search',
-      roles: ['all']
+      label: "Search Properties",
+      path: "/property-listings",
+      icon: "Search",
+      roles: ["all"],
     },
     {
-      label: 'Dashboard',
-      path: '/agent-dashboard',
-      icon: 'LayoutDashboard',
-      roles: ['agent']
-    }
+      label: "Dashboard",
+      path: "/agent-dashboard",
+      icon: "LayoutDashboard",
+      roles: ["agent"],
+    },
   ];
 
   const userMenuItems = [
     {
-      label: 'Profile & Settings',
-      path: '/user-profile-settings',
-      icon: 'User'
+      label: "Profile & Settings",
+      path: "/user-profile-settings",
+      icon: "User",
     },
     {
-      label: 'Saved Properties',
-      path: '/saved-properties',
-      icon: 'Heart'
+      label: "Saved Properties",
+      path: "/saved-properties",
+      icon: "Heart",
     },
     {
-      label: 'Sign Out',
-      action: 'logout',
-      icon: 'LogOut'
-    }
+      label: "Sign Out",
+      action: "logout",
+      icon: "LogOut",
+    },
   ];
 
   useEffect(() => {
@@ -57,13 +57,16 @@ const Header = () => {
       if (userMenuRef.current && !userMenuRef.current.contains(event.target)) {
         setIsUserMenuOpen(false);
       }
-      if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target)) {
+      if (
+        mobileMenuRef.current &&
+        !mobileMenuRef.current.contains(event.target)
+      ) {
         setIsMobileMenuOpen(false);
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   useEffect(() => {
@@ -80,9 +83,9 @@ const Header = () => {
   };
 
   const handleUserAction = (action) => {
-    if (action === 'logout') {
+    if (action === "logout") {
       // Handle logout logic
-      console.log('Logging out...');
+      console.log("Logging out...");
     }
     setIsUserMenuOpen(false);
   };
@@ -92,7 +95,7 @@ const Header = () => {
   };
 
   const shouldShowNavItem = (roles) => {
-    return roles.includes('all') || roles.includes(user.role);
+    return roles.includes("all") || roles.includes(user.role);
   };
 
   return (
@@ -101,8 +104,8 @@ const Header = () => {
         <div className="flex items-center justify-between h-16 lg:h-18">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <Link 
-              to="/homepage" 
+            <Link
+              to="/homepage"
               className="flex items-center space-x-2 micro-interaction"
               aria-label="EstateHub - Go to homepage"
             >
@@ -120,11 +123,11 @@ const Header = () => {
             <form onSubmit={handleSearchSubmit} className="w-full">
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Icon 
-                    name="Search" 
-                    size={20} 
+                  <Icon
+                    name="Search"
+                    size={20}
                     className={`transition-colors duration-200 ${
-                      isSearchFocused ? 'text-primary' : 'text-secondary'
+                      isSearchFocused ? "text-primary" : "text-secondary"
                     }`}
                   />
                 </div>
@@ -146,22 +149,25 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-6">
-            {navigationItems.map((item) => (
-              shouldShowNavItem(item.roles) && (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className={`flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium 
+            {navigationItems.map(
+              (item) =>
+                shouldShowNavItem(item.roles) && (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className={`flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium 
                            transition-all duration-200 ease-out micro-interaction
-                           ${isActiveRoute(item.path)
-                             ? 'bg-primary-100 text-primary border border-primary-500' :'text-text-secondary hover:text-text-primary hover:bg-secondary-100'
+                           ${
+                             isActiveRoute(item.path)
+                               ? "bg-primary-100 text-primary border border-primary-500"
+                               : "text-text-secondary hover:text-text-primary hover:bg-secondary-100"
                            }`}
-                >
-                  <Icon name={item.icon} size={18} />
-                  <span>{item.label}</span>
-                </Link>
-              )
-            ))}
+                  >
+                    <Icon name={item.icon} size={18} />
+                    <span>{item.label}</span>
+                  </Link>
+                )
+            )}
           </nav>
 
           {/* User Menu & Mobile Menu Button */}
@@ -177,25 +183,34 @@ const Header = () => {
                 >
                   <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
                     <span className="text-sm font-medium text-white">
-                      {user.name.split(' ').map(n => n[0]).join('')}
+                      {user.name
+                        .split(" ")
+                        .map((n) => n[0])
+                        .join("")}
                     </span>
                   </div>
-                  <Icon 
-                    name="ChevronDown" 
-                    size={16} 
+                  <Icon
+                    name="ChevronDown"
+                    size={16}
                     className={`transition-transform duration-200 ${
-                      isUserMenuOpen ? 'rotate-180' : ''
+                      isUserMenuOpen ? "rotate-180" : ""
                     }`}
                   />
                 </button>
 
                 {/* User Dropdown */}
                 {isUserMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-56 bg-surface rounded-md shadow-elevation-3 
-                                border border-border z-dropdown">
+                  <div
+                    className="absolute right-0 mt-2 w-56 bg-surface rounded-md shadow-elevation-3 
+                                border border-border z-dropdown"
+                  >
                     <div className="px-4 py-3 border-b border-border">
-                      <p className="text-sm font-medium text-text-primary">{user.name}</p>
-                      <p className="text-xs text-text-secondary capitalize">{user.role}</p>
+                      <p className="text-sm font-medium text-text-primary">
+                        {user.name}
+                      </p>
+                      <p className="text-xs text-text-secondary capitalize">
+                        {user.role}
+                      </p>
                     </div>
                     <div className="py-1">
                       {userMenuItems.map((item) => (
@@ -278,27 +293,30 @@ const Header = () => {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div 
+        <div
           ref={mobileMenuRef}
           className="md:hidden bg-surface border-t border-border z-mobile-menu"
         >
           <div className="px-4 py-3 space-y-1">
-            {navigationItems.map((item) => (
-              shouldShowNavItem(item.roles) && (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className={`flex items-center space-x-3 px-3 py-2 rounded-md text-base font-medium 
+            {navigationItems.map(
+              (item) =>
+                shouldShowNavItem(item.roles) && (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className={`flex items-center space-x-3 px-3 py-2 rounded-md text-base font-medium 
                            transition-all duration-200 ease-out
-                           ${isActiveRoute(item.path)
-                             ? 'bg-primary-100 text-primary border border-primary-500' :'text-text-secondary hover:text-text-primary hover:bg-secondary-100'
+                           ${
+                             isActiveRoute(item.path)
+                               ? "bg-primary-100 text-primary border border-primary-500"
+                               : "text-text-secondary hover:text-text-primary hover:bg-secondary-100"
                            }`}
-                >
-                  <Icon name={item.icon} size={20} />
-                  <span>{item.label}</span>
-                </Link>
-              )
-            ))}
+                  >
+                    <Icon name={item.icon} size={20} />
+                    <span>{item.label}</span>
+                  </Link>
+                )
+            )}
           </div>
         </div>
       )}

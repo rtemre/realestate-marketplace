@@ -1,5 +1,5 @@
 // src/pages/property-details/components/LoadingState.tsx
-import React from 'react';
+import React from "react";
 
 const LoadingState = () => {
   return (
@@ -27,7 +27,10 @@ const LoadingState = () => {
               <div className="w-full h-64 md:h-96 lg:h-[500px] bg-secondary-200 rounded-lg animate-pulse"></div>
               <div className="flex space-x-2">
                 {[...Array(6)].map((_, index) => (
-                  <div key={index} className="w-20 h-20 md:w-24 md:h-24 bg-secondary-200 rounded-md animate-pulse"></div>
+                  <div
+                    key={index}
+                    className="w-20 h-20 md:w-24 md:h-24 bg-secondary-200 rounded-md animate-pulse"
+                  ></div>
                 ))}
               </div>
             </div>
@@ -38,10 +41,13 @@ const LoadingState = () => {
                 <div className="h-8 bg-secondary-200 rounded w-3/4 animate-pulse"></div>
                 <div className="h-10 bg-secondary-200 rounded w-1/2 animate-pulse"></div>
                 <div className="h-5 bg-secondary-200 rounded w-2/3 animate-pulse"></div>
-                
+
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 mt-6">
                   {[...Array(6)].map((_, index) => (
-                    <div key={index} className="text-center p-3 bg-background rounded-md">
+                    <div
+                      key={index}
+                      className="text-center p-3 bg-background rounded-md"
+                    >
                       <div className="w-6 h-6 bg-secondary-200 rounded mx-auto mb-2 animate-pulse"></div>
                       <div className="h-6 bg-secondary-200 rounded w-8 mx-auto mb-1 animate-pulse"></div>
                       <div className="h-4 bg-secondary-200 rounded w-12 mx-auto animate-pulse"></div>
