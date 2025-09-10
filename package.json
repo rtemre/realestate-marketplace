@@ -35,8 +35,8 @@
     "type-check": "tsc --noEmit",
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
-    "format": "prettier --write src/**/*.{ts,tsx}",
-    "format:check": "prettier --check src/**/*.{ts,tsx}"
+    "format": "prettier --write \"src/**/*.{ts,tsx,js}\" \"*.{js,ts,json}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,js}\" \"*.{js,ts,json}\""
   },
   "browserslist": {
     "production": [
