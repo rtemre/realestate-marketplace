@@ -1,10 +1,33 @@
 import React, { useState } from "react";
 import Icon from "../AppIcon";
 
-const PropertyActionToolbar = ({
+interface Property {
+  id: string | number;
+  title?: string;
+  isSaved?: boolean;
+  views?: number;
+  saves?: number;
+  daysOnMarket?: number;
+}
+
+interface PropertyActionToolbarProps {
+  property?: Property;
+  variant?: "card" | "detail" | "floating";
+  user?: any; // Keeping as any since it's unused
+  onSave?: (
+    _propertyId: string | number,
+    _isSaved: boolean
+  ) => Promise<void> | void;
+  onShare?: (_platform: string, _propertyId: string | number) => void;
+  onContact?: (_propertyId: string | number) => void;
+  onScheduleTour?: (_propertyId: string | number) => void;
+  className?: string;
+}
+
+const PropertyActionToolbar: React.FC<PropertyActionToolbarProps> = ({
   property,
   variant = "card",
-  user,
+  user: _user,
   onSave,
   onShare,
   onContact,
@@ -13,9 +36,10 @@ const PropertyActionToolbar = ({
 }) => {
   const [isSaved, setIsSaved] = useState(property?.isSaved || false);
   const [isShareMenuOpen, setIsShareMenuOpen] = useState(false);
-  const [isContactFormOpen, setIsContactFormOpen] = useState(false);
 
   const handleSave = async () => {
+    if (!property) return;
+
     try {
       const newSavedState = !isSaved;
       setIsSaved(newSavedState);
@@ -29,17 +53,19 @@ const PropertyActionToolbar = ({
         ? "Property saved to favorites"
         : "Property removed from favorites";
       showToast(message, "success");
-    } catch (error) {
+    } catch {
       setIsSaved(!isSaved); // Revert on error
       showToast("Failed to update saved status", "error");
     }
   };
 
-  const handleShare = (platform) => {
+  const handleShare = (platform: string) => {
+    if (!property) return;
+
     const url = window.location.href;
     const title = `Check out this property: ${property?.title || "Property Listing"}`;
 
-    const shareUrls = {
+    const shareUrls: Record<string, string> = {
       facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
       twitter: `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
       linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
@@ -68,14 +94,19 @@ const PropertyActionToolbar = ({
   };
 
   const handleContact = () => {
+    if (!property) return;
+
     if (onContact) {
       onContact(property.id);
     } else {
-      setIsContactFormOpen(true);
+      // Default behavior - open contact modal
+      showToast("Contact feature coming soon", "info");
     }
   };
 
   const handleScheduleTour = () => {
+    if (!property) return;
+
     if (onScheduleTour) {
       onScheduleTour(property.id);
     } else {
@@ -84,7 +115,10 @@ const PropertyActionToolbar = ({
     }
   };
 
-  const showToast = (message, type) => {
+  const showToast = (
+    message: string,
+    type: "success" | "error" | "info" | "warning"
+  ) => {
     // Simple toast implementation - in real app this would use a toast library
     const toast = document.createElement("div");
     toast.className = `fixed top-4 right-4 px-4 py-2 rounded-md text-white z-modal toast-slide-in

@@ -1,8 +1,8 @@
 // src/pages/property-details/components/MortgageCalculator.tsx
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Icon from "../../../components/AppIcon";
 
-const MortgageCalculator = ({ propertyPrice }) => {
+const MortgageCalculator = ({ propertyPrice }: { propertyPrice: number }) => {
   const [loanAmount, setLoanAmount] = useState(propertyPrice * 0.8); // 20% down
   const [downPayment, setDownPayment] = useState(propertyPrice * 0.2);
   const [interestRate, setInterestRate] = useState(6.5);
@@ -66,7 +66,7 @@ const MortgageCalculator = ({ propertyPrice }) => {
     setTotalMonthlyPayment(principal + propertyTax + insurance + pmi + hoaFees);
   };
 
-  const formatCurrency = (amount) => {
+  const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat("en-US", {
       style: "currency",
       currency: "USD",
@@ -75,11 +75,11 @@ const MortgageCalculator = ({ propertyPrice }) => {
     }).format(amount);
   };
 
-  const formatNumber = (num) => {
+  const formatNumber = (num: number) => {
     return new Intl.NumberFormat("en-US").format(num);
   };
 
-  const handleDownPaymentPercentageChange = (percentage) => {
+  const handleDownPaymentPercentageChange = (percentage: number) => {
     const newDownPayment = (propertyPrice * percentage) / 100;
     setDownPayment(newDownPayment);
   };

@@ -1,5 +1,4 @@
 // src/pages/property-details/components/PropertyOverview.tsx
-import React from "react";
 import Icon from "../../../components/AppIcon";
 import Image from "../../../components/AppImage";
 
@@ -9,8 +8,14 @@ const PropertyOverview = ({
   onSave,
   onShare,
   onContact,
+}: {
+  property?: any;
+  isSaved: boolean;
+  onSave: () => void;
+  onShare: () => void;
+  onContact: () => void;
 }) => {
-  const formatPrice = (price) => {
+  const formatPrice = (price: number) => {
     return new Intl.NumberFormat("en-US", {
       style: "currency",
       currency: "USD",
@@ -19,11 +24,11 @@ const PropertyOverview = ({
     }).format(price);
   };
 
-  const formatNumber = (num) => {
+  const formatNumber = (num: number) => {
     return new Intl.NumberFormat("en-US").format(num);
   };
 
-  const getPropertyAge = (yearBuilt) => {
+  const getPropertyAge = (yearBuilt: number) => {
     const currentYear = new Date().getFullYear();
     const age = currentYear - yearBuilt;
     return age === 0 ? "New Construction" : `${age} years old`;

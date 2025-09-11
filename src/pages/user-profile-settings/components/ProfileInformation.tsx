@@ -2,7 +2,13 @@
 import React, { useState, useRef } from "react";
 import Icon from "../../../components/AppIcon";
 
-const ProfileInformation = ({ user, onDataChange }) => {
+const ProfileInformation = ({
+  user,
+  onDataChange,
+}: {
+  user?: any;
+  onDataChange?: () => void;
+}) => {
   const [formData, setFormData] = useState({
     name: user?.name || "",
     email: user?.email || "",
@@ -15,10 +21,10 @@ const ProfileInformation = ({ user, onDataChange }) => {
     user?.avatar || "/assets/images/profile_default.png"
   );
   const [showCropModal, setShowCropModal] = useState(false);
-  const [tempImage, setTempImage] = useState(null);
-  const fileInputRef = useRef(null);
+  const [tempImage, setTempImage] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleInputChange = (field, value) => {
+  const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
     onDataChange?.();
   };
@@ -27,12 +33,12 @@ const ProfileInformation = ({ user, onDataChange }) => {
     fileInputRef.current?.click();
   };
 
-  const handleFileSelect = (event) => {
+  const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file && file.type.startsWith("image/")) {
       const reader = new FileReader();
       reader.onload = (e) => {
-        setTempImage(e.target?.result);
+        setTempImage(e.target?.result as string);
         setShowCropModal(true);
       };
       reader.readAsDataURL(file);
@@ -77,8 +83,9 @@ const ProfileInformation = ({ user, onDataChange }) => {
                 src={avatar}
                 alt="Profile"
                 className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-110"
-                onError={(e) => {
-                  e.target.src = "/assets/images/profile_default.png";
+                onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+                  const target = e.target as HTMLImageElement;
+                  target.src = "/assets/images/profile_default.png";
                 }}
               />
             </div>

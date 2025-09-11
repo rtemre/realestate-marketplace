@@ -1,11 +1,56 @@
 // src/pages/property-details/components/PropertyTabs.tsx
-import React, { useRef } from "react";
 import Icon from "../../../components/AppIcon";
 
-const PropertyTabs = ({ property, activeTab, onTabChange }) => {
-  const mapRef = useRef(null);
+interface PropertyHistory {
+  event: string;
+  date: string;
+  price: number;
+}
 
-  const tabs = [
+interface NearbyPlace {
+  name: string;
+  type: string;
+  distance: string;
+}
+
+interface Neighborhood {
+  walkScore: number;
+  transitScore: number;
+  bikeScore: number;
+  nearbyPlaces?: NearbyPlace[];
+}
+
+interface School {
+  name: string;
+  type: string;
+  rating: number;
+  distance: string;
+}
+
+interface Coordinates {
+  lat: number;
+  lng: number;
+}
+
+interface Property {
+  description?: string;
+  propertyHistory?: PropertyHistory[];
+  amenities?: string[];
+  neighborhood?: Neighborhood;
+  coordinates?: Coordinates;
+  schools?: School[];
+}
+
+const PropertyTabs = ({
+  property,
+  activeTab,
+  onTabChange,
+}: {
+  property?: Property;
+  activeTab: string;
+  onTabChange: (_tab: string) => void;
+}) => {
+  const tabs: { id: string; label: string; icon: string }[] = [
     { id: "description", label: "Description", icon: "FileText" },
     { id: "amenities", label: "Amenities", icon: "Star" },
     { id: "location", label: "Location", icon: "MapPin" },
@@ -24,7 +69,7 @@ const PropertyTabs = ({ property, activeTab, onTabChange }) => {
             Price History
           </h3>
           <div className="space-y-3">
-            {property.propertyHistory.map((event, index) => (
+            {property.propertyHistory.map((event: PropertyHistory, index) => (
               <div
                 key={index}
                 className="flex items-center justify-between py-2 border-b border-border last:border-b-0"
@@ -52,7 +97,7 @@ const PropertyTabs = ({ property, activeTab, onTabChange }) => {
   const renderAmenities = () => (
     <div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        {property?.amenities?.map((amenity, index) => (
+        {property?.amenities?.map((amenity: string, index) => (
           <div
             key={index}
             className="flex items-center space-x-3 p-3 bg-background rounded-md"
@@ -154,39 +199,43 @@ const PropertyTabs = ({ property, activeTab, onTabChange }) => {
             Nearby Places
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {property.neighborhood.nearbyPlaces.map((place, index) => (
-              <div
-                key={index}
-                className="flex items-center justify-between p-3 bg-background rounded-md"
-              >
-                <div className="flex items-center space-x-3">
-                  <Icon
-                    name={
-                      place.type === "Park"
-                        ? "Trees"
-                        : place.type === "Shopping"
-                          ? "ShoppingBag"
-                          : place.type === "Transit"
-                            ? "Train"
-                            : place.type === "Grocery"
-                              ? "ShoppingCart"
-                              : "MapPin"
-                    }
-                    size={16}
-                    className="text-primary"
-                  />
-                  <div>
-                    <p className="font-medium text-text-primary">
-                      {place.name}
-                    </p>
-                    <p className="text-sm text-text-secondary">{place.type}</p>
+            {property.neighborhood.nearbyPlaces.map(
+              (place: NearbyPlace, index) => (
+                <div
+                  key={index}
+                  className="flex items-center justify-between p-3 bg-background rounded-md"
+                >
+                  <div className="flex items-center space-x-3">
+                    <Icon
+                      name={
+                        place.type === "Park"
+                          ? "Trees"
+                          : place.type === "Shopping"
+                            ? "ShoppingBag"
+                            : place.type === "Transit"
+                              ? "Train"
+                              : place.type === "Grocery"
+                                ? "ShoppingCart"
+                                : "MapPin"
+                      }
+                      size={16}
+                      className="text-primary"
+                    />
+                    <div>
+                      <p className="font-medium text-text-primary">
+                        {place.name}
+                      </p>
+                      <p className="text-sm text-text-secondary">
+                        {place.type}
+                      </p>
+                    </div>
                   </div>
+                  <span className="text-sm font-medium text-primary">
+                    {place.distance}
+                  </span>
                 </div>
-                <span className="text-sm font-medium text-primary">
-                  {place.distance}
-                </span>
-              </div>
-            ))}
+              )
+            )}
           </div>
         </div>
       )}
@@ -197,7 +246,7 @@ const PropertyTabs = ({ property, activeTab, onTabChange }) => {
     <div>
       {property?.schools && property.schools.length > 0 ? (
         <div className="space-y-4">
-          {property.schools.map((school, index) => (
+          {property.schools.map((school: School, index) => (
             <div key={index} className="p-4 bg-background rounded-md">
               <div className="flex items-center justify-between mb-2">
                 <div>

@@ -2,33 +2,66 @@
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
 
-const AccountSettings = ({ user, onDataChange }) => {
+interface User {
+  role?: string;
+}
+
+interface PasswordData {
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}
+
+interface EmailPreferences {
+  listingAlerts: boolean;
+  priceDrops: boolean;
+  newListings: boolean;
+  marketReports: boolean;
+  promotions: boolean;
+}
+
+interface NotificationSettings {
+  showingConfirmations: boolean;
+  messageNotifications: boolean;
+  leadAlerts: boolean;
+  marketingEmails: boolean;
+  smsNotifications: boolean;
+}
+
+const AccountSettings = ({
+  user,
+  onDataChange,
+}: {
+  user?: User;
+  onDataChange?: () => void;
+}) => {
   const [showPasswordForm, setShowPasswordForm] = useState(false);
-  const [passwordData, setPasswordData] = useState({
+  const [passwordData, setPasswordData] = useState<PasswordData>({
     currentPassword: "",
     newPassword: "",
     confirmPassword: "",
   });
-  const [emailPreferences, setEmailPreferences] = useState({
+  const [emailPreferences, setEmailPreferences] = useState<EmailPreferences>({
     listingAlerts: true,
     priceDrops: true,
     newListings: false,
     marketReports: true,
     promotions: false,
   });
-  const [notificationSettings, setNotificationSettings] = useState({
-    showingConfirmations: true,
-    messageNotifications: true,
-    leadAlerts: user?.role === "agent",
-    marketingEmails: false,
-    smsNotifications: true,
-  });
+  const [notificationSettings, setNotificationSettings] =
+    useState<NotificationSettings>({
+      showingConfirmations: true,
+      messageNotifications: true,
+      leadAlerts: user?.role === "agent",
+      marketingEmails: false,
+      smsNotifications: true,
+    });
 
-  const handlePasswordChange = (field, value) => {
+  const handlePasswordChange = (field: keyof PasswordData, value: string) => {
     setPasswordData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handlePasswordSubmit = (e) => {
+  const handlePasswordSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (passwordData.newPassword !== passwordData.confirmPassword) {
       alert("New passwords do not match");
@@ -45,11 +78,21 @@ const AccountSettings = ({ user, onDataChange }) => {
     onDataChange?.();
   };
 
-  const handlePreferenceChange = (category, field, value) => {
+  const handlePreferenceChange = (
+    category: "email" | "notification",
+    field: string,
+    value: boolean
+  ) => {
     if (category === "email") {
-      setEmailPreferences((prev) => ({ ...prev, [field]: value }));
+      setEmailPreferences((prev) => ({
+        ...prev,
+        [field as keyof EmailPreferences]: value,
+      }));
     } else {
-      setNotificationSettings((prev) => ({ ...prev, [field]: value }));
+      setNotificationSettings((prev) => ({
+        ...prev,
+        [field as keyof NotificationSettings]: value,
+      }));
     }
     onDataChange?.();
   };
@@ -98,7 +141,7 @@ const AccountSettings = ({ user, onDataChange }) => {
                   type="password"
                   id="currentPassword"
                   value={passwordData.currentPassword}
-                  onChange={(e) =>
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     handlePasswordChange("currentPassword", e.target.value)
                   }
                   className="block w-full px-4 py-3 border border-border rounded-md shadow-sm focus:border-border-focus focus:ring-2 focus:ring-primary-500 transition-all duration-200"
@@ -117,7 +160,7 @@ const AccountSettings = ({ user, onDataChange }) => {
                   type="password"
                   id="newPassword"
                   value={passwordData.newPassword}
-                  onChange={(e) =>
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     handlePasswordChange("newPassword", e.target.value)
                   }
                   className="block w-full px-4 py-3 border border-border rounded-md shadow-sm focus:border-border-focus focus:ring-2 focus:ring-primary-500 transition-all duration-200"
@@ -136,7 +179,7 @@ const AccountSettings = ({ user, onDataChange }) => {
                   type="password"
                   id="confirmPassword"
                   value={passwordData.confirmPassword}
-                  onChange={(e) =>
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     handlePasswordChange("confirmPassword", e.target.value)
                   }
                   className="block w-full px-4 py-3 border border-border rounded-md shadow-sm focus:border-border-focus focus:ring-2 focus:ring-primary-500 transition-all duration-200"
@@ -204,8 +247,8 @@ const AccountSettings = ({ user, onDataChange }) => {
                   <input
                     type="checkbox"
                     id={key}
-                    checked={emailPreferences[key]}
-                    onChange={(e) =>
+                    checked={emailPreferences[key as keyof EmailPreferences]}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                       handlePreferenceChange("email", key, e.target.checked)
                     }
                     className="sr-only peer"
@@ -255,8 +298,10 @@ const AccountSettings = ({ user, onDataChange }) => {
                     <input
                       type="checkbox"
                       id={`notif-${key}`}
-                      checked={notificationSettings[key]}
-                      onChange={(e) =>
+                      checked={
+                        notificationSettings[key as keyof NotificationSettings]
+                      }
+                      onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                         handlePreferenceChange(
                           "notification",
                           key,

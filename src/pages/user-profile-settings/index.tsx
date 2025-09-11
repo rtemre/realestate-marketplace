@@ -1,5 +1,5 @@
 // src/pages/user-profile-settings/index.tsx
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Header from "../../components/ui/Header";
 import ProfileInformation from "./components/ProfileInformation";
 import AccountSettings from "./components/AccountSettings";
@@ -117,7 +117,7 @@ const UserProfileSettings = () => {
     }
   }, [hasUnsavedChanges]);
 
-  const handleTabChange = (tabId) => {
+  const handleTabChange = (tabId: string) => {
     if (hasUnsavedChanges) {
       if (
         window.confirm(
@@ -299,7 +299,6 @@ const UserProfileSettings = () => {
                   <ActiveTabComponent
                     user={user}
                     onDataChange={handleDataChange}
-                    hasUnsavedChanges={hasUnsavedChanges}
                   />
                 )}
               </div>

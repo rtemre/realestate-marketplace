@@ -4,12 +4,29 @@ import { Link } from "react-router-dom";
 import Icon from "../../../components/AppIcon";
 import Image from "../../../components/AppImage";
 
-const SimilarProperties = ({ properties = [] }) => {
+interface Property {
+  id: number;
+  title: string;
+  price: number;
+  address: string;
+  bedrooms: number;
+  bathrooms: number;
+  sqft: number;
+  images: string[];
+}
+
+interface SimilarPropertiesProps {
+  properties?: Property[];
+}
+
+const SimilarProperties: React.FC<SimilarPropertiesProps> = ({
+  properties = [],
+}) => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const containerRef = useRef(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   // Updated property images with latest real estate photos
-  const updatePropertyImages = (property) => {
+  const updatePropertyImages = (property: Property): Property => {
     const updatedImages = [
       "https://images.pexels.com/photos/2121121/pexels-photo-2121121.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop",
       "https://images.pixabay.com/photo/2016/11/18/17/46/house-1836070_1280.jpg",
@@ -21,7 +38,7 @@ const SimilarProperties = ({ properties = [] }) => {
 
     // Check if property has outdated images
     const hasOutdatedImages = property?.images?.some(
-      (img) =>
+      (img: string) =>
         !img?.includes("w=800") ||
         img?.includes("very-old-image-url") ||
         img?.includes("outdated-photo")
@@ -35,7 +52,7 @@ const SimilarProperties = ({ properties = [] }) => {
     };
   };
 
-  const formatPrice = (price) => {
+  const formatPrice = (price: number): string => {
     return new Intl.NumberFormat("en-US", {
       style: "currency",
       currency: "USD",
@@ -44,13 +61,14 @@ const SimilarProperties = ({ properties = [] }) => {
     }).format(price);
   };
 
-  const formatNumber = (num) => {
+  const formatNumber = (num: number): string => {
     return new Intl.NumberFormat("en-US").format(num);
   };
 
-  const scrollToIndex = (index) => {
+  const scrollToIndex = (index: number): void => {
     if (containerRef.current) {
-      const cardWidth = containerRef.current.children[0]?.offsetWidth || 0;
+      const cardWidth =
+        (containerRef.current.children[0] as HTMLElement)?.offsetWidth || 0;
       const gap = 16; // gap-4 = 1rem = 16px
       const scrollPosition = index * (cardWidth + gap);
 

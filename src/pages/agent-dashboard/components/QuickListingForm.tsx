@@ -2,8 +2,36 @@
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
 
-const QuickListingForm = ({ onClose, onSubmit }) => {
-  const [formData, setFormData] = useState({
+interface Photo {
+  id: number;
+  file: File;
+  preview: string;
+}
+
+interface FormData {
+  address: string;
+  city: string;
+  state: string;
+  zipCode: string;
+  price: string;
+  propertyType: string;
+  bedrooms: string;
+  bathrooms: string;
+  squareFootage: string;
+  description: string;
+  mlsIntegration: boolean;
+}
+
+interface QuickListingFormProps {
+  onClose?: () => void;
+  onSubmit?: (_data: FormData & { photos: File[] }) => Promise<void>;
+}
+
+const QuickListingForm: React.FC<QuickListingFormProps> = ({
+  onClose,
+  onSubmit,
+}) => {
+  const [formData, setFormData] = useState<FormData>({
     address: "",
     city: "",
     state: "",
@@ -16,9 +44,9 @@ const QuickListingForm = ({ onClose, onSubmit }) => {
     description: "",
     mlsIntegration: true,
   });
-  const [photos, setPhotos] = useState([]);
+  const [photos, setPhotos] = useState<Photo[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   const propertyTypes = [
     "Single Family Home",
@@ -29,8 +57,14 @@ const QuickListingForm = ({ onClose, onSubmit }) => {
     "Commercial",
   ];
 
-  const handleInputChange = (e) => {
-    const { name, value, type, checked } = e.target;
+  const handleInputChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >
+  ) => {
+    const { name, value, type } = e.target;
+    const checked = (e.target as HTMLInputElement).checked;
+
     setFormData((prev) => ({
       ...prev,
       [name]: type === "checkbox" ? checked : value,
@@ -42,8 +76,8 @@ const QuickListingForm = ({ onClose, onSubmit }) => {
     }
   };
 
-  const handlePhotoUpload = (e) => {
-    const files = Array.from(e.target.files);
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
     const newPhotos = files.map((file) => ({
       id: Date.now() + Math.random(),
       file,
@@ -52,7 +86,7 @@ const QuickListingForm = ({ onClose, onSubmit }) => {
     setPhotos((prev) => [...prev, ...newPhotos]);
   };
 
-  const removePhoto = (photoId) => {
+  const removePhoto = (photoId: number) => {
     setPhotos((prev) => {
       const photo = prev.find((p) => p.id === photoId);
       if (photo?.preview) {
@@ -63,7 +97,7 @@ const QuickListingForm = ({ onClose, onSubmit }) => {
   };
 
   const validateForm = () => {
-    const newErrors = {};
+    const newErrors: Record<string, string> = {};
 
     if (!formData.address?.trim()) newErrors.address = "Address is required";
     if (!formData.city?.trim()) newErrors.city = "City is required";
@@ -85,7 +119,7 @@ const QuickListingForm = ({ onClose, onSubmit }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!validateForm()) return;
@@ -420,7 +454,7 @@ const QuickListingForm = ({ onClose, onSubmit }) => {
               Cancel
             </button>
             <button
-              onClick={handleSubmit}
+              onClick={() => handleSubmit({} as any)}
               disabled={isSubmitting}
               className="bg-primary text-white px-6 py-2 rounded-md font-medium hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 ease-out micro-interaction"
             >

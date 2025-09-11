@@ -14,9 +14,76 @@ import ContactForm from "./components/ContactForm";
 import SimilarProperties from "./components/SimilarProperties";
 import LoadingState from "./components/LoadingState";
 
-const PropertyDetails = () => {
+interface Agent {
+  name: string;
+  phone: string;
+  email: string;
+  avatar: string;
+  rating: number;
+  reviewsCount: number;
+  bio: string;
+}
+
+interface Coordinates {
+  lat: number;
+  lng: number;
+}
+
+interface School {
+  name: string;
+  type: string;
+  rating: number;
+  distance: string;
+}
+
+interface NearbyPlace {
+  name: string;
+  type: string;
+  distance: string;
+}
+
+interface Neighborhood {
+  walkScore: number;
+  transitScore: number;
+  bikeScore: number;
+  nearbyPlaces: NearbyPlace[];
+}
+
+interface PropertyHistory {
+  date: string;
+  event: string;
+  price: number;
+}
+
+interface Property {
+  id: number;
+  title: string;
+  price: number;
+  address: string;
+  bedrooms: number;
+  bathrooms: number;
+  sqft: number;
+  propertyType: string;
+  yearBuilt: number;
+  lotSize: number | null;
+  parkingSpaces: number;
+  images: string[];
+  agent: Agent;
+  coordinates: Coordinates;
+  daysOnMarket: number;
+  mls: string;
+  description: string;
+  amenities: string[];
+  schools: School[];
+  neighborhood: Neighborhood;
+  propertyHistory: PropertyHistory[];
+  virtualTour?: string;
+  video?: string;
+}
+
+const PropertyDetails: React.FC = () => {
   const [searchParams] = useSearchParams();
-  const [property, setProperty] = useState(null);
+  const [property, setProperty] = useState<Property | null>(null);
   const [loading, setLoading] = useState(true);
   const [isSaved, setIsSaved] = useState(false);
   const [activeTab, setActiveTab] = useState("description");
@@ -325,7 +392,7 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
             <div className="lg:col-span-2 space-y-6">
               {/* Image Gallery */}
               <ImageGallery
-                images={property.images}
+                images={property.images as any}
                 title={property.title}
                 virtualTour={property.virtualTour}
                 video={property.video}
@@ -453,7 +520,7 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
 
           {/* Similar Properties */}
           <div className="mt-12">
-            <SimilarProperties properties={similarProperties} />
+            <SimilarProperties properties={similarProperties as any} />
           </div>
         </div>
       </main>

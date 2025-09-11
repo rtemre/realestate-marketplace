@@ -2,8 +2,33 @@
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
 
-const FavoriteProperties = ({ user, onDataChange }) => {
-  const [favoriteProperties, setFavoriteProperties] = useState([
+interface FavoriteProperty {
+  id: string;
+  title: string;
+  address: string;
+  price: string;
+  beds: number;
+  baths: number;
+  sqft: number;
+  image: string;
+  dateAdded: string;
+  status: string;
+  listingAgent: string;
+  lastPriceChange: string | null;
+}
+
+interface FavoritePropertiesProps {
+  user?: any;
+  onDataChange?: () => void;
+}
+
+const FavoriteProperties: React.FC<FavoritePropertiesProps> = ({
+  user: _user,
+  onDataChange,
+}) => {
+  const [favoriteProperties, setFavoriteProperties] = useState<
+    FavoriteProperty[]
+  >([
     {
       id: "1",
       title: "Modern Downtown Condo",
@@ -49,12 +74,12 @@ const FavoriteProperties = ({ user, onDataChange }) => {
       lastPriceChange: null,
     },
   ]);
-  const [selectedProperties, setSelectedProperties] = useState([]);
+  const [selectedProperties, setSelectedProperties] = useState<string[]>([]);
   const [showShareModal, setShowShareModal] = useState(false);
   const [sortBy, setSortBy] = useState("dateAdded");
   const [filterBy, setFilterBy] = useState("all");
 
-  const handleRemoveFavorite = (propertyId) => {
+  const handleRemoveFavorite = (propertyId: string) => {
     if (window.confirm("Remove this property from your favorites?")) {
       setFavoriteProperties((prev) =>
         prev.filter((prop) => prop.id !== propertyId)
@@ -80,7 +105,7 @@ const FavoriteProperties = ({ user, onDataChange }) => {
     }
   };
 
-  const handleSelectProperty = (propertyId) => {
+  const handleSelectProperty = (propertyId: string) => {
     setSelectedProperties((prev) =>
       prev.includes(propertyId)
         ? prev.filter((id) => id !== propertyId)
@@ -105,7 +130,7 @@ const FavoriteProperties = ({ user, onDataChange }) => {
     setShowShareModal(true);
   };
 
-  const getStatusBadge = (status) => {
+  const getStatusBadge = (status: string) => {
     switch (status) {
       case "active":
         return (
@@ -140,7 +165,9 @@ const FavoriteProperties = ({ user, onDataChange }) => {
     return filtered.sort((a, b) => {
       switch (sortBy) {
         case "dateAdded":
-          return new Date(b.dateAdded) - new Date(a.dateAdded);
+          return (
+            new Date(b.dateAdded).getTime() - new Date(a.dateAdded).getTime()
+          );
         case "price":
           return (
             parseInt(b.price.replace(/[^0-9]/g, "")) -
@@ -272,8 +299,11 @@ const FavoriteProperties = ({ user, onDataChange }) => {
                       src={property.image}
                       alt={property.title}
                       className="w-full h-48 object-cover"
-                      onError={(e) => {
-                        e.target.src = "/assets/images/no_image.png";
+                      onError={(
+                        e: React.SyntheticEvent<HTMLImageElement, Event>
+                      ) => {
+                        const target = e.target as HTMLImageElement;
+                        target.src = "/assets/images/no_image.png";
                       }}
                     />
 

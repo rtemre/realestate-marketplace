@@ -2,7 +2,15 @@
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
 
-const ActivityHistory = ({ user, onDataChange }) => {
+interface ActivityHistoryProps {
+  user?: any;
+  onDataChange?: () => void;
+}
+
+const ActivityHistory: React.FC<ActivityHistoryProps> = ({
+  user: _user,
+  onDataChange: _onDataChange,
+}) => {
   const [selectedPeriod, setSelectedPeriod] = useState("30days");
   const [selectedType, setSelectedType] = useState("all");
   const [showExportModal, setShowExportModal] = useState(false);
@@ -92,7 +100,7 @@ const ActivityHistory = ({ user, onDataChange }) => {
     { value: "login", label: "Logins" },
   ];
 
-  const getActivityIcon = (type) => {
+  const getActivityIcon = (type: string): string => {
     switch (type) {
       case "property_view":
         return "Eye";
@@ -113,7 +121,7 @@ const ActivityHistory = ({ user, onDataChange }) => {
     }
   };
 
-  const getActivityColor = (type) => {
+  const getActivityColor = (type: string): string => {
     switch (type) {
       case "property_view":
         return "text-primary";
@@ -134,13 +142,17 @@ const ActivityHistory = ({ user, onDataChange }) => {
     }
   };
 
-  const formatTimestamp = (timestamp) => {
+  const formatTimestamp = (timestamp: string): string => {
     const date = new Date(timestamp);
     const now = new Date();
-    const diffInHours = Math.floor((now - date) / (1000 * 60 * 60));
+    const diffInHours = Math.floor(
+      (now.getTime() - date.getTime()) / (1000 * 60 * 60)
+    );
 
     if (diffInHours < 1) {
-      const diffInMinutes = Math.floor((now - date) / (1000 * 60));
+      const diffInMinutes = Math.floor(
+        (now.getTime() - date.getTime()) / (1000 * 60)
+      );
       return `${diffInMinutes} minutes ago`;
     } else if (diffInHours < 24) {
       return `${diffInHours} hours ago`;
@@ -166,19 +178,27 @@ const ActivityHistory = ({ user, onDataChange }) => {
 
     switch (selectedPeriod) {
       case "7days":
-        return now - activityDate <= 7 * 24 * 60 * 60 * 1000;
+        return (
+          now.getTime() - activityDate.getTime() <= 7 * 24 * 60 * 60 * 1000
+        );
       case "30days":
-        return now - activityDate <= 30 * 24 * 60 * 60 * 1000;
+        return (
+          now.getTime() - activityDate.getTime() <= 30 * 24 * 60 * 60 * 1000
+        );
       case "90days":
-        return now - activityDate <= 90 * 24 * 60 * 60 * 1000;
+        return (
+          now.getTime() - activityDate.getTime() <= 90 * 24 * 60 * 60 * 1000
+        );
       case "1year":
-        return now - activityDate <= 365 * 24 * 60 * 60 * 1000;
+        return (
+          now.getTime() - activityDate.getTime() <= 365 * 24 * 60 * 60 * 1000
+        );
       default:
         return true;
     }
   });
 
-  const handleExportData = (format) => {
+  const handleExportData = (format: string) => {
     const exportData = {
       exportDate: new Date().toISOString(),
       period: selectedPeriod,
@@ -187,11 +207,13 @@ const ActivityHistory = ({ user, onDataChange }) => {
       activities: filteredActivities,
     };
 
-    let dataStr, filename, mimeType;
+    let dataStr: string;
+    let filename: string;
+    let mimeType: string;
 
     if (format === "json") {
       dataStr = JSON.stringify(exportData, null, 2);
-      filename = `activity-history-${new Date().toISOString().split("T")[0]}.tson`;
+      filename = `activity-history-${new Date().toISOString().split("T")[0]}.json`;
       mimeType = "application/json";
     } else if (format === "csv") {
       const headers = ["Date", "Type", "Title", "Description"];
@@ -208,6 +230,8 @@ const ActivityHistory = ({ user, onDataChange }) => {
 
       filename = `activity-history-${new Date().toISOString().split("T")[0]}.csv`;
       mimeType = "text/csv";
+    } else {
+      return; // Invalid format
     }
 
     const dataBlob = new Blob([dataStr], { type: mimeType });
@@ -223,8 +247,8 @@ const ActivityHistory = ({ user, onDataChange }) => {
     setShowExportModal(false);
   };
 
-  const getActivityStats = () => {
-    const stats = {};
+  const getActivityStats = (): Record<string, number> => {
+    const stats: Record<string, number> = {};
     filteredActivities.forEach((activity) => {
       stats[activity.type] = (stats[activity.type] || 0) + 1;
     });

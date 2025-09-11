@@ -1,17 +1,28 @@
 import React from "react";
 import Icon from "./AppIcon";
 
-class ErrorBoundary extends React.Component {
-  constructor(props) {
+interface ErrorBoundaryProps {
+  children: React.ReactNode;
+}
+
+interface ErrorBoundaryState {
+  hasError: boolean;
+}
+
+class ErrorBoundary extends React.Component<
+  ErrorBoundaryProps,
+  ErrorBoundaryState
+> {
+  constructor(props: ErrorBoundaryProps) {
     super(props);
     this.state = { hasError: false };
   }
 
-  static getDerivedStateFromError(error) {
+  static getDerivedStateFromError(): ErrorBoundaryState {
     return { hasError: true };
   }
 
-  componentDidCatch(error, errorInfo) {
+  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     console.log("Error caught by ErrorBoundary:", error, errorInfo);
   }
 
@@ -19,7 +30,7 @@ class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       return (
         <div className="min-h-screen flex items-center justify-center bg-neutral-50">
-          <div cl assName="text-center p-8 max-w-md">
+          <div className="text-center p-8 max-w-md">
             <div className="flex justify-center items-center mb-2">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -55,7 +66,7 @@ class ErrorBoundary extends React.Component {
               <h1 className="text-2xl font-medium text-neutral-800">
                 Something went wrong
               </h1>
-              <p className="text-neutral-600 text-base w w-8/12 mx-auto">
+              <p className="text-neutral-600 text-base w-8/12 mx-auto">
                 We encountered an unexpected error while processing your
                 request.
               </p>

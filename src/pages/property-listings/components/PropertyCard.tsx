@@ -3,7 +3,34 @@ import { Link } from "react-router-dom";
 import Icon from "../../../components/AppIcon";
 import Image from "../../../components/AppImage";
 
-const PropertyCard = ({
+interface Agent {
+  name?: string;
+  avatar?: string;
+  phone?: string;
+}
+
+interface Property {
+  id?: string | number;
+  title?: string;
+  address?: string;
+  price?: number;
+  bedrooms?: number;
+  bathrooms?: number;
+  sqft?: number;
+  images?: string[];
+  isSaved?: boolean;
+  daysOnMarket?: number;
+  agent?: Agent;
+}
+
+interface PropertyCardProps {
+  property?: Property;
+  variant?: "card" | "list";
+  onSave?: (_propertyId: string | number, _isSaved: boolean) => void;
+  isHighlighted?: boolean;
+}
+
+const PropertyCard: React.FC<PropertyCardProps> = ({
   property,
   variant = "card",
   onSave,
@@ -37,7 +64,7 @@ const PropertyCard = ({
     ? updatedImages
     : property?.images || updatedImages;
 
-  const formatPrice = (price) => {
+  const formatPrice = (price: number): string => {
     return new Intl.NumberFormat("en-US", {
       style: "currency",
       currency: "USD",
@@ -46,19 +73,26 @@ const PropertyCard = ({
     }).format(price);
   };
 
-  const formatNumber = (num) => {
+  const formatNumber = (num: number): string => {
     return new Intl.NumberFormat("en-US").format(num);
   };
 
-  const handleSave = (e) => {
+  const handleSave = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
-    if (onSave) {
-      onSave(property?.id, !property?.isSaved);
+    if (
+      onSave &&
+      property?.id !== undefined &&
+      property?.isSaved !== undefined
+    ) {
+      onSave(property.id, !property.isSaved);
     }
   };
 
-  const handleImageNavigation = (direction, e) => {
+  const handleImageNavigation = (
+    direction: string,
+    e: React.MouseEvent<HTMLButtonElement>
+  ) => {
     e.preventDefault();
     e.stopPropagation();
 
@@ -73,11 +107,13 @@ const PropertyCard = ({
     }
   };
 
-  const handleContactAgent = (e) => {
+  const handleContactAgent = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
     // Handle contact agent action
-    window.open(`tel:${property?.agent?.phone}`, "_self");
+    if (property?.agent?.phone) {
+      window.open(`tel:${property.agent.phone}`, "_self");
+    }
   };
 
   if (variant === "list") {
@@ -164,15 +200,18 @@ const PropertyCard = ({
                     {property?.title}
                   </h3>
                   <p className="text-2xl font-bold text-primary">
-                    {formatPrice(property?.price)}
+                    {property?.price
+                      ? formatPrice(property.price)
+                      : "Price TBD"}
                   </p>
                 </div>
 
-                {property?.daysOnMarket <= 7 && (
-                  <span className="bg-success-100 text-success px-2 py-1 rounded-md text-xs font-medium">
-                    New
-                  </span>
-                )}
+                {property?.daysOnMarket !== undefined &&
+                  property.daysOnMarket <= 7 && (
+                    <span className="bg-success-100 text-success px-2 py-1 rounded-md text-xs font-medium">
+                      New
+                    </span>
+                  )}
               </div>
 
               <p className="text-text-secondary text-sm mb-3 truncate">
@@ -191,7 +230,9 @@ const PropertyCard = ({
                 </div>
                 <div className="flex items-center space-x-1">
                   <Icon name="Square" size={16} />
-                  <span>{formatNumber(property?.sqft)} sqft</span>
+                  <span>
+                    {property?.sqft ? formatNumber(property.sqft) : "N/A"} sqft
+                  </span>
                 </div>
               </div>
 
@@ -199,8 +240,10 @@ const PropertyCard = ({
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
                   <Image
-                    src={property?.agent?.avatar}
-                    alt={property?.agent?.name}
+                    src={
+                      property?.agent?.avatar || "/assets/images/no_image.png"
+                    }
+                    alt={property?.agent?.name || "Agent"}
                     className="w-6 h-6 rounded-full object-cover"
                   />
                   <span className="text-sm text-text-secondary">
@@ -300,7 +343,7 @@ const PropertyCard = ({
         </button>
 
         {/* New Badge */}
-        {property?.daysOnMarket <= 7 && (
+        {property?.daysOnMarket !== undefined && property.daysOnMarket <= 7 && (
           <div className="absolute top-3 left-3 bg-success text-white px-2 py-1 rounded-md text-xs font-medium">
             New
           </div>
@@ -315,7 +358,7 @@ const PropertyCard = ({
               {property?.title}
             </h3>
             <p className="text-xl font-bold text-primary">
-              {formatPrice(property?.price)}
+              {property?.price ? formatPrice(property.price) : "Price TBD"}
             </p>
           </div>
         </div>
@@ -336,7 +379,9 @@ const PropertyCard = ({
           </div>
           <div className="flex items-center space-x-1">
             <Icon name="Square" size={16} />
-            <span>{formatNumber(property?.sqft)} sqft</span>
+            <span>
+              {property?.sqft ? formatNumber(property.sqft) : "N/A"} sqft
+            </span>
           </div>
         </div>
 
@@ -344,8 +389,8 @@ const PropertyCard = ({
         <div className="flex items-center justify-between pt-3 border-t border-border">
           <div className="flex items-center space-x-2">
             <Image
-              src={property?.agent?.avatar}
-              alt={property?.agent?.name}
+              src={property?.agent?.avatar || "/assets/images/no_image.png"}
+              alt={property?.agent?.name || "Agent"}
               className="w-8 h-8 rounded-full object-cover"
             />
             <div>

@@ -3,21 +3,51 @@ import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
 import Image from "../../../components/AppImage";
 
-const ContactForm = ({ property, agent, onClose }) => {
-  const [formData, setFormData] = useState({
+interface Property {
+  title?: string;
+  address?: string;
+}
+
+interface Agent {
+  name?: string;
+  avatar?: string;
+}
+
+interface FormData {
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+  contactMethod: string;
+  preferredTime: string;
+}
+
+interface ContactFormProps {
+  property?: Property;
+  agent?: Agent;
+  onClose?: () => void;
+}
+
+const ContactForm: React.FC<ContactFormProps> = ({
+  property,
+  agent,
+  onClose,
+}) => {
+  const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
     phone: "",
     message: `I'm interested in ${property?.title} at ${property?.address}. Please contact me to schedule a viewing or provide more information.`,
-    contactMethod: "email", // 'email', 'phone', 'text'preferredTime: 'anytime' // 'morning', 'afternoon', 'evening', 'anytime'
+    contactMethod: "email",
+    preferredTime: "anytime",
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   const validateForm = () => {
-    const newErrors = {};
+    const newErrors: Record<string, string> = {};
 
     if (!formData.name.trim()) {
       newErrors.name = "Name is required";
@@ -31,7 +61,7 @@ const ContactForm = ({ property, agent, onClose }) => {
 
     if (!formData.phone.trim()) {
       newErrors.phone = "Phone number is required";
-    } else if (!/^[\d\s\-\+\(\)]+$/.test(formData.phone)) {
+    } else if (!/^[\d\s\-+()]+$/.test(formData.phone)) {
       newErrors.phone = "Please enter a valid phone number";
     }
 
@@ -43,7 +73,11 @@ const ContactForm = ({ property, agent, onClose }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleInputChange = (e) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
 
@@ -53,7 +87,7 @@ const ContactForm = ({ property, agent, onClose }) => {
     }
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!validateForm()) {
@@ -70,7 +104,7 @@ const ContactForm = ({ property, agent, onClose }) => {
 
       // Auto-close after 3 seconds
       setTimeout(() => {
-        onClose();
+        onClose?.();
       }, 3000);
     } catch (error) {
       console.error("Error submitting form:", error);
@@ -79,9 +113,9 @@ const ContactForm = ({ property, agent, onClose }) => {
     }
   };
 
-  const handleOverlayClick = (e) => {
+  const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
-      onClose();
+      onClose?.();
     }
   };
 
@@ -118,8 +152,8 @@ const ContactForm = ({ property, agent, onClose }) => {
             <div className="flex items-center justify-between p-6 border-b border-border">
               <div className="flex items-center space-x-4">
                 <Image
-                  src={agent?.avatar}
-                  alt={agent?.name}
+                  src={agent?.avatar || "/assets/images/no_image.png"}
+                  alt={agent?.name || "Agent"}
                   className="w-12 h-12 rounded-full object-cover"
                 />
                 <div>

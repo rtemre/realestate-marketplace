@@ -2,8 +2,61 @@
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
 
-const PaymentMethods = ({ user, onDataChange }) => {
-  const [paymentMethods, setPaymentMethods] = useState([
+interface BillingAddress {
+  street: string;
+  city: string;
+  state: string;
+  zipCode: string;
+  country: string;
+}
+
+interface PaymentMethod {
+  id: string;
+  type: string;
+  cardType: string;
+  lastFour: string;
+  expiryMonth: string;
+  expiryYear: string;
+  cardholderName: string;
+  isDefault: boolean;
+  billingAddress: BillingAddress;
+}
+
+interface Subscription {
+  id: string;
+  name: string;
+  price: string;
+  billingCycle: string;
+  status: string;
+  nextBilling: string;
+  features: string[];
+}
+
+interface BillingHistoryItem {
+  id: string;
+  date: string;
+  description: string;
+  amount: string;
+  status: string;
+  paymentMethod: string;
+}
+
+interface NewCard {
+  cardNumber: string;
+  expiryMonth: string;
+  expiryYear: string;
+  cvv: string;
+  cardholderName: string;
+  billingAddress: BillingAddress;
+}
+
+interface PaymentMethodsProps {
+  user?: any;
+  onDataChange?: () => void;
+}
+
+const PaymentMethods: React.FC<PaymentMethodsProps> = ({ onDataChange }) => {
+  const [paymentMethods, setPaymentMethods] = useState<PaymentMethod[]>([
     {
       id: "1",
       type: "credit_card",
@@ -40,7 +93,7 @@ const PaymentMethods = ({ user, onDataChange }) => {
     },
   ]);
 
-  const [subscriptions, setSubscriptions] = useState([
+  const [subscriptions, setSubscriptions] = useState<Subscription[]>([
     {
       id: "1",
       name: "Premium Agent Plan",
@@ -59,7 +112,7 @@ const PaymentMethods = ({ user, onDataChange }) => {
 
   const [showAddCardModal, setShowAddCardModal] = useState(false);
   const [showBillingHistory, setShowBillingHistory] = useState(false);
-  const [newCard, setNewCard] = useState({
+  const [newCard, setNewCard] = useState<NewCard>({
     cardNumber: "",
     expiryMonth: "",
     expiryYear: "",
@@ -74,7 +127,7 @@ const PaymentMethods = ({ user, onDataChange }) => {
     },
   });
 
-  const billingHistory = [
+  const billingHistory: BillingHistoryItem[] = [
     {
       id: "1",
       date: "2024-01-15",
@@ -101,7 +154,7 @@ const PaymentMethods = ({ user, onDataChange }) => {
     },
   ];
 
-  const handleSetDefault = (cardId) => {
+  const handleSetDefault = (cardId: string) => {
     setPaymentMethods((prev) =>
       prev.map((card) => ({
         ...card,
@@ -111,7 +164,7 @@ const PaymentMethods = ({ user, onDataChange }) => {
     onDataChange?.();
   };
 
-  const handleRemoveCard = (cardId) => {
+  const handleRemoveCard = (cardId: string) => {
     if (
       window.confirm("Are you sure you want to remove this payment method?")
     ) {
@@ -120,7 +173,7 @@ const PaymentMethods = ({ user, onDataChange }) => {
     }
   };
 
-  const handleCancelSubscription = (subscriptionId) => {
+  const handleCancelSubscription = (subscriptionId: string) => {
     if (
       window.confirm(
         "Are you sure you want to cancel this subscription? You will lose access to premium features at the end of your current billing period."
@@ -169,7 +222,7 @@ const PaymentMethods = ({ user, onDataChange }) => {
     onDataChange?.();
   };
 
-  const getCardIcon = (cardType) => {
+  const getCardIcon = (cardType: string) => {
     switch (cardType) {
       case "visa":
         return "CreditCard";
@@ -182,7 +235,7 @@ const PaymentMethods = ({ user, onDataChange }) => {
     }
   };
 
-  const getCardColor = (cardType) => {
+  const getCardColor = (cardType: string) => {
     switch (cardType) {
       case "visa":
         return "bg-blue-500";

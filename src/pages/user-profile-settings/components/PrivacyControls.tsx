@@ -2,8 +2,42 @@
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
 
-const PrivacyControls = ({ user, onDataChange }) => {
-  const [privacySettings, setPrivacySettings] = useState({
+interface User {
+  id?: string;
+  role?: string;
+}
+
+interface BlockedUser {
+  id: string;
+  email: string;
+  dateBlocked: string;
+}
+
+interface PrivacySettings {
+  profileVisibility: string;
+  showContactInfo: boolean;
+  showListingHistory: boolean;
+  allowDirectContact: boolean;
+  showInSearchResults: boolean;
+  shareDataWithPartners: boolean;
+  allowMarketingEmails: boolean;
+  showOnlineStatus: boolean;
+  allowPropertyRecommendations: boolean;
+  publicProfileUrl: string;
+  customProfileUrl: string;
+  blockList: BlockedUser[];
+}
+
+interface PrivacyControlsProps {
+  user?: User;
+  onDataChange?: () => void;
+}
+
+const PrivacyControls: React.FC<PrivacyControlsProps> = ({
+  user,
+  onDataChange,
+}) => {
+  const [privacySettings, setPrivacySettings] = useState<PrivacySettings>({
     profileVisibility: "public", // 'public', 'agents-only', 'private'
     showContactInfo: true,
     showListingHistory: user?.role === "agent",
@@ -22,8 +56,11 @@ const PrivacyControls = ({ user, onDataChange }) => {
   const [newBlockedUser, setNewBlockedUser] = useState("");
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
-  const handleSettingChange = (setting, value) => {
-    setPrivacySettings((prev) => ({ ...prev, [setting]: value }));
+  const handleSettingChange = (setting: string, value: string | boolean) => {
+    setPrivacySettings((prev) => ({
+      ...prev,
+      [setting as keyof PrivacySettings]: value,
+    }));
     onDataChange?.();
   };
 
@@ -46,10 +83,12 @@ const PrivacyControls = ({ user, onDataChange }) => {
     }
   };
 
-  const handleUnblockUser = (userId) => {
+  const handleUnblockUser = (userId: string) => {
     setPrivacySettings((prev) => ({
       ...prev,
-      blockList: prev.blockList.filter((user) => user.id !== userId),
+      blockList: prev.blockList.filter(
+        (user: BlockedUser) => user.id !== userId
+      ),
     }));
     onDataChange?.();
   };
@@ -195,7 +234,11 @@ const PrivacyControls = ({ user, onDataChange }) => {
                   <input
                     type="checkbox"
                     id={setting.key}
-                    checked={privacySettings[setting.key]}
+                    checked={
+                      privacySettings[
+                        setting.key as keyof PrivacySettings
+                      ] as boolean
+                    }
                     onChange={(e) =>
                       handleSettingChange(setting.key, e.target.checked)
                     }
@@ -265,7 +308,11 @@ const PrivacyControls = ({ user, onDataChange }) => {
                   <input
                     type="checkbox"
                     id={setting.key}
-                    checked={privacySettings[setting.key]}
+                    checked={
+                      privacySettings[
+                        setting.key as keyof PrivacySettings
+                      ] as boolean
+                    }
                     onChange={(e) =>
                       handleSettingChange(setting.key, e.target.checked)
                     }

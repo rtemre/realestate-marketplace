@@ -1,11 +1,21 @@
 // src/pages/agent-dashboard/components/UpcomingShowings.tsx
-import React, { useState } from "react";
+import { useState } from "react";
 import Icon from "../../../components/AppIcon";
+
+interface Showing {
+  id: number;
+  time: string;
+  duration: string;
+  property: string;
+  client: string;
+  status: "confirmed" | "pending" | "cancelled";
+  conflict: boolean;
+}
 
 const UpcomingShowings = () => {
   const [selectedDate, setSelectedDate] = useState(new Date());
 
-  const showings = [
+  const showings: Showing[] = [
     {
       id: 1,
       time: "10:00 AM",
@@ -35,8 +45,8 @@ const UpcomingShowings = () => {
     },
   ];
 
-  const getStatusColor = (status) => {
-    const statusMap = {
+  const getStatusColor = (status: string) => {
+    const statusMap: Record<string, string> = {
       confirmed: "bg-success-100 text-success",
       pending: "bg-warning-100 text-warning",
       cancelled: "bg-error-100 text-error",
@@ -44,7 +54,7 @@ const UpcomingShowings = () => {
     return statusMap[status] || statusMap.confirmed;
   };
 
-  const formatDate = (date) => {
+  const formatDate = (date: Date) => {
     return date.toLocaleDateString("en-US", {
       weekday: "long",
       year: "numeric",
@@ -53,17 +63,17 @@ const UpcomingShowings = () => {
     });
   };
 
-  const handleReschedule = (showingId) => {
+  const handleReschedule = (showingId: number) => {
     console.log(`Reschedule showing ${showingId}`);
     // Implement reschedule logic
   };
 
-  const handleCancel = (showingId) => {
+  const handleCancel = (showingId: number) => {
     console.log(`Cancel showing ${showingId}`);
     // Implement cancel logic
   };
 
-  const handleSendReminder = (showingId) => {
+  const handleSendReminder = (showingId: number) => {
     console.log(`Send reminder for showing ${showingId}`);
     // Implement reminder logic
   };

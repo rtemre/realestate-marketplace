@@ -2,17 +2,45 @@ import React, { useState, useEffect } from "react";
 import Icon from "../../../components/AppIcon";
 import Image from "../../../components/AppImage";
 
-const MapView = ({
+interface Coordinates {
+  lat: number;
+  lng: number;
+}
+
+interface Property {
+  id: number;
+  title: string;
+  price: number;
+  address: string;
+  bedrooms: number;
+  bathrooms: number;
+  sqft: number;
+  images: string[];
+  isSaved?: boolean;
+  coordinates: Coordinates;
+}
+
+interface MapViewProps {
+  properties?: Property[];
+  selectedProperty?: Property | null;
+  onPropertySelect?: (_property: Property) => void;
+  isMobile?: boolean;
+}
+
+const MapView: React.FC<MapViewProps> = ({
   properties = [],
   selectedProperty,
   onPropertySelect,
   isMobile = false,
 }) => {
-  const [mapCenter, setMapCenter] = useState({ lat: 40.7128, lng: -74.006 });
+  const [mapCenter, setMapCenter] = useState<Coordinates>({
+    lat: 40.7128,
+    lng: -74.006,
+  });
   const [zoom, setZoom] = useState(11);
-  const [hoveredProperty, setHoveredProperty] = useState(null);
+  const [hoveredProperty, setHoveredProperty] = useState<Property | null>(null);
 
-  const formatPrice = (price) => {
+  const formatPrice = (price: number) => {
     return new Intl.NumberFormat("en-US", {
       style: "currency",
       currency: "USD",
@@ -34,7 +62,7 @@ const MapView = ({
     }
   }, [properties]);
 
-  const handleMarkerClick = (property) => {
+  const handleMarkerClick = (property: Property) => {
     if (onPropertySelect) {
       onPropertySelect(property);
     }
@@ -67,7 +95,7 @@ const MapView = ({
         <div className="absolute inset-0 pointer-events-none">
           {properties.map((property) => {
             // Calculate marker position (simplified positioning)
-            const markerStyle = {
+            const markerStyle: React.CSSProperties = {
               position: "absolute",
               left: `${20 + ((property.id * 15) % 60)}%`,
               top: `${20 + ((property.id * 12) % 60)}%`,

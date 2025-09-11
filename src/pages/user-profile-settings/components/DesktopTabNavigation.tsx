@@ -1,8 +1,15 @@
 // src/pages/user-profile-settings/components/DesktopTabNavigation.tsx
-import React from "react";
 import Icon from "../../../components/AppIcon";
 
-const DesktopTabNavigation = ({ tabs, activeTab, onTabChange }) => {
+const DesktopTabNavigation = ({
+  tabs,
+  activeTab,
+  onTabChange,
+}: {
+  tabs: any[];
+  activeTab: string;
+  onTabChange: (_tab: string) => void;
+}) => {
   return (
     <div className="sticky top-20 lg:top-22 bg-surface rounded-lg shadow-elevation-1 overflow-hidden z-10">
       <nav className="space-y-1 p-2">

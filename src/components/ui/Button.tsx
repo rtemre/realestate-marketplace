@@ -1,8 +1,19 @@
 import React from "react";
 import { Slot } from "@radix-ui/react-slot";
-import { cva } from "class-variance-authority";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../utils/cn";
 import Icon from "../AppIcon";
+
+interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {
+  asChild?: boolean;
+  loading?: boolean;
+  iconName?: string | null;
+  iconPosition?: "left" | "right";
+  iconSize?: number | null;
+  fullWidth?: boolean;
+}
 
 const buttonVariants = cva(
   "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
@@ -38,7 +49,7 @@ const buttonVariants = cva(
   }
 );
 
-const Button = React.forwardRef(
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
       className,
@@ -68,7 +79,10 @@ const Button = React.forwardRef(
       icon: 16,
     };
 
-    const calculatedIconSize = iconSize || iconSizeMap[size] || 16;
+    const calculatedIconSize =
+      iconSize ||
+      (size ? iconSizeMap[size as keyof typeof iconSizeMap] : 16) ||
+      16;
 
     // Loading spinner
     const LoadingSpinner = () => (
@@ -144,18 +158,18 @@ const Button = React.forwardRef(
           <>
             {loading && <LoadingSpinner />}
             {iconName && iconPosition === "left" && renderIcon()}
-            {child.props?.children}
+            {(child as any).props?.children}
             {iconName && iconPosition === "right" && renderIcon()}
           </>
         );
 
-        const clonedChild = React.cloneElement(child, {
+        const clonedChild = React.cloneElement(child as any, {
           className: cn(
             buttonVariants({ variant, size, className }),
             fullWidth && "w-full",
-            child.props?.className
+            (child as any).props?.className
           ),
-          disabled: disabled || loading || child.props?.disabled,
+          disabled: disabled || loading || (child as any).props?.disabled,
           children: content,
         });
 

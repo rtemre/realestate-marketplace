@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import SearchInterface from "../../../components/ui/SearchInterface";
 import Image from "../../../components/AppImage";
 
-const HeroSection = ({ onSearch }) => {
+const HeroSection = ({ onSearch }: { onSearch: (_query: any) => void }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const heroImages = [

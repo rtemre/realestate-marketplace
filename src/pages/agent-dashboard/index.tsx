@@ -1,5 +1,5 @@
 // src/pages/agent-dashboard/index.tsx
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Header from "../../components/ui/Header";
 import PerformanceMetrics from "./components/PerformanceMetrics";
 import RecentActivity from "./components/RecentActivity";
@@ -10,11 +10,20 @@ import UpcomingShowings from "./components/UpcomingShowings";
 import AnalyticsSection from "./components/AnalyticsSection";
 import QuickListingForm from "./components/QuickListingForm";
 
+interface Notification {
+  id: number;
+  type: string;
+  message: string;
+  timestamp: Date | string;
+  icon: string;
+  color: string;
+}
+
 const AgentDashboard = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [showQuickListingForm, setShowQuickListingForm] = useState(false);
-  const [selectedListings, setSelectedListings] = useState([]);
-  const [notifications, setNotifications] = useState([]);
+  const [selectedListings, setSelectedListings] = useState<number[]>([]);
+  const [notifications, setNotifications] = useState<Notification[]>([]);
 
   useEffect(() => {
     // Simulate initial data loading
@@ -34,8 +43,11 @@ const AgentDashboard = () => {
       setNotifications((prev) => [
         {
           id: Date.now(),
+          type: "notification",
           message: randomNotification,
           timestamp: new Date(),
+          icon: "Bell",
+          color: "primary",
         },
         ...prev.slice(0, 4),
       ]);
@@ -47,7 +59,7 @@ const AgentDashboard = () => {
     };
   }, []);
 
-  const handleBulkAction = (action, listingIds) => {
+  const handleBulkAction = (action: string, listingIds: number[]) => {
     console.log(`Bulk action ${action} for listings:`, listingIds);
     // Implement bulk action logic
   };
@@ -56,7 +68,7 @@ const AgentDashboard = () => {
     setShowQuickListingForm(true);
   };
 
-  const handleListingSubmit = (listingData) => {
+  const handleListingSubmit = async (listingData: any) => {
     console.log("New listing data:", listingData);
     setShowQuickListingForm(false);
     // Implement listing creation logic

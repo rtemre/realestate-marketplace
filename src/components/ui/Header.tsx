@@ -2,24 +2,45 @@ import React, { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Icon from "../AppIcon";
 
-const Header = () => {
+interface User {
+  isAuthenticated: boolean;
+  role: string;
+  name: string;
+  avatar: string;
+}
+
+interface NavigationItem {
+  label: string;
+  path: string;
+  icon: string;
+  roles: string[];
+}
+
+interface UserMenuItem {
+  label: string;
+  path?: string;
+  action?: string;
+  icon: string;
+}
+
+const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const location = useLocation();
-  const userMenuRef = useRef(null);
-  const mobileMenuRef = useRef(null);
+  const userMenuRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   // Mock user data - in real app this would come from context/props
-  const user = {
+  const user: User = {
     isAuthenticated: true,
     role: "agent", // 'buyer', 'seller', 'agent'
     name: "John Smith",
     avatar: "/assets/images/avatar.jpg",
   };
 
-  const navigationItems = [
+  const navigationItems: NavigationItem[] = [
     {
       label: "Search Properties",
       path: "/property-listings",
@@ -34,7 +55,7 @@ const Header = () => {
     },
   ];
 
-  const userMenuItems = [
+  const userMenuItems: UserMenuItem[] = [
     {
       label: "Profile & Settings",
       path: "/user-profile-settings",
@@ -53,13 +74,16 @@ const Header = () => {
   ];
 
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (userMenuRef.current && !userMenuRef.current.contains(event.target)) {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        userMenuRef.current &&
+        !userMenuRef.current.contains(event.target as Node)
+      ) {
         setIsUserMenuOpen(false);
       }
       if (
         mobileMenuRef.current &&
-        !mobileMenuRef.current.contains(event.target)
+        !mobileMenuRef.current.contains(event.target as Node)
       ) {
         setIsMobileMenuOpen(false);
       }
@@ -74,7 +98,7 @@ const Header = () => {
     setIsUserMenuOpen(false);
   }, [location.pathname]);
 
-  const handleSearchSubmit = (e) => {
+  const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (searchQuery.trim()) {
       // Navigate to property listings with search query
@@ -82,7 +106,7 @@ const Header = () => {
     }
   };
 
-  const handleUserAction = (action) => {
+  const handleUserAction = (action?: string) => {
     if (action === "logout") {
       // Handle logout logic
       console.log("Logging out...");
@@ -90,11 +114,11 @@ const Header = () => {
     setIsUserMenuOpen(false);
   };
 
-  const isActiveRoute = (path) => {
+  const isActiveRoute = (path: string) => {
     return location.pathname === path;
   };
 
-  const shouldShowNavItem = (roles) => {
+  const shouldShowNavItem = (roles: string[]) => {
     return roles.includes("all") || roles.includes(user.role);
   };
 

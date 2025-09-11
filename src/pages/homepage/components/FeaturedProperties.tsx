@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../../../components/AppIcon";
 import Image from "../../../components/AppImage";
@@ -117,7 +117,7 @@ const FeaturedProperties = () => {
     },
   ];
 
-  const formatPrice = (price) => {
+  const formatPrice = (price: number) => {
     return new Intl.NumberFormat("en-US", {
       style: "currency",
       currency: "USD",
@@ -126,7 +126,7 @@ const FeaturedProperties = () => {
     }).format(price);
   };
 
-  const handleSaveProperty = (propertyId) => {
+  const handleSaveProperty = (propertyId: number) => {
     setSavedProperties((prev) => {
       const newSaved = new Set(prev);
       if (newSaved.has(propertyId)) {

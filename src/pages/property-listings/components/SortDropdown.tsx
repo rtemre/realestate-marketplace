@@ -1,11 +1,23 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import Icon from "../../../components/AppIcon";
 
-const SortDropdown = ({ value, onChange }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef(null);
+interface SortOption {
+  value: string;
+  label: string;
+  icon: string;
+}
 
-  const sortOptions = [
+const SortDropdown = ({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (_value: string) => void;
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const sortOptions: SortOption[] = [
     { value: "relevance", label: "Best Match", icon: "Star" },
     { value: "price-low", label: "Price: Low to High", icon: "TrendingUp" },
     { value: "price-high", label: "Price: High to Low", icon: "TrendingDown" },
@@ -15,13 +27,16 @@ const SortDropdown = ({ value, onChange }) => {
   ];
 
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setIsOpen(false);
       }
     };
 
-    const handleEscape = (event) => {
+    const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsOpen(false);
       }
@@ -38,7 +53,7 @@ const SortDropdown = ({ value, onChange }) => {
     };
   }, [isOpen]);
 
-  const handleSelect = (optionValue) => {
+  const handleSelect = (optionValue: string) => {
     onChange(optionValue);
     setIsOpen(false);
   };

@@ -2,12 +2,38 @@ import React, { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Icon from "../AppIcon";
 
-const UserAccountMenu = ({ user, onLogout }) => {
+interface User {
+  name?: string;
+  role?: string;
+  avatar?: string;
+  email?: string;
+  isAuthenticated?: boolean;
+}
+
+type MenuItem =
+  | {
+      label: string;
+      path?: string;
+      icon: string;
+      description: string;
+      action?: string;
+    }
+  | {
+      type: "divider";
+    };
+
+const UserAccountMenu = ({
+  user,
+  onLogout,
+}: {
+  user?: User;
+  onLogout?: () => void;
+}) => {
   const [isOpen, setIsOpen] = useState(false);
-  const menuRef = useRef(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
-  const menuItems = [
+  const menuItems: MenuItem[] = [
     {
       label: "Profile & Settings",
       path: "/user-profile-settings",
@@ -76,13 +102,13 @@ const UserAccountMenu = ({ user, onLogout }) => {
   ];
 
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (menuRef.current && !menuRef.current.contains(event.target)) {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setIsOpen(false);
       }
     };
 
-    const handleEscape = (event) => {
+    const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsOpen(false);
       }
@@ -99,8 +125,8 @@ const UserAccountMenu = ({ user, onLogout }) => {
     };
   }, [isOpen]);
 
-  const handleMenuAction = (item) => {
-    if (item.action === "logout") {
+  const handleMenuAction = (item: MenuItem) => {
+    if ("action" in item && item.action === "logout") {
       if (onLogout) {
         onLogout();
       } else {
@@ -108,7 +134,7 @@ const UserAccountMenu = ({ user, onLogout }) => {
         localStorage.removeItem("authToken");
         navigate("/");
       }
-    } else if (item.path) {
+    } else if ("path" in item && item.path) {
       navigate(item.path);
     }
     setIsOpen(false);
@@ -125,13 +151,13 @@ const UserAccountMenu = ({ user, onLogout }) => {
   };
 
   const getRoleDisplayName = () => {
-    const roleMap = {
+    const roleMap: Record<string, string> = {
       buyer: "Property Buyer",
       seller: "Property Seller",
       agent: "Real Estate Agent",
       admin: "Administrator",
     };
-    return roleMap[user?.role] || "User";
+    return roleMap[user?.role || ""] || "User";
   };
 
   if (!user?.isAuthenticated) {
@@ -174,9 +200,11 @@ const UserAccountMenu = ({ user, onLogout }) => {
               src={user.avatar}
               alt={user.name}
               className="w-8 h-8 rounded-full object-cover"
-              onError={(e) => {
-                e.target.style.display = "none";
-                e.target.nextSibling.style.display = "flex";
+              onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+                const target = e.target as HTMLImageElement;
+                target.style.display = "none";
+                const next = target.nextSibling as HTMLElement;
+                if (next) next.style.display = "flex";
               }}
             />
           ) : null}
@@ -228,9 +256,11 @@ const UserAccountMenu = ({ user, onLogout }) => {
                     src={user.avatar}
                     alt={user.name}
                     className="w-10 h-10 rounded-full object-cover"
-                    onError={(e) => {
-                      e.target.style.display = "none";
-                      e.target.nextSibling.style.display = "flex";
+                    onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+                      const target = e.target as HTMLImageElement;
+                      target.style.display = "none";
+                      const next = target.nextSibling as HTMLElement;
+                      if (next) next.style.display = "flex";
                     }}
                   />
                 ) : null}
@@ -258,7 +288,7 @@ const UserAccountMenu = ({ user, onLogout }) => {
           {/* Menu Items */}
           <div className="py-2">
             {menuItems.map((item, index) => {
-              if (item.type === "divider") {
+              if ("type" in item && item.type === "divider") {
                 return (
                   <div
                     key={index}
@@ -267,40 +297,49 @@ const UserAccountMenu = ({ user, onLogout }) => {
                 );
               }
 
+              // item is the menu item with label, icon, etc.
+              const menuItem = item as {
+                label: string;
+                path?: string;
+                icon: string;
+                description: string;
+                action?: string;
+              };
+
               return (
-                <div key={item.label}>
-                  {item.path ? (
+                <div key={menuItem.label}>
+                  {menuItem.path ? (
                     <Link
-                      to={item.path}
+                      to={menuItem.path}
                       onClick={() => setIsOpen(false)}
                       className="flex items-start space-x-3 px-4 py-3 text-sm hover:bg-secondary-100 transition-colors duration-200 group"
                     >
                       <Icon
-                        name={item.icon}
+                        name={menuItem.icon}
                         size={18}
                         className="text-text-secondary group-hover:text-text-primary transition-colors duration-200 mt-0.5"
                       />
                       <div className="flex-1">
                         <p className="font-medium text-text-primary group-hover:text-text-primary">
-                          {item.label}
+                          {menuItem.label}
                         </p>
-                        {item.description && (
+                        {menuItem.description && (
                           <p className="text-xs text-text-secondary mt-0.5">
-                            {item.description}
+                            {menuItem.description}
                           </p>
                         )}
                       </div>
                     </Link>
                   ) : (
                     <button
-                      onClick={() => handleMenuAction(item)}
+                      onClick={() => handleMenuAction(menuItem)}
                       className="w-full flex items-start space-x-3 px-4 py-3 text-sm hover:bg-secondary-100 transition-colors duration-200 group"
                     >
                       <Icon
-                        name={item.icon}
+                        name={menuItem.icon}
                         size={18}
                         className={`mt-0.5 transition-colors duration-200 ${
-                          item.action === "logout"
+                          menuItem.action === "logout"
                             ? "text-error group-hover:text-error"
                             : "text-text-secondary group-hover:text-text-primary"
                         }`}
@@ -308,16 +347,16 @@ const UserAccountMenu = ({ user, onLogout }) => {
                       <div className="flex-1 text-left">
                         <p
                           className={`font-medium transition-colors duration-200 ${
-                            item.action === "logout"
+                            menuItem.action === "logout"
                               ? "text-error"
                               : "text-text-primary group-hover:text-text-primary"
                           }`}
                         >
-                          {item.label}
+                          {menuItem.label}
                         </p>
-                        {item.description && (
+                        {menuItem.description && (
                           <p className="text-xs text-text-secondary mt-0.5">
-                            {item.description}
+                            {menuItem.description}
                           </p>
                         )}
                       </div>

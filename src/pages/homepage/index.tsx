@@ -8,7 +8,11 @@ import QuickStats from "./components/QuickStats";
 import AgentSpotlight from "./components/AgentSpotlight";
 import Footer from "./components/Footer";
 
-const Homepage = () => {
+interface SearchParams {
+  [key: string]: string;
+}
+
+const Homepage: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -20,10 +24,10 @@ const Homepage = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  const handleSearch = (searchParams) => {
+  const handleSearch = (searchParams: SearchParams) => {
     const params = new URLSearchParams();
     Object.entries(searchParams).forEach(([key, value]) => {
-      if (value) params.append(key, value);
+      if (value && typeof value === "string") params.append(key, value);
     });
     window.location.href = `/property-listings?${params.toString()}`;
   };

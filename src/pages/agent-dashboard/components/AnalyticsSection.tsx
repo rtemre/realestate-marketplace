@@ -1,5 +1,5 @@
 // src/pages/agent-dashboard/components/AnalyticsSection.tsx
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   LineChart,
   Line,
@@ -47,12 +47,12 @@ const AnalyticsSection = () => {
     { id: "revenue", label: "Revenue", icon: "DollarSign" },
   ];
 
-  const handleExport = (format) => {
+  const handleExport = (format: string) => {
     console.log(`Exporting analytics data as ${format}`);
     // Implement export logic
   };
 
-  const formatRevenue = (value) => {
+  const formatRevenue = (value: number) => {
     return new Intl.NumberFormat("en-US", {
       style: "currency",
       currency: "USD",
@@ -184,7 +184,10 @@ const AnalyticsSection = () => {
                     borderRadius: "8px",
                     boxShadow: "0 8px 16px rgba(0, 0, 0, 0.1)",
                   }}
-                  formatter={(value) => [formatRevenue(value), "Revenue"]}
+                  formatter={(value) => [
+                    formatRevenue(Number(value)),
+                    "Revenue",
+                  ]}
                 />
                 <Bar dataKey="revenue" fill="#D97706" radius={[4, 4, 0, 0]} />
               </BarChart>

@@ -1,9 +1,21 @@
 // src/pages/agent-dashboard/components/RecentActivity.tsx
-import React from "react";
 import Icon from "../../../components/AppIcon";
 
-const RecentActivity = ({ notifications = [] }) => {
-  const defaultActivities = [
+interface Activity {
+  id?: number;
+  type: string;
+  message: string;
+  timestamp: string | Date;
+  icon: string;
+  color: string;
+}
+
+const RecentActivity = ({
+  notifications = [],
+}: {
+  notifications?: Activity[];
+}) => {
+  const defaultActivities: Activity[] = [
     {
       id: 1,
       type: "lead",
@@ -47,12 +59,12 @@ const RecentActivity = ({ notifications = [] }) => {
   ];
 
   const activities =
-    notifications?.length > 0
-      ? [...notifications?.slice(0, 3), ...defaultActivities?.slice(0, 2)]
+    notifications && notifications.length > 0
+      ? [...notifications.slice(0, 3), ...defaultActivities.slice(0, 2)]
       : defaultActivities;
 
-  const getColorClasses = (color) => {
-    const colorMap = {
+  const getColorClasses = (color: string) => {
+    const colorMap: Record<string, string> = {
       primary: "bg-primary-100 text-primary",
       accent: "bg-accent-100 text-accent-600",
       success: "bg-success-100 text-success",
@@ -61,10 +73,10 @@ const RecentActivity = ({ notifications = [] }) => {
     return colorMap[color] || colorMap.primary;
   };
 
-  const formatTimestamp = (timestamp) => {
+  const formatTimestamp = (timestamp: string | Date) => {
     if (timestamp instanceof Date) {
       const now = new Date();
-      const diff = Math.floor((now - timestamp) / 1000); // seconds
+      const diff = Math.floor((now.getTime() - timestamp.getTime()) / 1000); // seconds
 
       if (diff < 60) return "Just now";
       if (diff < 3600) return `${Math.floor(diff / 60)} minutes ago`;

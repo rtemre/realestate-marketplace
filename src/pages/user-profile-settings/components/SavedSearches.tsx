@@ -2,8 +2,30 @@
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
 
-const SavedSearches = ({ user, onDataChange }) => {
-  const [savedSearches, setSavedSearches] = useState([
+interface Search {
+  id: string;
+  name: string;
+  criteria: {
+    location: string;
+    propertyType: string;
+    priceRange: string;
+    bedrooms: string;
+    bathrooms: string;
+  };
+  frequency: string;
+  isActive: boolean;
+  resultCount: number;
+  lastUpdated: string;
+  created: string;
+}
+
+interface SavedSearchesProps {
+  user?: any;
+  onDataChange?: () => void;
+}
+
+const SavedSearches: React.FC<SavedSearchesProps> = ({ onDataChange }) => {
+  const [savedSearches, setSavedSearches] = useState<Search[]>([
     {
       id: "1",
       name: "Downtown Condos",
@@ -54,9 +76,9 @@ const SavedSearches = ({ user, onDataChange }) => {
     },
   ]);
   const [showEditModal, setShowEditModal] = useState(false);
-  const [editingSearch, setEditingSearch] = useState(null);
+  const [editingSearch, setEditingSearch] = useState<Search | null>(null);
 
-  const handleToggleActive = (searchId) => {
+  const handleToggleActive = (searchId: string) => {
     setSavedSearches((prev) =>
       prev.map((search) =>
         search.id === searchId
@@ -67,12 +89,12 @@ const SavedSearches = ({ user, onDataChange }) => {
     onDataChange?.();
   };
 
-  const handleEdit = (search) => {
+  const handleEdit = (search: Search) => {
     setEditingSearch(search);
     setShowEditModal(true);
   };
 
-  const handleDelete = (searchId) => {
+  const handleDelete = (searchId: string) => {
     if (window.confirm("Are you sure you want to delete this saved search?")) {
       setSavedSearches((prev) =>
         prev.filter((search) => search.id !== searchId)
@@ -81,7 +103,7 @@ const SavedSearches = ({ user, onDataChange }) => {
     }
   };
 
-  const handleSaveEdit = (updatedSearch) => {
+  const handleSaveEdit = (updatedSearch: Search) => {
     setSavedSearches((prev) =>
       prev.map((search) =>
         search.id === updatedSearch.id ? updatedSearch : search
@@ -92,7 +114,7 @@ const SavedSearches = ({ user, onDataChange }) => {
     onDataChange?.();
   };
 
-  const getFrequencyIcon = (frequency) => {
+  const getFrequencyIcon = (frequency: string) => {
     switch (frequency) {
       case "immediate":
         return "Zap";
@@ -105,7 +127,7 @@ const SavedSearches = ({ user, onDataChange }) => {
     }
   };
 
-  const getFrequencyColor = (frequency) => {
+  const getFrequencyColor = (frequency: string) => {
     switch (frequency) {
       case "immediate":
         return "text-error";
@@ -287,10 +309,13 @@ const SavedSearches = ({ user, onDataChange }) => {
                   type="text"
                   value={editingSearch.name}
                   onChange={(e) =>
-                    setEditingSearch((prev) => ({
-                      ...prev,
-                      name: e.target.value,
-                    }))
+                    setEditingSearch(
+                      (prev) =>
+                        ({
+                          ...prev!,
+                          name: e.target.value,
+                        }) as Search
+                    )
                   }
                   className="block w-full px-4 py-2 border border-border rounded-md focus:border-border-focus focus:ring-2 focus:ring-primary-500 transition-all duration-200"
                 />
@@ -303,10 +328,13 @@ const SavedSearches = ({ user, onDataChange }) => {
                 <select
                   value={editingSearch.frequency}
                   onChange={(e) =>
-                    setEditingSearch((prev) => ({
-                      ...prev,
-                      frequency: e.target.value,
-                    }))
+                    setEditingSearch(
+                      (prev) =>
+                        ({
+                          ...prev!,
+                          frequency: e.target.value,
+                        }) as Search
+                    )
                   }
                   className="block w-full px-4 py-2 border border-border rounded-md focus:border-border-focus focus:ring-2 focus:ring-primary-500 transition-all duration-200"
                 >

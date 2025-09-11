@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import Header from "../../components/ui/Header";
 import Icon from "../../components/AppIcon";
@@ -10,16 +10,13 @@ import SortDropdown from "./components/SortDropdown";
 
 const PropertyListings = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [properties, setProperties] = useState([]);
-  const [filteredProperties, setFilteredProperties] = useState([]);
+  const [properties, setProperties] = useState<any[]>([]);
+  const [filteredProperties, setFilteredProperties] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [viewMode, setViewMode] = useState("list"); // 'list' or 'map'
   const [isFilterOpen, setIsFilterOpen] = useState(false);
-  const [selectedProperty, setSelectedProperty] = useState(null);
+  const [selectedProperty, setSelectedProperty] = useState<any>(null);
   const [sortBy, setSortBy] = useState("relevance");
-  const [page, setPage] = useState(1);
-  const [hasMore, setHasMore] = useState(true);
-  const observerRef = useRef();
 
   // Mock property data with updated images
   const mockProperties = [
@@ -195,7 +192,7 @@ The wraparound terrace offers stunning views of Central Park and the Manhattan s
   }, []);
 
   // Apply filters based on search params
-  const applyFilters = (propertiesToFilter = properties) => {
+  const applyFilters = (propertiesToFilter: any[] = properties) => {
     let filtered = [...propertiesToFilter];
 
     const query = searchParams.get("query");
@@ -258,7 +255,7 @@ The wraparound terrace offers stunning views of Central Park and the Manhattan s
   };
 
   // Sort properties
-  const sortProperties = (propertiesToSort, sortOption) => {
+  const sortProperties = (propertiesToSort: any[], sortOption: string) => {
     const sorted = [...propertiesToSort];
 
     switch (sortOption) {
@@ -278,19 +275,19 @@ The wraparound terrace offers stunning views of Central Park and the Manhattan s
   };
 
   // Handle sort change
-  const handleSortChange = (newSortBy) => {
+  const handleSortChange = (newSortBy: string) => {
     setSortBy(newSortBy);
     const sorted = sortProperties(filteredProperties, newSortBy);
     setFilteredProperties(sorted);
   };
 
   // Handle filter changes
-  const handleFilterChange = (filters) => {
+  const handleFilterChange = (filters: any) => {
     const newSearchParams = new URLSearchParams();
 
     Object.entries(filters).forEach(([key, value]) => {
       if (value && value !== "" && value !== "all") {
-        newSearchParams.set(key, value);
+        newSearchParams.set(key, String(value));
       }
     });
 
@@ -299,7 +296,10 @@ The wraparound terrace offers stunning views of Central Park and the Manhattan s
   };
 
   // Handle property save/unsave
-  const handlePropertySave = (propertyId, isSaved) => {
+  const handlePropertySave = (
+    propertyId: string | number,
+    isSaved: boolean
+  ) => {
     setProperties((prev) =>
       prev.map((property) =>
         property.id === propertyId ? { ...property, isSaved } : property
@@ -313,26 +313,11 @@ The wraparound terrace offers stunning views of Central Park and the Manhattan s
   };
 
   // Infinite scroll observer
-  const lastPropertyElementRef = useRef();
-  useEffect(() => {
-    if (loading) return;
-
-    if (observerRef.current) observerRef.current.disconnect();
-
-    observerRef.current = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting && hasMore) {
-        setPage((prevPage) => prevPage + 1);
-      }
-    });
-
-    if (lastPropertyElementRef.current) {
-      observerRef.current.observe(lastPropertyElementRef.current);
-    }
-  }, [loading, hasMore]);
+  const lastPropertyElementRef = useRef<HTMLDivElement>(null);
 
   // Get breadcrumb items
   const getBreadcrumbs = () => {
-    const breadcrumbs = [
+    const breadcrumbs: { label: string; path?: string }[] = [
       { label: "Home", path: "/homepage" },
       { label: "Properties", path: "/property-listings" },
     ];
@@ -341,13 +326,12 @@ The wraparound terrace offers stunning views of Central Park and the Manhattan s
     const propertyType = searchParams.get("propertyType");
 
     if (location) {
-      breadcrumbs.push({ label: location, path: null });
+      breadcrumbs.push({ label: location });
     }
 
     if (propertyType && propertyType !== "all") {
       breadcrumbs.push({
         label: propertyType.charAt(0).toUpperCase() + propertyType.slice(1),
-        path: null,
       });
     }
 
@@ -364,7 +348,7 @@ The wraparound terrace offers stunning views of Central Park and the Manhattan s
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
             <nav className="flex items-center space-x-2 text-sm">
               {getBreadcrumbs().map((crumb, index) => (
-                <React.Fragment key={index}>
+                <span key={index}>
                   {index > 0 && (
                     <Icon
                       name="ChevronRight"
@@ -384,7 +368,7 @@ The wraparound terrace offers stunning views of Central Park and the Manhattan s
                       {crumb.label}
                     </span>
                   )}
-                </React.Fragment>
+                </span>
               ))}
             </nav>
           </div>

@@ -1,8 +1,12 @@
 // src/pages/agent-dashboard/components/QuickActions.tsx
-import React from "react";
 import Icon from "../../../components/AppIcon";
+type ColorVariant = "primary" | "accent" | "success" | "warning";
 
-const QuickActions = ({ onQuickListing }) => {
+interface QuickActionsProps {
+  onQuickListing: () => void;
+}
+
+const QuickActions = ({ onQuickListing }: QuickActionsProps) => {
   const actions = [
     {
       id: "new-listing",
@@ -38,7 +42,7 @@ const QuickActions = ({ onQuickListing }) => {
     },
   ];
 
-  const getColorClasses = (color) => {
+  const getColorClasses = (color: ColorVariant) => {
     const colorMap = {
       primary:
         "bg-primary-100 text-primary hover:bg-primary-200 border-primary-500",
@@ -67,7 +71,7 @@ const QuickActions = ({ onQuickListing }) => {
               key={action?.id}
               onClick={action?.onClick}
               className={`p-4 rounded-lg border transition-all duration-200 hover:shadow-elevation-2 micro-interaction text-left ${getColorClasses(
-                action?.color
+                action?.color as ColorVariant
               )}`}
             >
               <div className="flex items-center space-x-3 mb-2">

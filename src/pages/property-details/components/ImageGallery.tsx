@@ -3,12 +3,22 @@ import React, { useState, useEffect, useRef } from "react";
 import Icon from "../../../components/AppIcon";
 import Image from "../../../components/AppImage";
 
-const ImageGallery = ({ images = [], title, virtualTour, video }) => {
+const ImageGallery = ({
+  images = [],
+  title,
+  virtualTour,
+  video,
+}: {
+  images?: string[];
+  title?: string;
+  virtualTour?: string;
+  video?: string;
+}) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [touchStart, setTouchStart] = useState(0);
   const [touchEnd, setTouchEnd] = useState(0);
-  const thumbnailsRef = useRef(null);
+  const thumbnailsRef = useRef<HTMLDivElement>(null);
 
   const minSwipeDistance = 50;
 
@@ -20,12 +30,12 @@ const ImageGallery = ({ images = [], title, virtualTour, video }) => {
     setCurrentImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
   };
 
-  const handleThumbnailClick = (index) => {
+  const handleThumbnailClick = (index: number) => {
     setCurrentImageIndex(index);
 
     // Scroll thumbnail into view
     if (thumbnailsRef.current) {
-      const thumbnail = thumbnailsRef.current.children[index];
+      const thumbnail = thumbnailsRef.current.children[index] as HTMLElement;
       if (thumbnail) {
         thumbnail.scrollIntoView({
           behavior: "smooth",
@@ -36,7 +46,7 @@ const ImageGallery = ({ images = [], title, virtualTour, video }) => {
     }
   };
 
-  const handleKeyDown = (e) => {
+  const handleKeyDown = (e: KeyboardEvent) => {
     if (isFullscreen) {
       if (e.key === "ArrowLeft") handlePrevious();
       if (e.key === "ArrowRight") handleNext();
@@ -44,12 +54,12 @@ const ImageGallery = ({ images = [], title, virtualTour, video }) => {
     }
   };
 
-  const handleTouchStart = (e) => {
+  const handleTouchStart = (e: React.TouchEvent<HTMLImageElement>) => {
     setTouchEnd(0);
     setTouchStart(e.targetTouches[0].clientX);
   };
 
-  const handleTouchMove = (e) => {
+  const handleTouchMove = (e: React.TouchEvent<HTMLImageElement>) => {
     setTouchEnd(e.targetTouches[0].clientX);
   };
 

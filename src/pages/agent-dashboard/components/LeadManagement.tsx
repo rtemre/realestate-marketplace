@@ -2,10 +2,27 @@
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
 
-const LeadManagement = () => {
-  const [draggedLead, setDraggedLead] = useState(null);
+interface Lead {
+  id: number;
+  name: string;
+  property: string;
+  score: number;
+}
 
-  const columns = [
+interface Column {
+  id: string;
+  title: string;
+  color: string;
+  leads: Lead[];
+}
+
+const LeadManagement = () => {
+  const [draggedLead, setDraggedLead] = useState<{
+    lead: Lead;
+    sourceColumn: string;
+  } | null>(null);
+
+  const columns: Column[] = [
     {
       id: "new",
       title: "New",
@@ -47,17 +64,21 @@ const LeadManagement = () => {
     },
   ];
 
-  const handleDragStart = (e, lead, sourceColumn) => {
+  const handleDragStart = (
+    e: React.DragEvent,
+    lead: Lead,
+    sourceColumn: string
+  ) => {
     setDraggedLead({ lead, sourceColumn });
     e.dataTransfer.effectAllowed = "move";
   };
 
-  const handleDragOver = (e) => {
+  const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
     e.dataTransfer.dropEffect = "move";
   };
 
-  const handleDrop = (e, targetColumn) => {
+  const handleDrop = (e: React.DragEvent, targetColumn: string) => {
     e.preventDefault();
     if (draggedLead && draggedLead?.sourceColumn !== targetColumn) {
       console.log(
@@ -68,8 +89,8 @@ const LeadManagement = () => {
     setDraggedLead(null);
   };
 
-  const getColumnColor = (color) => {
-    const colorMap = {
+  const getColumnColor = (color: string) => {
+    const colorMap: Record<string, string> = {
       secondary: "border-secondary-300 bg-secondary-100",
       primary: "border-primary-300 bg-primary-100",
       warning: "border-warning-300 bg-warning-100",
@@ -78,7 +99,7 @@ const LeadManagement = () => {
     return colorMap[color] || colorMap.secondary;
   };
 
-  const getScoreColor = (score) => {
+  const getScoreColor = (score: number) => {
     if (score >= 90) return "bg-success-100 text-success";
     if (score >= 75) return "bg-warning-100 text-warning";
     return "bg-secondary-100 text-secondary-600";
@@ -99,7 +120,7 @@ const LeadManagement = () => {
 
       <div className="p-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {columns?.map((column) => (
+          {columns?.map((column: Column) => (
             <div
               key={column?.id}
               className={`rounded-lg border-2 border-dashed p-4 min-h-[200px] transition-colors duration-200 ${getColumnColor(
@@ -118,7 +139,7 @@ const LeadManagement = () => {
               </div>
 
               <div className="space-y-2">
-                {column?.leads?.map((lead) => (
+                {column?.leads?.map((lead: Lead) => (
                   <div
                     key={lead?.id}
                     draggable

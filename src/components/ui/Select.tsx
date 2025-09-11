@@ -5,13 +5,39 @@ import { cn } from "../../utils/cn";
 import Button from "./Button";
 import Input from "./Input";
 
-const Select = React.forwardRef(
+interface Option {
+  value: string | number;
+  label: string;
+  description?: string;
+  disabled?: boolean;
+}
+
+interface SelectProps {
+  options?: Option[];
+  value?: string | number | (string | number)[];
+  placeholder?: string;
+  multiple?: boolean;
+  disabled?: boolean;
+  required?: boolean;
+  label?: string;
+  description?: string;
+  error?: string;
+  searchable?: boolean;
+  clearable?: boolean;
+  loading?: boolean;
+  id?: string;
+  name?: string;
+  className?: string;
+  onChange?: (_value: string | number | (string | number)[]) => void;
+  onOpenChange?: (_open: boolean) => void;
+}
+
+const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
   (
     {
       className,
       options = [],
       value,
-      defaultValue,
       placeholder = "Select an option",
       multiple = false,
       disabled = false,
@@ -55,12 +81,15 @@ const Select = React.forwardRef(
       if (!value) return placeholder;
 
       if (multiple) {
-        const selectedOptions = options.filter((opt) =>
-          value.includes(opt.value)
-        );
-        if (selectedOptions.length === 0) return placeholder;
-        if (selectedOptions.length === 1) return selectedOptions[0].label;
-        return `${selectedOptions.length} items selected`;
+        if (Array.isArray(value)) {
+          const selectedOptions = options.filter((opt) =>
+            value.includes(opt.value)
+          );
+          if (selectedOptions.length === 0) return placeholder;
+          if (selectedOptions.length === 1) return selectedOptions[0].label;
+          return `${selectedOptions.length} items selected`;
+        }
+        return placeholder;
       }
 
       const selectedOption = options.find((opt) => opt.value === value);
@@ -78,9 +107,9 @@ const Select = React.forwardRef(
       }
     };
 
-    const handleOptionSelect = (option) => {
+    const handleOptionSelect = (option: Option) => {
       if (multiple) {
-        const newValue = value || [];
+        const newValue = Array.isArray(value) ? value : [];
         const updatedValue = newValue.includes(option.value)
           ? newValue.filter((v) => v !== option.value)
           : [...newValue, option.value];
@@ -92,24 +121,26 @@ const Select = React.forwardRef(
       }
     };
 
-    const handleClear = (e) => {
+    const handleClear = (e: React.MouseEvent<HTMLButtonElement>) => {
       e.stopPropagation();
       onChange?.(multiple ? [] : "");
     };
 
-    const handleSearchChange = (e) => {
+    const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       setSearchTerm(e.target.value);
     };
 
-    const isSelected = (optionValue) => {
+    const isSelected = (optionValue: string | number) => {
       if (multiple) {
-        return value?.includes(optionValue) || false;
+        return Array.isArray(value) ? value.includes(optionValue) : false;
       }
       return value === optionValue;
     };
 
     const hasValue = multiple
-      ? value?.length > 0
+      ? Array.isArray(value)
+        ? value.length > 0
+        : false
       : value !== undefined && value !== "";
 
     return (
@@ -188,7 +219,7 @@ const Select = React.forwardRef(
           {/* Hidden native select for form submission */}
           <select
             name={name}
-            value={value || ""}
+            value={Array.isArray(value) ? value[0] || "" : value || ""}
             onChange={() => {}} // Controlled by our custom logic
             className="sr-only"
             tabIndex={-1}

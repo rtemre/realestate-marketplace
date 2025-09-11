@@ -1,7 +1,20 @@
 import React, { useState, useRef, useEffect } from "react";
 import Icon from "../AppIcon";
 
-const SearchInterface = ({
+interface SearchFilters {
+  query?: string;
+  location?: string;
+  propertyType?: string;
+  priceRange?: string;
+}
+
+interface SearchInterfaceProps {
+  variant?: "hero" | "compact";
+  onSearch?: (_filters: SearchFilters) => void;
+  initialFilters?: SearchFilters;
+}
+
+const SearchInterface: React.FC<SearchInterfaceProps> = ({
   variant = "hero",
   onSearch,
   initialFilters = {},
@@ -14,8 +27,8 @@ const SearchInterface = ({
   const [priceRange, setPriceRange] = useState(initialFilters.priceRange || "");
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
-  const filtersRef = useRef(null);
-  const locationRef = useRef(null);
+  const filtersRef = useRef<HTMLDivElement>(null);
+  const locationRef = useRef<HTMLDivElement>(null);
 
   const propertyTypes = [
     { value: "", label: "All Types" },
@@ -48,11 +61,17 @@ const SearchInterface = ({
   ];
 
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (filtersRef.current && !filtersRef.current.contains(event.target)) {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        filtersRef.current &&
+        !filtersRef.current.contains(event.target as Node)
+      ) {
         setIsFiltersOpen(false);
       }
-      if (locationRef.current && !locationRef.current.contains(event.target)) {
+      if (
+        locationRef.current &&
+        !locationRef.current.contains(event.target as Node)
+      ) {
         setIsLocationDropdownOpen(false);
       }
     };
@@ -61,7 +80,7 @@ const SearchInterface = ({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleSearch = (e) => {
+  const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const searchParams = {
       query: searchQuery,
@@ -82,7 +101,7 @@ const SearchInterface = ({
     }
   };
 
-  const handleLocationSelect = (selectedLocation) => {
+  const handleLocationSelect = (selectedLocation: string) => {
     setLocation(selectedLocation);
     setIsLocationDropdownOpen(false);
   };

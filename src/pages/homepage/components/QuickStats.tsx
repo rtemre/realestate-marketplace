@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import Icon from "../../../components/AppIcon";
 
 const QuickStats = () => {
@@ -92,7 +92,7 @@ const QuickStats = () => {
     });
   };
 
-  const formatNumber = (num) => {
+  const formatNumber = (num: number) => {
     return num.toLocaleString();
   };
 
@@ -137,7 +137,9 @@ const QuickStats = () => {
               {/* Animated Number */}
               <div className="mb-2">
                 <span className="text-3xl lg:text-4xl font-bold text-text-primary font-data">
-                  {formatNumber(animatedValues[stat.key])}
+                  {formatNumber(
+                    animatedValues[stat.key as keyof typeof animatedValues]
+                  )}
                 </span>
                 <span
                   className={`text-2xl lg:text-3xl font-bold ${stat.color}`}

@@ -1,5 +1,4 @@
 // src/pages/property-details/components/LoadingState.tsx
-import React from "react";
 
 const LoadingState = () => {
   return (

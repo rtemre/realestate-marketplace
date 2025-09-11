@@ -2,8 +2,33 @@
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
 
-const BusinessProfile = ({ user, onDataChange }) => {
-  const [businessData, setBusinessData] = useState({
+interface BusinessData {
+  licenseNumber: string;
+  licenseState: string;
+  licenseExpiry: string;
+  brokerageName: string;
+  brokerageAddress: string;
+  brokeragePhone: string;
+  brokerageWebsite: string;
+  yearsExperience: string;
+  languages: string[];
+  certifications: string[];
+  specializations: string[];
+  serviceAreas: string[];
+  commission: string;
+  availability: string;
+}
+
+interface BusinessProfileProps {
+  user?: any;
+  onDataChange?: () => void;
+}
+
+const BusinessProfile: React.FC<BusinessProfileProps> = ({
+  user: _user,
+  onDataChange,
+}) => {
+  const [businessData, setBusinessData] = useState<BusinessData>({
     licenseNumber: "RE-123456789",
     licenseState: "California",
     licenseExpiry: "2025-06-15",
@@ -30,12 +55,19 @@ const BusinessProfile = ({ user, onDataChange }) => {
   const [newLanguage, setNewLanguage] = useState("");
   const [newCertification, setNewCertification] = useState("");
 
-  const handleInputChange = (field, value) => {
+  const handleInputChange = (field: keyof BusinessData, value: string) => {
     setBusinessData((prev) => ({ ...prev, [field]: value }));
     onDataChange?.();
   };
 
-  const handleArrayAdd = (field, value, setter) => {
+  const handleArrayAdd = (
+    field: keyof Pick<
+      BusinessData,
+      "languages" | "certifications" | "specializations" | "serviceAreas"
+    >,
+    value: string,
+    setter: (_value: string) => void
+  ) => {
     if (value.trim() && !businessData[field].includes(value.trim())) {
       setBusinessData((prev) => ({
         ...prev,
@@ -46,10 +78,16 @@ const BusinessProfile = ({ user, onDataChange }) => {
     }
   };
 
-  const handleArrayRemove = (field, index) => {
+  const handleArrayRemove = (
+    field: keyof Pick<
+      BusinessData,
+      "languages" | "certifications" | "specializations" | "serviceAreas"
+    >,
+    index: number
+  ) => {
     setBusinessData((prev) => ({
       ...prev,
-      [field]: prev[field].filter((_, i) => i !== index),
+      [field]: prev[field].filter((_: string, i: number) => i !== index),
     }));
     onDataChange?.();
   };

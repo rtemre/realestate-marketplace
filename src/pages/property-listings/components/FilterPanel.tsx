@@ -1,13 +1,37 @@
 import React, { useState, useEffect } from "react";
 import Icon from "../../../components/AppIcon";
 
+interface Filters {
+  query: string;
+  location: string;
+  propertyType: string;
+  minPrice: string;
+  maxPrice: string;
+  bedrooms: string;
+  bathrooms: string;
+  minSqft: string;
+  maxSqft: string;
+  amenities: string[];
+}
+
+interface PriceRange {
+  min: string;
+  max: string;
+  label: string;
+}
+
 const FilterPanel = ({
   isOpen,
   onClose,
   onFilterChange,
   initialFilters = {},
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  onFilterChange: (_filters: Filters) => void;
+  initialFilters?: Partial<Filters>;
 }) => {
-  const [filters, setFilters] = useState({
+  const [filters, setFilters] = useState<Filters>({
     query: "",
     location: "",
     propertyType: "",
@@ -21,7 +45,9 @@ const FilterPanel = ({
     ...initialFilters,
   });
 
-  const [expandedSections, setExpandedSections] = useState({
+  const [expandedSections, setExpandedSections] = useState<
+    Record<string, boolean>
+  >({
     price: true,
     bedsBaths: true,
     propertyType: true,
@@ -29,7 +55,7 @@ const FilterPanel = ({
     amenities: false,
   });
 
-  const propertyTypes = [
+  const propertyTypes: { value: string; label: string }[] = [
     { value: "", label: "All Types" },
     { value: "house", label: "House" },
     { value: "apartment", label: "Apartment" },
@@ -39,7 +65,7 @@ const FilterPanel = ({
     { value: "penthouse", label: "Penthouse" },
   ];
 
-  const priceRanges = [
+  const priceRanges: PriceRange[] = [
     { min: "", max: "", label: "Any Price" },
     { min: "0", max: "200000", label: "Under $200K" },
     { min: "200000", max: "400000", label: "$200K - $400K" },
@@ -49,7 +75,7 @@ const FilterPanel = ({
     { min: "1000000", max: "", label: "Over $1M" },
   ];
 
-  const amenitiesList = [
+  const amenitiesList: string[] = [
     "Parking",
     "Pool",
     "Gym",
@@ -72,13 +98,13 @@ const FilterPanel = ({
     setFilters((prev) => ({ ...prev, ...initialFilters }));
   }, [initialFilters]);
 
-  const handleFilterChange = (key, value) => {
+  const handleFilterChange = (key: keyof Filters, value: string | string[]) => {
     const newFilters = { ...filters, [key]: value };
     setFilters(newFilters);
     onFilterChange(newFilters);
   };
 
-  const handlePriceRangeSelect = (range) => {
+  const handlePriceRangeSelect = (range: PriceRange) => {
     const newFilters = {
       ...filters,
       minPrice: range.min,
@@ -88,7 +114,7 @@ const FilterPanel = ({
     onFilterChange(newFilters);
   };
 
-  const handleAmenityToggle = (amenity) => {
+  const handleAmenityToggle = (amenity: string) => {
     const newAmenities = filters.amenities.includes(amenity)
       ? filters.amenities.filter((a) => a !== amenity)
       : [...filters.amenities, amenity];
@@ -115,7 +141,7 @@ const FilterPanel = ({
     onFilterChange(clearedFilters);
   };
 
-  const toggleSection = (section) => {
+  const toggleSection = (section: string) => {
     setExpandedSections((prev) => ({
       ...prev,
       [section]: !prev[section],
@@ -186,7 +212,7 @@ const FilterPanel = ({
                   <input
                     type="text"
                     value={filters.query}
-                    onChange={(e) =>
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                       handleFilterChange("query", e.target.value)
                     }
                     placeholder="Search properties..."
@@ -213,7 +239,7 @@ const FilterPanel = ({
                   <input
                     type="text"
                     value={filters.location}
-                    onChange={(e) =>
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                       handleFilterChange("location", e.target.value)
                     }
                     placeholder="City, neighborhood, or ZIP"
@@ -251,7 +277,7 @@ const FilterPanel = ({
                           name="propertyType"
                           value={type.value}
                           checked={filters.propertyType === type.value}
-                          onChange={(e) =>
+                          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                             handleFilterChange("propertyType", e.target.value)
                           }
                           className="w-4 h-4 text-primary border-border focus:ring-primary-500"
@@ -313,9 +339,9 @@ const FilterPanel = ({
                           <input
                             type="number"
                             value={filters.minPrice}
-                            onChange={(e) =>
-                              handleFilterChange("minPrice", e.target.value)
-                            }
+                            onChange={(
+                              e: React.ChangeEvent<HTMLInputElement>
+                            ) => handleFilterChange("minPrice", e.target.value)}
                             placeholder="$0"
                             className="w-full px-3 py-2 border border-border rounded-md text-sm
                                      focus:border-border-focus focus:ring-1 focus:ring-primary-500"
@@ -328,9 +354,9 @@ const FilterPanel = ({
                           <input
                             type="number"
                             value={filters.maxPrice}
-                            onChange={(e) =>
-                              handleFilterChange("maxPrice", e.target.value)
-                            }
+                            onChange={(
+                              e: React.ChangeEvent<HTMLInputElement>
+                            ) => handleFilterChange("maxPrice", e.target.value)}
                             placeholder="Any"
                             className="w-full px-3 py-2 border border-border rounded-md text-sm
                                      focus:border-border-focus focus:ring-1 focus:ring-primary-500"
@@ -437,7 +463,7 @@ const FilterPanel = ({
                         <input
                           type="number"
                           value={filters.minSqft}
-                          onChange={(e) =>
+                          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                             handleFilterChange("minSqft", e.target.value)
                           }
                           placeholder="Any"
@@ -452,7 +478,7 @@ const FilterPanel = ({
                         <input
                           type="number"
                           value={filters.maxSqft}
-                          onChange={(e) =>
+                          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                             handleFilterChange("maxSqft", e.target.value)
                           }
                           placeholder="Any"

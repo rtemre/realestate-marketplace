@@ -2,15 +2,21 @@
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
 
-const ActiveListings = ({
+interface ActiveListingsProps {
+  selectedListings?: number[];
+  onSelectionChange?: (_selectedIds: number[]) => void;
+  onBulkAction?: (_action: string, _selectedIds: number[]) => void;
+}
+
+const ActiveListings: React.FC<ActiveListingsProps> = ({
   selectedListings = [],
   onSelectionChange,
   onBulkAction,
 }) => {
-  const [editingPrice, setEditingPrice] = useState(null);
+  const [editingPrice, setEditingPrice] = useState<number | null>(null);
   const [newPrice, setNewPrice] = useState("");
   const [sortField, setSortField] = useState("address");
-  const [sortDirection, setSortDirection] = useState("asc");
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
 
   const listings = [
     {
@@ -59,7 +65,7 @@ const ActiveListings = ({
     },
   ];
 
-  const handleSelectAll = (e) => {
+  const handleSelectAll = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.checked) {
       onSelectionChange?.(listings?.map((listing) => listing?.id));
     } else {
@@ -67,7 +73,7 @@ const ActiveListings = ({
     }
   };
 
-  const handleSelectListing = (listingId, checked) => {
+  const handleSelectListing = (listingId: number, checked: boolean) => {
     if (checked) {
       onSelectionChange?.([...selectedListings, listingId]);
     } else {
@@ -75,18 +81,18 @@ const ActiveListings = ({
     }
   };
 
-  const handleBulkActionClick = (action) => {
+  const handleBulkActionClick = (action: string) => {
     if (selectedListings?.length > 0) {
       onBulkAction?.(action, selectedListings);
     }
   };
 
-  const handlePriceEdit = (listingId, currentPrice) => {
+  const handlePriceEdit = (listingId: number, currentPrice: number) => {
     setEditingPrice(listingId);
     setNewPrice(currentPrice.toString());
   };
 
-  const handlePriceSave = (listingId) => {
+  const handlePriceSave = (listingId: number) => {
     const price = parseFloat(newPrice);
     if (!isNaN(price) && price > 0) {
       console.log(`Update price for listing ${listingId} to $${price}`);
@@ -101,7 +107,7 @@ const ActiveListings = ({
     setNewPrice("");
   };
 
-  const handleSort = (field) => {
+  const handleSort = (field: string) => {
     if (sortField === field) {
       setSortDirection(sortDirection === "asc" ? "desc" : "asc");
     } else {
@@ -110,8 +116,8 @@ const ActiveListings = ({
     }
   };
 
-  const getStatusColor = (status) => {
-    const statusMap = {
+  const getStatusColor = (status: string): string => {
+    const statusMap: Record<string, string> = {
       Active: "bg-success-100 text-success",
       Pending: "bg-warning-100 text-warning",
       "Under Contract": "bg-primary-100 text-primary",
@@ -120,7 +126,7 @@ const ActiveListings = ({
     return statusMap[status] || statusMap.Active;
   };
 
-  const formatPrice = (price) => {
+  const formatPrice = (price: number): string => {
     return new Intl.NumberFormat("en-US", {
       style: "currency",
       currency: "USD",

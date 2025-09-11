@@ -1,5 +1,5 @@
 // src/pages/user-profile-settings/components/MobileTabNavigation.tsx
-import React, { useRef, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import Icon from "../../../components/AppIcon";
 
 const MobileTabNavigation = ({
@@ -8,15 +8,21 @@ const MobileTabNavigation = ({
   onTabChange,
   isMenuOpen,
   onMenuToggle,
+}: {
+  tabs: any[];
+  activeTab: string;
+  onTabChange: (_tab: string) => void;
+  isMenuOpen: boolean;
+  onMenuToggle: () => void;
 }) => {
   const activeTabData = tabs.find((tab) => tab.id === activeTab);
-  const menuRef = useRef(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleClickOutside = (event) => {
+    const handleClickOutside = (event: Event) => {
       if (
         menuRef.current &&
-        !menuRef.current.contains(event.target) &&
+        !menuRef.current.contains(event.target as Node) &&
         isMenuOpen
       ) {
         onMenuToggle();

@@ -1,6 +1,7 @@
 // src/pages/agent-dashboard/components/PerformanceMetrics.tsx
-import React from "react";
 import Icon from "../../../components/AppIcon";
+
+type ColorVariant = "primary" | "accent" | "success" | "warning";
 
 const PerformanceMetrics = () => {
   const metrics = [
@@ -42,7 +43,7 @@ const PerformanceMetrics = () => {
     },
   ];
 
-  const getColorClasses = (color) => {
+  const getColorClasses = (color: ColorVariant) => {
     const colorMap = {
       primary: "bg-primary-100 text-primary border-primary-500",
       accent: "bg-accent-100 text-accent-600 border-accent-500",
@@ -60,7 +61,9 @@ const PerformanceMetrics = () => {
           className="bg-surface p-6 rounded-lg shadow-elevation-1 border border-border hover:shadow-elevation-2 transition-all duration-200"
         >
           <div className="flex items-center justify-between mb-4">
-            <div className={`p-3 rounded-md ${getColorClasses(metric?.color)}`}>
+            <div
+              className={`p-3 rounded-md ${getColorClasses(metric?.color as ColorVariant)}`}
+            >
               <Icon name={metric?.icon} size={24} />
             </div>
             <div

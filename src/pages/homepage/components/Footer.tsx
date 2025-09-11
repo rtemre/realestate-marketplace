@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import Icon from "../../../components/AppIcon";
 
@@ -11,7 +10,7 @@ const Footer = () => {
       links: [
         { label: "Search Properties", path: "/property-listings" },
         { label: "Mortgage Calculator", path: "/mortgage-calculator" },
-        { label: "Buyer\'s Guide", path: "/buyers-guide" },
+        { label: "Buyer's Guide", path: "/buyers-guide" },
         { label: "Neighborhood Info", path: "/neighborhoods" },
       ],
     },
@@ -20,7 +19,7 @@ const Footer = () => {
       links: [
         { label: "List Your Property", path: "/list-property" },
         { label: "Home Valuation", path: "/home-valuation" },
-        { label: "Seller\'s Guide", path: "/sellers-guide" },
+        { label: "Seller's Guide", path: "/sellers-guide" },
         { label: "Market Reports", path: "/market-reports" },
       ],
     },
