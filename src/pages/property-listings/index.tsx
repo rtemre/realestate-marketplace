@@ -187,12 +187,12 @@ const PropertyListings = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
             <nav className="flex items-center space-x-2 text-sm">
               {getBreadcrumbs().map((crumb, index) => (
-                <span key={index}>
+                <span key={index} className="inline-flex items-center">
                   {index > 0 && (
                     <Icon
                       name="ChevronRight"
                       size={14}
-                      className="text-text-secondary"
+                      className="text-text-secondary mr-2"
                     />
                   )}
                   {crumb.path ? (
