@@ -1,26 +1,7 @@
 // src/pages/user-profile-settings/components/FavoriteProperties.tsx
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
-
-interface FavoriteProperty {
-  id: string;
-  title: string;
-  address: string;
-  price: string;
-  beds: number;
-  baths: number;
-  sqft: number;
-  image: string;
-  dateAdded: string;
-  status: string;
-  listingAgent: string;
-  lastPriceChange: string | null;
-}
-
-interface FavoritePropertiesProps {
-  user?: any;
-  onDataChange?: () => void;
-}
+import { FavoriteProperty, FavoritePropertiesProps } from "../types";
 
 const FavoriteProperties: React.FC<FavoritePropertiesProps> = ({
   user: _user,

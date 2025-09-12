@@ -297,7 +297,7 @@ const UserProfileSettings = () => {
               <div className="min-h-screen lg:min-h-0">
                 {ActiveTabComponent && (
                   <ActiveTabComponent
-                    user={user}
+                    user={user as any}
                     onDataChange={handleDataChange}
                   />
                 )}

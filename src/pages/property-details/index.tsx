@@ -400,7 +400,7 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
 
               {/* Property Overview */}
               <PropertyOverview
-                property={property}
+                property={property as any}
                 isSaved={isSaved}
                 onSave={handleSave}
                 onShare={handleShare}
@@ -409,7 +409,7 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
 
               {/* Property Tabs */}
               <PropertyTabs
-                property={property}
+                property={property as any}
                 activeTab={activeTab}
                 onTabChange={setActiveTab}
               />
@@ -528,7 +528,7 @@ Building amenities include a fitness center, rooftop pool, 24-hour concierge ser
       {/* Contact Form Modal */}
       {showContactForm && (
         <ContactForm
-          property={property}
+          property={property as any}
           agent={property.agent}
           onClose={() => setShowContactForm(false)}
         />

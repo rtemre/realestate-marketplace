@@ -4,33 +4,7 @@ import { ChevronDown, Check, Search, X } from "lucide-react";
 import { cn } from "../../utils/cn";
 import Button from "./Button";
 import Input from "./Input";
-
-interface Option {
-  value: string | number;
-  label: string;
-  description?: string;
-  disabled?: boolean;
-}
-
-interface SelectProps {
-  options?: Option[];
-  value?: string | number | (string | number)[];
-  placeholder?: string;
-  multiple?: boolean;
-  disabled?: boolean;
-  required?: boolean;
-  label?: string;
-  description?: string;
-  error?: string;
-  searchable?: boolean;
-  clearable?: boolean;
-  loading?: boolean;
-  id?: string;
-  name?: string;
-  className?: string;
-  onChange?: (_value: string | number | (string | number)[]) => void;
-  onOpenChange?: (_open: boolean) => void;
-}
+import { Option, SelectProps } from "../types";
 
 const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
   (

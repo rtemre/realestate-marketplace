@@ -1,15 +1,7 @@
 // src/pages/agent-dashboard/components/RecentActivity.tsx
 import Icon from "../../../components/AppIcon";
 import { defaultActivities, activityColorMap } from "../constants";
-
-interface Activity {
-  id?: number;
-  type: string;
-  message: string;
-  timestamp: string | Date;
-  icon: string;
-  color: string;
-}
+import { Activity } from "../types";
 
 const RecentActivity = ({
   notifications = [],
@@ -22,7 +14,10 @@ const RecentActivity = ({
       : defaultActivities;
 
   const getColorClasses = (color: string) => {
-    return activityColorMap[color] || activityColorMap.primary;
+    return (
+      activityColorMap[color as keyof typeof activityColorMap] ||
+      activityColorMap.primary
+    );
   };
 
   const formatTimestamp = (timestamp: string | Date) => {
@@ -64,7 +59,7 @@ const RecentActivity = ({
                 <Icon name={activity?.icon || "Bell"} size={16} />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm text-text-primary">{activity?.message}</p>
+                <p className="text-sm text-text-primary">{activity?.title}</p>
                 <p className="text-xs text-text-secondary mt-1">
                   {formatTimestamp(activity?.timestamp)}
                 </p>

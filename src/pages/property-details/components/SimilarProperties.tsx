@@ -3,21 +3,9 @@ import React, { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../../../components/AppIcon";
 import Image from "../../../components/AppImage";
-
-interface Property {
-  id: number;
-  title: string;
-  price: number;
-  address: string;
-  bedrooms: number;
-  bathrooms: number;
-  sqft: number;
-  images: string[];
-}
-
-interface SimilarPropertiesProps {
-  properties?: Property[];
-}
+import { Property } from "../../../types";
+import { SimilarPropertiesProps } from "../types";
+import { updatedImages } from "../constants";
 
 const SimilarProperties: React.FC<SimilarPropertiesProps> = ({
   properties = [],
@@ -27,15 +15,6 @@ const SimilarProperties: React.FC<SimilarPropertiesProps> = ({
 
   // Updated property images with latest real estate photos
   const updatePropertyImages = (property: Property): Property => {
-    const updatedImages = [
-      "https://images.pexels.com/photos/2121121/pexels-photo-2121121.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop",
-      "https://images.pixabay.com/photo/2016/11/18/17/46/house-1836070_1280.jpg",
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop",
-      "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop",
-      "https://images.pixabay.com/photo/2017/04/10/22/28/residence-2219972_1280.jpg",
-      "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&h=600&fit=crop",
-    ];
-
     // Check if property has outdated images
     const hasOutdatedImages = property?.images?.some(
       (img: string) =>
@@ -159,8 +138,8 @@ const SimilarProperties: React.FC<SimilarPropertiesProps> = ({
                   {/* Property Image */}
                   <div className="relative h-48 overflow-hidden">
                     <Image
-                      src={updatedProperty?.images?.[0]}
-                      alt={property?.title}
+                      src={updatedProperty?.images?.[0] || ""}
+                      alt={property?.title || ""}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
 
@@ -187,7 +166,9 @@ const SimilarProperties: React.FC<SimilarPropertiesProps> = ({
                         {property?.title}
                       </h3>
                       <p className="text-xl font-bold text-primary">
-                        {formatPrice(property?.price)}
+                        {property?.price
+                          ? formatPrice(property.price)
+                          : "Price TBD"}
                       </p>
                     </div>
 
@@ -207,7 +188,10 @@ const SimilarProperties: React.FC<SimilarPropertiesProps> = ({
                       </div>
                       <div className="flex items-center space-x-1">
                         <Icon name="Square" size={14} />
-                        <span>{formatNumber(property?.sqft)} sq ft</span>
+                        <span>
+                          {property?.sqft ? formatNumber(property.sqft) : "N/A"}{" "}
+                          sq ft
+                        </span>
                       </div>
                     </div>
                   </div>

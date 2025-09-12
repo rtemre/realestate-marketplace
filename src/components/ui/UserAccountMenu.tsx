@@ -1,105 +1,62 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Icon from "../AppIcon";
-
-interface User {
-  name?: string;
-  role?: string;
-  avatar?: string;
-  email?: string;
-  isAuthenticated?: boolean;
-}
-
-type MenuItem =
-  | {
-      label: string;
-      path?: string;
-      icon: string;
-      description: string;
-      action?: string;
-    }
-  | {
-      type: "divider";
-    };
+import { UserAccountMenuUser, MenuItem } from "../types";
+import { menuItems, roleMap } from "../constants";
 
 const UserAccountMenu = ({
   user,
   onLogout,
 }: {
-  user?: User;
+  user?: UserAccountMenuUser;
   onLogout?: () => void;
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
-  const menuItems: MenuItem[] = [
-    {
-      label: "Profile & Settings",
-      path: "/user-profile-settings",
-      icon: "User",
-      description: "Manage your account and preferences",
-    },
-    {
-      label: "Saved Properties",
-      path: "/saved-properties",
-      icon: "Heart",
-      description: "View your favorite listings",
-    },
-    {
-      label: "Search History",
-      path: "/search-history",
-      icon: "Clock",
-      description: "Recent searches and alerts",
-    },
-    ...(user?.role === "agent"
-      ? [
-          {
-            label: "My Listings",
-            path: "/my-listings",
-            icon: "Building",
-            description: "Manage your property listings",
-          },
-          {
-            label: "Client Management",
-            path: "/clients",
-            icon: "Users",
-            description: "View and manage clients",
-          },
-        ]
-      : []),
-    ...(user?.role === "seller"
-      ? [
-          {
-            label: "My Properties",
-            path: "/my-properties",
-            icon: "Building",
-            description: "Manage your listed properties",
-          },
-          {
-            label: "Listing Analytics",
-            path: "/listing-analytics",
-            icon: "BarChart3",
-            description: "View property performance",
-          },
-        ]
-      : []),
-    {
-      type: "divider",
-    },
-    {
-      label: "Help & Support",
-      path: "/support",
-      icon: "HelpCircle",
-      description: "Get help and contact support",
-    },
-    {
-      label: "Sign Out",
-      action: "logout",
-      icon: "LogOut",
-      description: "Sign out of your account",
-    },
-  ];
+  const getMenuItems = (): MenuItem[] => {
+    const baseItems = [...menuItems];
+    const insertIndex = 3; // After Search History
+
+    if (user?.role === "agent") {
+      baseItems.splice(
+        insertIndex,
+        0,
+        {
+          label: "My Listings",
+          path: "/my-listings",
+          icon: "Building",
+          description: "Manage your property listings",
+        },
+        {
+          label: "Client Management",
+          path: "/clients",
+          icon: "Users",
+          description: "View and manage clients",
+        }
+      );
+    } else if (user?.role === "seller") {
+      baseItems.splice(
+        insertIndex,
+        0,
+        {
+          label: "My Properties",
+          path: "/my-properties",
+          icon: "Building",
+          description: "Manage your listed properties",
+        },
+        {
+          label: "Listing Analytics",
+          path: "/listing-analytics",
+          icon: "BarChart3",
+          description: "View property performance",
+        }
+      );
+    }
+
+    return baseItems as MenuItem[];
+  };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -151,13 +108,7 @@ const UserAccountMenu = ({
   };
 
   const getRoleDisplayName = () => {
-    const roleMap: Record<string, string> = {
-      buyer: "Property Buyer",
-      seller: "Property Seller",
-      agent: "Real Estate Agent",
-      admin: "Administrator",
-    };
-    return roleMap[user?.role || ""] || "User";
+    return roleMap[user?.role as keyof typeof roleMap] || "User";
   };
 
   if (!user?.isAuthenticated) {
@@ -287,7 +238,7 @@ const UserAccountMenu = ({
 
           {/* Menu Items */}
           <div className="py-2">
-            {menuItems.map((item, index) => {
+            {getMenuItems().map((item, index) => {
               if ("type" in item && item.type === "divider") {
                 return (
                   <div
@@ -297,7 +248,7 @@ const UserAccountMenu = ({
                 );
               }
 
-              // item is the menu item with label, icon, etc.
+              // Type assertion after divider check
               const menuItem = item as {
                 label: string;
                 path?: string;

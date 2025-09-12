@@ -1,27 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Icon from "../AppIcon";
-
-interface User {
-  isAuthenticated: boolean;
-  role: string;
-  name: string;
-  avatar: string;
-}
-
-interface NavigationItem {
-  label: string;
-  path: string;
-  icon: string;
-  roles: string[];
-}
-
-interface UserMenuItem {
-  label: string;
-  path?: string;
-  action?: string;
-  icon: string;
-}
+import { User } from "../types";
+import { navigationItems, userMenuItems } from "../constants";
 
 const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -39,39 +20,6 @@ const Header: React.FC = () => {
     name: "John Smith",
     avatar: "/assets/images/avatar.jpg",
   };
-
-  const navigationItems: NavigationItem[] = [
-    {
-      label: "Search Properties",
-      path: "/property-listings",
-      icon: "Search",
-      roles: ["all"],
-    },
-    {
-      label: "Dashboard",
-      path: "/agent-dashboard",
-      icon: "LayoutDashboard",
-      roles: ["agent"],
-    },
-  ];
-
-  const userMenuItems: UserMenuItem[] = [
-    {
-      label: "Profile & Settings",
-      path: "/user-profile-settings",
-      icon: "User",
-    },
-    {
-      label: "Saved Properties",
-      path: "/saved-properties",
-      icon: "Heart",
-    },
-    {
-      label: "Sign Out",
-      action: "logout",
-      icon: "LogOut",
-    },
-  ];
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

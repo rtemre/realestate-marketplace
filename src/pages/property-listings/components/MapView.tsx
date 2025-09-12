@@ -1,31 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Icon from "../../../components/AppIcon";
 import Image from "../../../components/AppImage";
-
-interface Coordinates {
-  lat: number;
-  lng: number;
-}
-
-interface Property {
-  id: number;
-  title: string;
-  price: number;
-  address: string;
-  bedrooms: number;
-  bathrooms: number;
-  sqft: number;
-  images: string[];
-  isSaved?: boolean;
-  coordinates: Coordinates;
-}
-
-interface MapViewProps {
-  properties?: Property[];
-  selectedProperty?: Property | null;
-  onPropertySelect?: (_property: Property) => void;
-  isMobile?: boolean;
-}
+import { Coordinates, MapProperty, MapViewProps } from "../types";
 
 const MapView: React.FC<MapViewProps> = ({
   properties = [],
@@ -38,7 +14,9 @@ const MapView: React.FC<MapViewProps> = ({
     lng: -74.006,
   });
   const [zoom, setZoom] = useState(11);
-  const [hoveredProperty, setHoveredProperty] = useState<Property | null>(null);
+  const [hoveredProperty, setHoveredProperty] = useState<MapProperty | null>(
+    null
+  );
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("en-US", {
@@ -62,7 +40,7 @@ const MapView: React.FC<MapViewProps> = ({
     }
   }, [properties]);
 
-  const handleMarkerClick = (property: Property) => {
+  const handleMarkerClick = (property: MapProperty) => {
     if (onPropertySelect) {
       onPropertySelect(property);
     }
@@ -95,10 +73,12 @@ const MapView: React.FC<MapViewProps> = ({
         <div className="absolute inset-0 pointer-events-none">
           {properties.map((property) => {
             // Calculate marker position (simplified positioning)
+            const propertyId =
+              typeof property.id === "number" ? property.id : 0;
             const markerStyle: React.CSSProperties = {
               position: "absolute",
-              left: `${20 + ((property.id * 15) % 60)}%`,
-              top: `${20 + ((property.id * 12) % 60)}%`,
+              left: `${20 + ((propertyId * 15) % 60)}%`,
+              top: `${20 + ((propertyId * 12) % 60)}%`,
               transform: "translate(-50%, -100%)",
               pointerEvents: "auto",
             };
@@ -111,15 +91,17 @@ const MapView: React.FC<MapViewProps> = ({
                   onMouseEnter={() => setHoveredProperty(property)}
                   onMouseLeave={() => setHoveredProperty(null)}
                   className={`px-3 py-1.5 rounded-full text-sm font-semibold shadow-elevation-2
-                           transition-all duration-200 ease-out micro-interaction ${
-                             selectedProperty?.id === property.id
-                               ? "bg-primary text-white scale-110"
-                               : hoveredProperty?.id === property.id
-                                 ? "bg-accent text-white scale-105"
-                                 : "bg-surface text-text-primary hover:bg-primary hover:text-white"
-                           }`}
+                            transition-all duration-200 ease-out micro-interaction ${
+                              selectedProperty?.id === property.id
+                                ? "bg-primary text-white scale-110"
+                                : hoveredProperty?.id === property.id
+                                  ? "bg-accent text-white scale-105"
+                                  : "bg-surface text-text-primary hover:bg-primary hover:text-white"
+                            }`}
                 >
-                  {formatPrice(property.price).replace(".00", "")}
+                  {property.price
+                    ? formatPrice(property.price).replace(".00", "")
+                    : "N/A"}
                 </button>
 
                 {/* Property Card Popup */}
@@ -134,8 +116,8 @@ const MapView: React.FC<MapViewProps> = ({
                       {/* Property Image */}
                       <div className="relative h-32 mb-3 overflow-hidden rounded-md">
                         <Image
-                          src={property.images[0]}
-                          alt={property.title}
+                          src={property.images?.[0] || ""}
+                          alt={property.title || ""}
                           className="w-full h-full object-cover"
                         />
                         <div className="absolute top-2 right-2 bg-surface/90 rounded-full p-1">
@@ -158,7 +140,9 @@ const MapView: React.FC<MapViewProps> = ({
                           {property.title}
                         </h4>
                         <p className="text-lg font-bold text-primary mb-2">
-                          {formatPrice(property.price)}
+                          {property.price
+                            ? formatPrice(property.price)
+                            : "Price TBD"}
                         </p>
                         <p className="text-xs text-text-secondary mb-2 truncate">
                           {property.address}
@@ -225,7 +209,7 @@ const MapView: React.FC<MapViewProps> = ({
           <div className="bg-surface rounded-md shadow-elevation-2 border border-border overflow-hidden">
             <button
               onClick={handleZoomIn}
-              className="block w-10 h-10 flex items-center justify-center text-text-secondary 
+              className="block w-10 h-10 items-center justify-center text-text-secondary 
                        hover:text-text-primary hover:bg-secondary-100 transition-colors duration-200"
             >
               <Icon name="Plus" size={16} />
@@ -233,7 +217,7 @@ const MapView: React.FC<MapViewProps> = ({
             <div className="border-t border-border"></div>
             <button
               onClick={handleZoomOut}
-              className="block w-10 h-10 flex items-center justify-center text-text-secondary 
+              className="block w-10 h-10 items-center justify-center text-text-secondary 
                        hover:text-text-primary hover:bg-secondary-100 transition-colors duration-200"
             >
               <Icon name="Minus" size={16} />

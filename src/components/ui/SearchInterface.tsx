@@ -1,18 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Icon from "../AppIcon";
-
-interface SearchFilters {
-  query?: string;
-  location?: string;
-  propertyType?: string;
-  priceRange?: string;
-}
-
-interface SearchInterfaceProps {
-  variant?: "hero" | "compact";
-  onSearch?: (_filters: SearchFilters) => void;
-  initialFilters?: SearchFilters;
-}
+import { SearchInterfaceProps } from "../types";
+import { propertyTypes, priceRanges, locationSuggestions } from "../constants";
 
 const SearchInterface: React.FC<SearchInterfaceProps> = ({
   variant = "hero",
@@ -29,36 +18,6 @@ const SearchInterface: React.FC<SearchInterfaceProps> = ({
   const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
   const filtersRef = useRef<HTMLDivElement>(null);
   const locationRef = useRef<HTMLDivElement>(null);
-
-  const propertyTypes = [
-    { value: "", label: "All Types" },
-    { value: "house", label: "House" },
-    { value: "apartment", label: "Apartment" },
-    { value: "condo", label: "Condo" },
-    { value: "townhouse", label: "Townhouse" },
-    { value: "commercial", label: "Commercial" },
-  ];
-
-  const priceRanges = [
-    { value: "", label: "Any Price" },
-    { value: "0-200000", label: "Under $200K" },
-    { value: "200000-400000", label: "$200K - $400K" },
-    { value: "400000-600000", label: "$400K - $600K" },
-    { value: "600000-800000", label: "$600K - $800K" },
-    { value: "800000-1000000", label: "$800K - $1M" },
-    { value: "1000000+", label: "Over $1M" },
-  ];
-
-  const locationSuggestions = [
-    "New York, NY",
-    "Los Angeles, CA",
-    "Chicago, IL",
-    "Houston, TX",
-    "Phoenix, AZ",
-    "Philadelphia, PA",
-    "San Antonio, TX",
-    "San Diego, CA",
-  ];
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

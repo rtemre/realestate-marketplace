@@ -2,12 +2,7 @@
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
 import { mockListings, statusMap } from "../constants";
-
-interface ActiveListingsProps {
-  selectedListings?: number[];
-  onSelectionChange?: (_selectedIds: number[]) => void;
-  onBulkAction?: (_action: string, _selectedIds: number[]) => void;
-}
+import { ActiveListingsProps } from "../types";
 
 const ActiveListings: React.FC<ActiveListingsProps> = ({
   selectedListings = [],
@@ -72,8 +67,10 @@ const ActiveListings: React.FC<ActiveListingsProps> = ({
     }
   };
 
-  const getStatusColor = (status: string): string => {
-    return statusMap[status] || statusMap.Active;
+  const getStatusColor = (
+    status: "Active" | "Pending" | "Under Contract" | "Sold"
+  ): string => {
+    return statusMap[status];
   };
 
   const formatPrice = (price: number): string => {
@@ -233,7 +230,7 @@ const ActiveListings: React.FC<ActiveListingsProps> = ({
                 </td>
                 <td className="px-6 py-4">
                   <span
-                    className={`inline-flex px-2 py-1 text-xs font-medium rounded-md ${getStatusColor(listing?.status)}`}
+                    className={`inline-flex px-2 py-1 text-xs font-medium rounded-md ${getStatusColor(listing?.status as "Active" | "Pending" | "Under Contract" | "Sold")}`}
                   >
                     {listing?.status}
                   </span>

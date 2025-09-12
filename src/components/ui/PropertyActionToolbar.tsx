@@ -1,28 +1,7 @@
 import React, { useState } from "react";
 import Icon from "../AppIcon";
-
-interface Property {
-  id: string | number;
-  title?: string;
-  isSaved?: boolean;
-  views?: number;
-  saves?: number;
-  daysOnMarket?: number;
-}
-
-interface PropertyActionToolbarProps {
-  property?: Property;
-  variant?: "card" | "detail" | "floating";
-  user?: any; // Keeping as any since it's unused
-  onSave?: (
-    _propertyId: string | number,
-    _isSaved: boolean
-  ) => Promise<void> | void;
-  onShare?: (_platform: string, _propertyId: string | number) => void;
-  onContact?: (_propertyId: string | number) => void;
-  onScheduleTour?: (_propertyId: string | number) => void;
-  className?: string;
-}
+import { PropertyActionToolbarProps } from "../types";
+import { shareUrls } from "../constants";
 
 const PropertyActionToolbar: React.FC<PropertyActionToolbarProps> = ({
   property,
@@ -65,14 +44,6 @@ const PropertyActionToolbar: React.FC<PropertyActionToolbarProps> = ({
     const url = window.location.href;
     const title = `Check out this property: ${property?.title || "Property Listing"}`;
 
-    const shareUrls: Record<string, string> = {
-      facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
-      twitter: `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
-      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
-      email: `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`${title}\n\n${url}`)}`,
-      copy: url,
-    };
-
     if (platform === "copy") {
       navigator.clipboard
         .writeText(url)
@@ -83,7 +54,11 @@ const PropertyActionToolbar: React.FC<PropertyActionToolbarProps> = ({
           showToast("Failed to copy link", "error");
         });
     } else {
-      window.open(shareUrls[platform], "_blank", "width=600,height=400");
+      const shareUrl = shareUrls[platform as keyof typeof shareUrls](
+        url,
+        title
+      );
+      window.open(shareUrl, "_blank", "width=600,height=400");
     }
 
     setIsShareMenuOpen(false);

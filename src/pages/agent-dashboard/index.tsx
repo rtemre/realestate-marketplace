@@ -9,21 +9,13 @@ import LeadManagement from "./components/LeadManagement";
 import UpcomingShowings from "./components/UpcomingShowings";
 import AnalyticsSection from "./components/AnalyticsSection";
 import QuickListingForm from "./components/QuickListingForm";
-
-interface Notification {
-  id: number;
-  type: string;
-  message: string;
-  timestamp: Date | string;
-  icon: string;
-  color: string;
-}
+import { Activity } from "./types";
 
 const AgentDashboard = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [showQuickListingForm, setShowQuickListingForm] = useState(false);
   const [selectedListings, setSelectedListings] = useState<number[]>([]);
-  const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [notifications, setNotifications] = useState<Activity[]>([]);
 
   useEffect(() => {
     // Simulate initial data loading
@@ -44,11 +36,12 @@ const AgentDashboard = () => {
         {
           id: Date.now(),
           type: "notification",
-          message: randomNotification,
+          title: randomNotification,
+          description: "",
           timestamp: new Date(),
           icon: "Bell",
           color: "primary",
-        },
+        } as Activity,
         ...prev.slice(0, 4),
       ]);
     }, 30000);

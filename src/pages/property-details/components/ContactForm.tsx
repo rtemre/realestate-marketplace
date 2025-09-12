@@ -2,38 +2,14 @@
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
 import Image from "../../../components/AppImage";
-
-interface Property {
-  title?: string;
-  address?: string;
-}
-
-interface Agent {
-  name?: string;
-  avatar?: string;
-}
-
-interface FormData {
-  name: string;
-  email: string;
-  phone: string;
-  message: string;
-  contactMethod: string;
-  preferredTime: string;
-}
-
-interface ContactFormProps {
-  property?: Property;
-  agent?: Agent;
-  onClose?: () => void;
-}
+import { ContactFormData, ContactFormProps } from "../types";
 
 const ContactForm: React.FC<ContactFormProps> = ({
   property,
   agent,
   onClose,
 }) => {
-  const [formData, setFormData] = useState<FormData>({
+  const [formData, setFormData] = useState<ContactFormData>({
     name: "",
     email: "",
     phone: "",

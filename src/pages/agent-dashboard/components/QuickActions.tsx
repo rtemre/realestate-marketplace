@@ -1,11 +1,7 @@
 // src/pages/agent-dashboard/components/QuickActions.tsx
 import Icon from "../../../components/AppIcon";
 import { quickActions, colorMap } from "../constants";
-type ColorVariant = "primary" | "accent" | "success" | "warning";
-
-interface QuickActionsProps {
-  onQuickListing: () => void;
-}
+import { QuickActionsProps, ColorVariant } from "../types";
 
 const QuickActions = ({ onQuickListing }: QuickActionsProps) => {
   const actions = [

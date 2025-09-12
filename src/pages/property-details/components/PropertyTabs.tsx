@@ -1,5 +1,6 @@
 // src/pages/property-details/components/PropertyTabs.tsx
 import Icon from "../../../components/AppIcon";
+import { Property } from "../../../types";
 import {
   propertyTabs,
   walkScoreLabels,
@@ -7,44 +8,19 @@ import {
   bikeScoreLabels,
   nearbyPlaceIcons,
 } from "../constants";
+import {
+  PropertyHistory,
+  NearbyPlace,
+  School,
+  PropertyDetails,
+} from "../types";
 
-interface PropertyHistory {
-  event: string;
-  date: string;
-  price: number;
-}
-
-interface NearbyPlace {
-  name: string;
-  type: string;
-  distance: string;
-}
-
-interface Neighborhood {
-  walkScore: number;
-  transitScore: number;
-  bikeScore: number;
-  nearbyPlaces?: NearbyPlace[];
-}
-
-interface School {
-  name: string;
-  type: string;
-  rating: number;
-  distance: string;
-}
-
-interface Coordinates {
-  lat: number;
-  lng: number;
-}
-
-interface Property {
+interface ExtendedProperty extends Property {
   description?: string;
   propertyHistory?: PropertyHistory[];
   amenities?: string[];
-  neighborhood?: Neighborhood;
-  coordinates?: Coordinates;
+  neighborhood?: PropertyDetails["neighborhood"];
+  coordinates?: PropertyDetails["coordinates"];
   schools?: School[];
 }
 
@@ -53,7 +29,7 @@ const PropertyTabs = ({
   activeTab,
   onTabChange,
 }: {
-  property?: Property;
+  property?: ExtendedProperty;
   activeTab: string;
   onTabChange: (_tab: string) => void;
 }) => {
@@ -86,7 +62,7 @@ const PropertyTabs = ({
                     currency: "USD",
                     minimumFractionDigits: 0,
                     maximumFractionDigits: 0,
-                  }).format(event.price)}
+                  }).format(event.price || 0)}
                 </p>
               </div>
             ))}

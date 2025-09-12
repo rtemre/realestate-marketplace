@@ -63,6 +63,9 @@ const QuickStats = () => {
   };
 
   const formatNumber = (num: number) => {
+    if (num === undefined || num === null || isNaN(num)) {
+      return "0";
+    }
     return num.toLocaleString();
   };
 

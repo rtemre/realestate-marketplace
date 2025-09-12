@@ -1,21 +1,8 @@
 // src/pages/agent-dashboard/components/LeadManagement.tsx
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
-import { leadColumns, leadColorMap } from "../constants";
-
-interface Lead {
-  id: number;
-  name: string;
-  property: string;
-  score: number;
-}
-
-interface Column {
-  id: string;
-  title: string;
-  color: string;
-  leads: Lead[];
-}
+import { kanbanColumns, leadColorMap } from "../constants";
+import { Lead, KanbanColumn } from "../types";
 
 const LeadManagement = () => {
   const [draggedLead, setDraggedLead] = useState<{
@@ -23,7 +10,7 @@ const LeadManagement = () => {
     sourceColumn: string;
   } | null>(null);
 
-  const columns: Column[] = leadColumns;
+  const columns: KanbanColumn[] = kanbanColumns;
 
   const handleDragStart = (
     e: React.DragEvent,
@@ -51,7 +38,9 @@ const LeadManagement = () => {
   };
 
   const getColumnColor = (color: string) => {
-    return leadColorMap[color] || leadColorMap.secondary;
+    return (
+      leadColorMap[color as keyof typeof leadColorMap] || leadColorMap.cold
+    );
   };
 
   const getScoreColor = (score: number) => {
@@ -75,7 +64,7 @@ const LeadManagement = () => {
 
       <div className="p-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {columns?.map((column: Column) => (
+          {columns?.map((column: KanbanColumn) => (
             <div
               key={column?.id}
               className={`rounded-lg border-2 border-dashed p-4 min-h-[200px] transition-colors duration-200 ${getColumnColor(

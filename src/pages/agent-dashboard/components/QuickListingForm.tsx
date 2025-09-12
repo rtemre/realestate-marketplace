@@ -3,11 +3,7 @@ import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
 import { Photo, ListingFormData } from "../../../types";
 import { propertyTypes } from "../constants";
-
-interface QuickListingFormProps {
-  onClose?: () => void;
-  onSubmit?: (_data: ListingFormData & { photos: File[] }) => Promise<void>;
-}
+import { QuickListingFormProps } from "../types";
 
 const QuickListingForm: React.FC<QuickListingFormProps> = ({
   onClose,
@@ -92,9 +88,7 @@ const QuickListingForm: React.FC<QuickListingFormProps> = ({
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
+  const submitForm = async () => {
     if (!validateForm()) return;
 
     setIsSubmitting(true);
@@ -111,6 +105,11 @@ const QuickListingForm: React.FC<QuickListingFormProps> = ({
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    await submitForm();
   };
 
   const handleClose = () => {
@@ -261,8 +260,8 @@ const QuickListingForm: React.FC<QuickListingFormProps> = ({
                     >
                       <option value="">Select type</option>
                       {propertyTypes.map((type) => (
-                        <option key={type} value={type}>
-                          {type}
+                        <option key={type.value} value={type.value}>
+                          {type.label}
                         </option>
                       ))}
                     </select>
@@ -427,7 +426,7 @@ const QuickListingForm: React.FC<QuickListingFormProps> = ({
               Cancel
             </button>
             <button
-              onClick={() => handleSubmit({} as any)}
+              onClick={submitForm}
               disabled={isSubmitting}
               className="bg-primary text-white px-6 py-2 rounded-md font-medium hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 ease-out micro-interaction"
             >

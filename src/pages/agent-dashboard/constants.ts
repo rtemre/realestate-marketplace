@@ -1,5 +1,11 @@
 // Agent Dashboard Constants
 
+export const mockNotifications = [
+  "New lead inquiry for 123 Oak Street",
+  "Price reduction approved for 456 Pine Ave",
+  "Showing scheduled for tomorrow at 2 PM",
+];
+
 export const mockListings = [
   {
     id: 1,
@@ -47,7 +53,7 @@ export const mockListings = [
   },
 ];
 
-export const statusMap: Record<string, string> = {
+export const statusMap = {
   Active: "bg-success-100 text-success",
   Pending: "bg-warning-100 text-warning",
   "Under Contract": "bg-primary-100 text-primary",
@@ -116,191 +122,196 @@ export const quickActions = [
 ];
 
 export const colorMap = {
-  primary: "bg-primary-100 text-primary border-primary-500",
-  accent: "bg-accent-100 text-accent-600 border-accent-500",
-  success: "bg-success-100 text-success border-success-500",
-  warning: "bg-warning-100 text-warning border-warning-500",
+  primary:
+    "bg-primary-100 text-primary hover:bg-primary-200 border-primary-500",
+  accent: "bg-accent-100 text-accent-600 hover:bg-accent-200 border-accent-500",
+  success:
+    "bg-success-100 text-success hover:bg-success-200 border-success-500",
+  warning:
+    "bg-warning-100 text-warning hover:bg-warning-200 border-warning-500",
 };
 
 export const metrics = [
   {
-    id: "listings",
-    title: "Active Listings",
-    value: "24",
-    change: "+3",
-    changeType: "increase",
-    icon: "Home",
+    id: "total-listings",
+    label: "Total Listings",
+    value: 24,
+    change: 12,
+    icon: "Building",
     color: "primary",
   },
   {
-    id: "leads",
-    title: "New Leads",
-    value: "18",
-    change: "+5",
-    changeType: "increase",
+    id: "active-leads",
+    label: "Active Leads",
+    value: 18,
+    change: 8,
     icon: "Users",
     color: "accent",
   },
   {
-    id: "closings",
-    title: "This Month Closings",
-    value: "7",
-    change: "+2",
-    changeType: "increase",
+    id: "monthly-sales",
+    label: "Monthly Sales",
+    value: 8,
+    change: -2,
     icon: "TrendingUp",
     color: "success",
   },
   {
-    id: "revenue",
-    title: "Total Revenue",
-    value: "$142K",
-    change: "+$23K",
-    changeType: "increase",
+    id: "avg-price",
+    label: "Avg. Price",
+    value: 485000,
+    change: 5,
     icon: "DollarSign",
     color: "warning",
+    format: "currency",
   },
 ];
 
 export const defaultActivities = [
   {
     id: 1,
+    type: "listing",
+    title: "New listing added",
+    description: "123 Oak Street, Downtown - $450,000",
+    timestamp: new Date(Date.now() - 1000 * 60 * 30), // 30 minutes ago
+    icon: "Plus",
+    color: "success",
+  },
+  {
+    id: 2,
     type: "lead",
-    message: "New lead inquiry for 123 Oak Street",
-    timestamp: "2 minutes ago",
+    title: "New lead inquiry",
+    description: "John Smith interested in 456 Pine Ave",
+    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2), // 2 hours ago
     icon: "User",
     color: "primary",
   },
   {
-    id: 2,
-    type: "listing",
-    message: "Listing updated: 456 Pine Avenue",
-    timestamp: "15 minutes ago",
-    icon: "Home",
-    color: "accent",
-  },
-  {
     id: 3,
     type: "showing",
-    message: "Showing scheduled for tomorrow at 2:00 PM",
-    timestamp: "1 hour ago",
+    title: "Showing scheduled",
+    description: "789 Maple Drive - Tomorrow 2:00 PM",
+    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 4), // 4 hours ago
     icon: "Calendar",
-    color: "warning",
-  },
-  {
-    id: 4,
-    type: "closing",
-    message: "Closing completed: 789 Maple Drive",
-    timestamp: "3 hours ago",
-    icon: "CheckCircle",
-    color: "success",
-  },
-  {
-    id: 5,
-    type: "lead",
-    message: "Lead converted to client: Sarah Johnson",
-    timestamp: "1 day ago",
-    icon: "UserCheck",
-    color: "success",
+    color: "accent",
   },
 ];
 
+export const activityColorMap = {
+  success: "bg-success-100 text-success",
+  primary: "bg-primary-100 text-primary",
+  accent: "bg-accent-100 text-accent",
+  warning: "bg-warning-100 text-warning",
+};
+
 export const leadColumns = [
+  { key: "name", label: "Name", sortable: true },
+  { key: "property", label: "Property", sortable: true },
+  { key: "score", label: "Score", sortable: true },
+  { key: "status", label: "Status", sortable: false },
+  { key: "lastContact", label: "Last Contact", sortable: true },
+  { key: "actions", label: "Actions", sortable: false },
+];
+
+export const kanbanColumns = [
   {
-    id: "new",
-    title: "New",
-    color: "secondary",
+    id: "hot",
+    title: "Hot Leads",
+    color: "hot",
     leads: [
-      { id: 1, name: "John Smith", property: "123 Oak Street", score: 85 },
+      {
+        id: 1,
+        name: "John Smith",
+        property: "123 Oak Street",
+        score: 95,
+        status: "hot",
+        lastContact: "2024-01-10",
+      },
       {
         id: 2,
         name: "Sarah Johnson",
-        property: "456 Pine Avenue",
+        property: "456 Pine Ave",
         score: 92,
+        status: "hot",
+        lastContact: "2024-01-09",
       },
     ],
   },
   {
-    id: "contacted",
-    title: "Contacted",
-    color: "primary",
+    id: "warm",
+    title: "Warm Leads",
+    color: "warm",
     leads: [
-      { id: 3, name: "Mike Davis", property: "789 Maple Drive", score: 78 },
-      { id: 4, name: "Lisa Chen", property: "321 Elm Court", score: 88 },
+      {
+        id: 3,
+        name: "Mike Chen",
+        property: "789 Maple Drive",
+        score: 80,
+        status: "warm",
+        lastContact: "2024-01-08",
+      },
     ],
   },
   {
-    id: "showing",
-    title: "Showing Scheduled",
-    color: "warning",
+    id: "cold",
+    title: "Cold Leads",
+    color: "cold",
     leads: [
-      { id: 5, name: "Robert Brown", property: "555 Cedar Lane", score: 95 },
-    ],
-  },
-  {
-    id: "offer",
-    title: "Offer Pending",
-    color: "success",
-    leads: [
-      { id: 6, name: "Emily Wilson", property: "777 Birch Road", score: 98 },
+      {
+        id: 4,
+        name: "Emily Davis",
+        property: "321 Elm Court",
+        score: 60,
+        status: "cold",
+        lastContact: "2024-01-05",
+      },
     ],
   },
 ];
 
-export const leadColorMap: Record<string, string> = {
-  secondary: "border-secondary-300 bg-secondary-100",
-  primary: "border-primary-300 bg-primary-100",
-  warning: "border-warning-300 bg-warning-100",
-  success: "border-success-300 bg-success-100",
+export const leadColorMap = {
+  hot: "bg-error-100 text-error",
+  warm: "bg-warning-100 text-warning",
+  cold: "bg-secondary-100 text-secondary-600",
 };
-
-export const propertyTypes = [
-  "Single Family Home",
-  "Condominium",
-  "Townhouse",
-  "Multi-Family",
-  "Land",
-  "Commercial",
-];
 
 export const showings = [
   {
     id: 1,
-    time: "10:00 AM",
-    duration: "1 hour",
     property: "123 Oak Street",
-    client: "John & Mary Smith",
+    client: "John Smith",
+    date: "2024-01-15",
+    time: "2:00 PM",
     status: "confirmed",
-    conflict: false,
   },
   {
     id: 2,
-    time: "2:00 PM",
-    duration: "45 min",
     property: "456 Pine Avenue",
     client: "Sarah Johnson",
+    date: "2024-01-15",
+    time: "4:00 PM",
     status: "pending",
-    conflict: false,
   },
   {
     id: 3,
-    time: "4:00 PM",
-    duration: "1 hour",
     property: "789 Maple Drive",
-    client: "Mike Davis",
+    client: "Mike Chen",
+    date: "2024-01-16",
+    time: "10:00 AM",
     status: "confirmed",
-    conflict: true,
   },
 ];
 
-export const showingStatusMap: Record<string, string> = {
+export const showingStatusMap = {
   confirmed: "bg-success-100 text-success",
   pending: "bg-warning-100 text-warning",
   cancelled: "bg-error-100 text-error",
 };
 
-export const activityColorMap: Record<string, string> = {
-  primary: "bg-primary-100 text-primary",
-  accent: "bg-accent-100 text-accent-600",
-  success: "bg-success-100 text-success",
-  warning: "bg-warning-100 text-warning",
-};
+export const propertyTypes = [
+  { value: "house", label: "House" },
+  { value: "apartment", label: "Apartment" },
+  { value: "condo", label: "Condo" },
+  { value: "townhouse", label: "Townhouse" },
+  { value: "commercial", label: "Commercial" },
+];

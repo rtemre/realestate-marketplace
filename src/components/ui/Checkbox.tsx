@@ -1,24 +1,8 @@
 import React from "react";
 import { Check, Minus } from "lucide-react";
 import { cn } from "../../utils/cn";
-
-interface CheckboxProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
-  indeterminate?: boolean;
-  label?: string;
-  description?: string;
-  error?: string;
-  size?: "sm" | "default" | "lg";
-}
-
-interface CheckboxGroupProps
-  extends React.FieldsetHTMLAttributes<HTMLFieldSetElement> {
-  label?: string;
-  description?: string;
-  error?: string;
-  required?: boolean;
-  disabled?: boolean;
-}
+import { CheckboxProps, CheckboxGroupProps } from "../types";
+import { sizeClasses } from "../constants";
 
 const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
   (
@@ -42,11 +26,6 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
       id || `checkbox-${Math.random().toString(36).substr(2, 9)}`;
 
     // Size variants
-    const sizeClasses = {
-      sm: "h-4 w-4",
-      default: "h-4 w-4",
-      lg: "h-5 w-5",
-    };
 
     return (
       <div className={cn("flex items-start space-x-2", className)}>

@@ -7,7 +7,10 @@ const UpcomingShowings = () => {
   const [selectedDate, setSelectedDate] = useState(new Date());
 
   const getStatusColor = (status: string) => {
-    return showingStatusMap[status] || showingStatusMap.confirmed;
+    return (
+      showingStatusMap[status as keyof typeof showingStatusMap] ||
+      showingStatusMap.confirmed
+    );
   };
 
   const formatDate = (date: Date) => {
@@ -76,20 +79,13 @@ const UpcomingShowings = () => {
           {showings?.map((showing) => (
             <div
               key={showing?.id}
-              className={`p-4 rounded-lg border transition-all duration-200 hover:shadow-elevation-2 ${
-                showing?.conflict
-                  ? "border-error bg-error-100"
-                  : "border-border bg-background"
-              }`}
+              className="p-4 rounded-lg border border-border bg-background transition-all duration-200 hover:shadow-elevation-2"
             >
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-center space-x-2 mb-1">
                     <span className="font-medium text-text-primary">
                       {showing?.time}
-                    </span>
-                    <span className="text-xs text-text-secondary">
-                      ({showing?.duration})
                     </span>
                     <span
                       className={`text-xs px-2 py-1 rounded-md font-medium ${getStatusColor(
@@ -98,12 +94,6 @@ const UpcomingShowings = () => {
                     >
                       {showing?.status}
                     </span>
-                    {showing?.conflict && (
-                      <div className="flex items-center space-x-1 text-error">
-                        <Icon name="AlertTriangle" size={14} />
-                        <span className="text-xs font-medium">Conflict</span>
-                      </div>
-                    )}
                   </div>
 
                   <h4 className="font-medium text-text-primary text-sm mb-1">
