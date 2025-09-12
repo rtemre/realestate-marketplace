@@ -1,5 +1,6 @@
 // src/pages/agent-dashboard/components/QuickActions.tsx
 import Icon from "../../../components/AppIcon";
+import { quickActions, colorMap } from "../constants";
 type ColorVariant = "primary" | "accent" | "success" | "warning";
 
 interface QuickActionsProps {
@@ -9,50 +10,24 @@ interface QuickActionsProps {
 const QuickActions = ({ onQuickListing }: QuickActionsProps) => {
   const actions = [
     {
-      id: "new-listing",
-      title: "Add Listing",
-      description: "Create a new property listing",
-      icon: "Plus",
-      color: "primary",
+      ...quickActions[0],
       onClick: onQuickListing,
     },
     {
-      id: "schedule-showing",
-      title: "Schedule Showing",
-      description: "Book property viewing appointments",
-      icon: "Calendar",
-      color: "accent",
+      ...quickActions[1],
       onClick: () => console.log("Schedule showing"),
     },
     {
-      id: "import-leads",
-      title: "Import Leads",
-      description: "Upload leads from CSV or CRM",
-      icon: "Upload",
-      color: "success",
+      ...quickActions[2],
       onClick: () => console.log("Import leads"),
     },
     {
-      id: "generate-report",
-      title: "Generate Report",
-      description: "Create performance analytics",
-      icon: "FileText",
-      color: "warning",
+      ...quickActions[3],
       onClick: () => console.log("Generate report"),
     },
   ];
 
   const getColorClasses = (color: ColorVariant) => {
-    const colorMap = {
-      primary:
-        "bg-primary-100 text-primary hover:bg-primary-200 border-primary-500",
-      accent:
-        "bg-accent-100 text-accent-600 hover:bg-accent-200 border-accent-500",
-      success:
-        "bg-success-100 text-success hover:bg-success-200 border-success-500",
-      warning:
-        "bg-warning-100 text-warning hover:bg-warning-200 border-warning-500",
-    };
     return colorMap[color] || colorMap.primary;
   };
 

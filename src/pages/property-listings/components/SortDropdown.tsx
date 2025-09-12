@@ -1,11 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import Icon from "../../../components/AppIcon";
-
-interface SortOption {
-  value: string;
-  label: string;
-  icon: string;
-}
+import { sortOptions } from "../constants";
 
 const SortDropdown = ({
   value,
@@ -16,15 +11,6 @@ const SortDropdown = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  const sortOptions: SortOption[] = [
-    { value: "relevance", label: "Best Match", icon: "Star" },
-    { value: "price-low", label: "Price: Low to High", icon: "TrendingUp" },
-    { value: "price-high", label: "Price: High to Low", icon: "TrendingDown" },
-    { value: "newest", label: "Newest First", icon: "Clock" },
-    { value: "oldest", label: "Oldest First", icon: "History" },
-    { value: "size", label: "Largest First", icon: "Maximize" },
-  ];
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

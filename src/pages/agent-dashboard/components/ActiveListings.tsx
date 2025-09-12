@@ -1,6 +1,7 @@
 // src/pages/agent-dashboard/components/ActiveListings.tsx
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
+import { mockListings, statusMap } from "../constants";
 
 interface ActiveListingsProps {
   selectedListings?: number[];
@@ -18,52 +19,7 @@ const ActiveListings: React.FC<ActiveListingsProps> = ({
   const [sortField, setSortField] = useState("address");
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
 
-  const listings = [
-    {
-      id: 1,
-      address: "123 Oak Street, Downtown",
-      price: 450000,
-      status: "Active",
-      daysOnMarket: 12,
-      leadCount: 8,
-      type: "House",
-      bedrooms: 3,
-      bathrooms: 2,
-    },
-    {
-      id: 2,
-      address: "456 Pine Avenue, Suburbs",
-      price: 320000,
-      status: "Pending",
-      daysOnMarket: 25,
-      leadCount: 15,
-      type: "Condo",
-      bedrooms: 2,
-      bathrooms: 2,
-    },
-    {
-      id: 3,
-      address: "789 Maple Drive, Uptown",
-      price: 675000,
-      status: "Active",
-      daysOnMarket: 5,
-      leadCount: 12,
-      type: "House",
-      bedrooms: 4,
-      bathrooms: 3,
-    },
-    {
-      id: 4,
-      address: "321 Elm Court, Historic",
-      price: 525000,
-      status: "Under Contract",
-      daysOnMarket: 18,
-      leadCount: 6,
-      type: "Townhouse",
-      bedrooms: 3,
-      bathrooms: 2.5,
-    },
-  ];
+  const listings = mockListings;
 
   const handleSelectAll = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.checked) {
@@ -117,12 +73,6 @@ const ActiveListings: React.FC<ActiveListingsProps> = ({
   };
 
   const getStatusColor = (status: string): string => {
-    const statusMap: Record<string, string> = {
-      Active: "bg-success-100 text-success",
-      Pending: "bg-warning-100 text-warning",
-      "Under Contract": "bg-primary-100 text-primary",
-      Sold: "bg-secondary-100 text-secondary-600",
-    };
     return statusMap[status] || statusMap.Active;
   };
 

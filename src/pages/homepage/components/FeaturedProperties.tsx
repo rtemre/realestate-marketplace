@@ -2,120 +2,10 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../../../components/AppIcon";
 import Image from "../../../components/AppImage";
+import { featuredProperties } from "../constants";
 
 const FeaturedProperties = () => {
   const [savedProperties, setSavedProperties] = useState(new Set());
-
-  const featuredProperties = [
-    {
-      id: 1,
-      title: "Modern Downtown Loft",
-      price: 750000,
-      location: "Manhattan, NY",
-      bedrooms: 2,
-      bathrooms: 2,
-      sqft: 1200,
-      type: "Condo",
-      image:
-        "https://images.pexels.com/photos/2121121/pexels-photo-2121121.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop",
-      agent: {
-        name: "Sarah Johnson",
-        photo: "https://randomuser.me/api/portraits/women/32.jpg",
-      },
-      featured: true,
-      daysOnMarket: 5,
-    },
-    {
-      id: 2,
-      title: "Suburban Family Home",
-      price: 485000,
-      location: "Austin, TX",
-      bedrooms: 4,
-      bathrooms: 3,
-      sqft: 2400,
-      type: "House",
-      image:
-        "https://images.pixabay.com/photo/2016/11/18/17/46/house-1836070_1280.jpg",
-      agent: {
-        name: "Michael Chen",
-        photo: "https://randomuser.me/api/portraits/men/45.jpg",
-      },
-      featured: true,
-      daysOnMarket: 12,
-    },
-    {
-      id: 3,
-      title: "Luxury Waterfront Condo",
-      price: 1200000,
-      location: "Miami, FL",
-      bedrooms: 3,
-      bathrooms: 2.5,
-      sqft: 1800,
-      type: "Condo",
-      image:
-        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop",
-      agent: {
-        name: "Elena Rodriguez",
-        photo: "https://randomuser.me/api/portraits/women/28.jpg",
-      },
-      featured: true,
-      daysOnMarket: 3,
-    },
-    {
-      id: 4,
-      title: "Cozy Townhouse",
-      price: 320000,
-      location: "Portland, OR",
-      bedrooms: 3,
-      bathrooms: 2,
-      sqft: 1600,
-      type: "Townhouse",
-      image:
-        "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop",
-      agent: {
-        name: "David Kim",
-        photo: "https://randomuser.me/api/portraits/men/33.jpg",
-      },
-      featured: true,
-      daysOnMarket: 8,
-    },
-    {
-      id: 5,
-      title: "Historic Brownstone",
-      price: 950000,
-      location: "Boston, MA",
-      bedrooms: 4,
-      bathrooms: 3,
-      sqft: 2200,
-      type: "House",
-      image:
-        "https://images.pixabay.com/photo/2017/04/10/22/28/residence-2219972_1280.jpg",
-      agent: {
-        name: "Jennifer Walsh",
-        photo: "https://randomuser.me/api/portraits/women/41.jpg",
-      },
-      featured: true,
-      daysOnMarket: 15,
-    },
-    {
-      id: 6,
-      title: "Modern Studio Apartment",
-      price: 280000,
-      location: "Seattle, WA",
-      bedrooms: 1,
-      bathrooms: 1,
-      sqft: 650,
-      type: "Apartment",
-      image:
-        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
-      agent: {
-        name: "Robert Taylor",
-        photo: "https://randomuser.me/api/portraits/men/52.jpg",
-      },
-      featured: true,
-      daysOnMarket: 7,
-    },
-  ];
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("en-US", {
@@ -163,7 +53,7 @@ const FeaturedProperties = () => {
               {/* Property Image */}
               <div className="relative h-48 lg:h-56 overflow-hidden">
                 <Image
-                  src={property.image}
+                  src={property.images[0]}
                   alt={property.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
@@ -171,7 +61,7 @@ const FeaturedProperties = () => {
                 {/* Property Type Badge */}
                 <div className="absolute top-3 left-3">
                   <span className="bg-primary text-white px-2 py-1 rounded-md text-xs font-medium">
-                    {property.type}
+                    {property.propertyType}
                   </span>
                 </div>
 
@@ -217,7 +107,7 @@ const FeaturedProperties = () => {
                   </h3>
                   <p className="text-text-secondary text-sm flex items-center">
                     <Icon name="MapPin" size={14} className="mr-1" />
-                    {property.location}
+                    {property.address}
                   </p>
                 </div>
 
@@ -245,19 +135,8 @@ const FeaturedProperties = () => {
                   </div>
                 </div>
 
-                {/* Agent Info */}
-                <div className="flex items-center justify-between pt-4 border-t border-border">
-                  <div className="flex items-center space-x-2">
-                    <Image
-                      src={property.agent.photo}
-                      alt={property.agent.name}
-                      className="w-8 h-8 rounded-full object-cover"
-                    />
-                    <span className="text-sm text-text-secondary">
-                      {property.agent.name}
-                    </span>
-                  </div>
-
+                {/* View Details */}
+                <div className="pt-4 border-t border-border">
                   <Link
                     to={`/property-details?id=${property.id}`}
                     className="text-sm font-medium text-primary hover:text-primary-700 transition-colors"

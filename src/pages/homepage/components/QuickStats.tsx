@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import Icon from "../../../components/AppIcon";
+import { stats } from "../constants";
 
 const QuickStats = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -10,41 +11,6 @@ const QuickStats = () => {
     agents: 0,
   });
   const sectionRef = useRef(null);
-
-  const stats = [
-    {
-      key: "properties",
-      label: "Active Properties",
-      value: 15420,
-      icon: "Building",
-      suffix: "+",
-      color: "text-primary",
-    },
-    {
-      key: "cities",
-      label: "Cities Covered",
-      value: 250,
-      icon: "MapPin",
-      suffix: "+",
-      color: "text-accent",
-    },
-    {
-      key: "transactions",
-      label: "Successful Sales",
-      value: 8750,
-      icon: "TrendingUp",
-      suffix: "+",
-      color: "text-success",
-    },
-    {
-      key: "agents",
-      label: "Expert Agents",
-      value: 1200,
-      icon: "Users",
-      suffix: "+",
-      color: "text-warning",
-    },
-  ];
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -71,13 +37,17 @@ const QuickStats = () => {
 
     stats.forEach((stat) => {
       let currentStep = 0;
-      const increment = stat.value / steps;
+      const numericValue =
+        typeof stat.value === "string"
+          ? parseInt(stat.value.replace(/,/g, ""))
+          : stat.value;
+      const increment = numericValue / steps;
 
       const timer = setInterval(() => {
         currentStep++;
         const currentValue = Math.min(
           Math.floor(increment * currentStep),
-          stat.value
+          numericValue
         );
 
         setAnimatedValues((prev) => ({

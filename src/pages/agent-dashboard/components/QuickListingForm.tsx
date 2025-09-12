@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
 import { Photo, ListingFormData } from "../../../types";
+import { propertyTypes } from "../constants";
 
 interface QuickListingFormProps {
   onClose?: () => void;
@@ -28,15 +29,6 @@ const QuickListingForm: React.FC<QuickListingFormProps> = ({
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-
-  const propertyTypes = [
-    "Single Family Home",
-    "Condominium",
-    "Townhouse",
-    "Multi-Family",
-    "Land",
-    "Commercial",
-  ];
 
   const handleInputChange = (
     e: React.ChangeEvent<

@@ -12,40 +12,16 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import Icon from "../../../components/AppIcon";
+import {
+  performanceData,
+  revenueData,
+  dateRanges,
+  chartTypes,
+} from "../constants";
 
 const AnalyticsSection = () => {
   const [dateRange, setDateRange] = useState("30");
   const [activeChart, setActiveChart] = useState("performance");
-
-  const performanceData = [
-    { month: "Jan", listings: 12, leads: 45, sales: 5 },
-    { month: "Feb", listings: 15, leads: 52, sales: 7 },
-    { month: "Mar", listings: 18, leads: 48, sales: 6 },
-    { month: "Apr", listings: 20, leads: 62, sales: 9 },
-    { month: "May", listings: 24, leads: 68, sales: 8 },
-    { month: "Jun", listings: 22, leads: 55, sales: 10 },
-  ];
-
-  const revenueData = [
-    { month: "Jan", revenue: 45000 },
-    { month: "Feb", revenue: 52000 },
-    { month: "Mar", revenue: 48000 },
-    { month: "Apr", revenue: 62000 },
-    { month: "May", revenue: 68000 },
-    { month: "Jun", revenue: 75000 },
-  ];
-
-  const dateRanges = [
-    { value: "7", label: "Last 7 days" },
-    { value: "30", label: "Last 30 days" },
-    { value: "90", label: "Last 3 months" },
-    { value: "365", label: "Last year" },
-  ];
-
-  const chartTypes = [
-    { id: "performance", label: "Performance", icon: "TrendingUp" },
-    { id: "revenue", label: "Revenue", icon: "DollarSign" },
-  ];
 
   const handleExport = (format: string) => {
     console.log(`Exporting analytics data as ${format}`);

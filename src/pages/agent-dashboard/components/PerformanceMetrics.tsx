@@ -1,55 +1,11 @@
 // src/pages/agent-dashboard/components/PerformanceMetrics.tsx
 import Icon from "../../../components/AppIcon";
+import { metrics, colorMap } from "../constants";
 
 type ColorVariant = "primary" | "accent" | "success" | "warning";
 
 const PerformanceMetrics = () => {
-  const metrics = [
-    {
-      id: "listings",
-      title: "Active Listings",
-      value: "24",
-      change: "+3",
-      changeType: "increase",
-      icon: "Home",
-      color: "primary",
-    },
-    {
-      id: "leads",
-      title: "New Leads",
-      value: "18",
-      change: "+5",
-      changeType: "increase",
-      icon: "Users",
-      color: "accent",
-    },
-    {
-      id: "closings",
-      title: "This Month Closings",
-      value: "7",
-      change: "+2",
-      changeType: "increase",
-      icon: "TrendingUp",
-      color: "success",
-    },
-    {
-      id: "revenue",
-      title: "Total Revenue",
-      value: "$142K",
-      change: "+$23K",
-      changeType: "increase",
-      icon: "DollarSign",
-      color: "warning",
-    },
-  ];
-
   const getColorClasses = (color: ColorVariant) => {
-    const colorMap = {
-      primary: "bg-primary-100 text-primary border-primary-500",
-      accent: "bg-accent-100 text-accent-600 border-accent-500",
-      success: "bg-success-100 text-success border-success-500",
-      warning: "bg-warning-100 text-warning border-warning-500",
-    };
     return colorMap[color] || colorMap.primary;
   };
 

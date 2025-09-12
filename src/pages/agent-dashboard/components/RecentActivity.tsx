@@ -1,5 +1,6 @@
 // src/pages/agent-dashboard/components/RecentActivity.tsx
 import Icon from "../../../components/AppIcon";
+import { defaultActivities, activityColorMap } from "../constants";
 
 interface Activity {
   id?: number;
@@ -15,62 +16,13 @@ const RecentActivity = ({
 }: {
   notifications?: Activity[];
 }) => {
-  const defaultActivities: Activity[] = [
-    {
-      id: 1,
-      type: "lead",
-      message: "New lead inquiry for 123 Oak Street",
-      timestamp: "2 minutes ago",
-      icon: "User",
-      color: "primary",
-    },
-    {
-      id: 2,
-      type: "listing",
-      message: "Listing updated: 456 Pine Avenue",
-      timestamp: "15 minutes ago",
-      icon: "Home",
-      color: "accent",
-    },
-    {
-      id: 3,
-      type: "showing",
-      message: "Showing scheduled for tomorrow at 2:00 PM",
-      timestamp: "1 hour ago",
-      icon: "Calendar",
-      color: "warning",
-    },
-    {
-      id: 4,
-      type: "closing",
-      message: "Closing completed: 789 Maple Drive",
-      timestamp: "3 hours ago",
-      icon: "CheckCircle",
-      color: "success",
-    },
-    {
-      id: 5,
-      type: "lead",
-      message: "Lead converted to client: Sarah Johnson",
-      timestamp: "1 day ago",
-      icon: "UserCheck",
-      color: "success",
-    },
-  ];
-
   const activities =
     notifications && notifications.length > 0
       ? [...notifications.slice(0, 3), ...defaultActivities.slice(0, 2)]
       : defaultActivities;
 
   const getColorClasses = (color: string) => {
-    const colorMap: Record<string, string> = {
-      primary: "bg-primary-100 text-primary",
-      accent: "bg-accent-100 text-accent-600",
-      success: "bg-success-100 text-success",
-      warning: "bg-warning-100 text-warning",
-    };
-    return colorMap[color] || colorMap.primary;
+    return activityColorMap[color] || activityColorMap.primary;
   };
 
   const formatTimestamp = (timestamp: string | Date) => {

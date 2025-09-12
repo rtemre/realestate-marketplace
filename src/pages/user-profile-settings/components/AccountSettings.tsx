@@ -7,6 +7,7 @@ import {
   EmailPreferences,
   NotificationSettings,
 } from "../../../types";
+import { emailPreferenceLabels, notificationSettingLabels } from "../constants";
 
 const AccountSettings = ({
   user,
@@ -207,13 +208,7 @@ const AccountSettings = ({
 
         <div className="p-6">
           <div className="space-y-4">
-            {Object.entries({
-              listingAlerts: "New listing alerts in your saved searches",
-              priceDrops: "Price drop notifications on favorite properties",
-              newListings: "Weekly digest of new listings",
-              marketReports: "Monthly market reports and insights",
-              promotions: "Promotional offers and platform updates",
-            }).map(([key, label]) => (
+            {Object.entries(emailPreferenceLabels).map(([key, label]) => (
               <div key={key} className="flex items-center justify-between">
                 <div className="flex-1">
                   <label
@@ -255,13 +250,10 @@ const AccountSettings = ({
         <div className="p-6">
           <div className="space-y-4">
             {Object.entries({
-              showingConfirmations: "Showing confirmations and reminders",
-              messageNotifications: "New message notifications",
+              ...notificationSettingLabels,
               ...(user?.role === "agent" && {
-                leadAlerts: "New lead alerts and inquiries",
+                leadAlerts: notificationSettingLabels.leadAlerts,
               }),
-              marketingEmails: "Marketing and promotional communications",
-              smsNotifications: "SMS text message notifications",
             })
               .filter(([key]) => key !== undefined)
               .map(([key, label]) => (

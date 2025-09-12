@@ -2,89 +2,11 @@ import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../../../components/AppIcon";
 import Image from "../../../components/AppImage";
+import { topAgents } from "../constants";
 
 const AgentSpotlight = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const carouselRef = useRef(null);
-
-  const topAgents = [
-    {
-      id: 1,
-      name: "Sarah Johnson",
-      title: "Senior Real Estate Agent",
-      photo: "https://randomuser.me/api/portraits/women/32.jpg",
-      rating: 4.9,
-      reviewCount: 127,
-      salesCount: 89,
-      specialties: ["Luxury Homes", "First-Time Buyers"],
-      location: "Manhattan, NY",
-      phone: "+1 (555) 123-4567",
-      email: "sarah.johnson@estatehub.com",
-      bio: `Sarah has been helping families find their dream homes in Manhattan for over 8 years. Her expertise in luxury properties and dedication to client satisfaction has earned her numerous industry awards.`,
-      achievements: [
-        "Top 1% Agent 2023",
-        "Customer Choice Award",
-        "Luxury Specialist",
-      ],
-    },
-    {
-      id: 2,
-      name: "Michael Chen",
-      title: "Real Estate Specialist",
-      photo: "https://randomuser.me/api/portraits/men/45.jpg",
-      rating: 4.8,
-      reviewCount: 94,
-      salesCount: 67,
-      specialties: ["Investment Properties", "Commercial Real Estate"],
-      location: "Austin, TX",
-      phone: "+1 (555) 234-5678",
-      email: "michael.chen@estatehub.com",
-      bio: `Michael specializes in investment properties and has helped countless clients build their real estate portfolios. His analytical approach and market knowledge make him a trusted advisor.`,
-      achievements: [
-        "Investment Expert 2023",
-        "Rising Star Award",
-        "Market Analyst",
-      ],
-    },
-    {
-      id: 3,
-      name: "Elena Rodriguez",
-      title: "Luxury Property Consultant",
-      photo: "https://randomuser.me/api/portraits/women/28.jpg",
-      rating: 5.0,
-      reviewCount: 156,
-      salesCount: 112,
-      specialties: ["Waterfront Properties", "Luxury Condos"],
-      location: "Miami, FL",
-      phone: "+1 (555) 345-6789",
-      email: "elena.rodriguez@estatehub.com",
-      bio: `Elena is Miami's premier luxury property consultant, specializing in waterfront estates and high-end condominiums. Her bilingual skills and cultural expertise serve diverse clientele.`,
-      achievements: [
-        "Luxury Leader 2023",
-        "Multilingual Expert",
-        "Waterfront Specialist",
-      ],
-    },
-    {
-      id: 4,
-      name: "David Kim",
-      title: "Residential Sales Expert",
-      photo: "https://randomuser.me/api/portraits/men/33.jpg",
-      rating: 4.7,
-      reviewCount: 83,
-      salesCount: 54,
-      specialties: ["Family Homes", "Eco-Friendly Properties"],
-      location: "Portland, OR",
-      phone: "+1 (555) 456-7890",
-      email: "david.kim@estatehub.com",
-      bio: `David focuses on sustainable and family-friendly properties in Portland. His commitment to environmental responsibility and community values resonates with eco-conscious buyers.`,
-      achievements: [
-        "Green Building Expert",
-        "Family Advocate",
-        "Community Leader",
-      ],
-    },
-  ];
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % topAgents.length);

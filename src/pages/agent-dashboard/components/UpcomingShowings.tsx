@@ -1,57 +1,13 @@
 // src/pages/agent-dashboard/components/UpcomingShowings.tsx
 import { useState } from "react";
 import Icon from "../../../components/AppIcon";
-
-interface Showing {
-  id: number;
-  time: string;
-  duration: string;
-  property: string;
-  client: string;
-  status: "confirmed" | "pending" | "cancelled";
-  conflict: boolean;
-}
+import { showings, showingStatusMap } from "../constants";
 
 const UpcomingShowings = () => {
   const [selectedDate, setSelectedDate] = useState(new Date());
 
-  const showings: Showing[] = [
-    {
-      id: 1,
-      time: "10:00 AM",
-      duration: "1 hour",
-      property: "123 Oak Street",
-      client: "John & Mary Smith",
-      status: "confirmed",
-      conflict: false,
-    },
-    {
-      id: 2,
-      time: "2:00 PM",
-      duration: "45 min",
-      property: "456 Pine Avenue",
-      client: "Sarah Johnson",
-      status: "pending",
-      conflict: false,
-    },
-    {
-      id: 3,
-      time: "4:00 PM",
-      duration: "1 hour",
-      property: "789 Maple Drive",
-      client: "Mike Davis",
-      status: "confirmed",
-      conflict: true,
-    },
-  ];
-
   const getStatusColor = (status: string) => {
-    const statusMap: Record<string, string> = {
-      confirmed: "bg-success-100 text-success",
-      pending: "bg-warning-100 text-warning",
-      cancelled: "bg-error-100 text-error",
-    };
-    return statusMap[status] || statusMap.confirmed;
+    return showingStatusMap[status] || showingStatusMap.confirmed;
   };
 
   const formatDate = (date: Date) => {

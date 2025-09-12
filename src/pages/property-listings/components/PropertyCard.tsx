@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Icon from "../../../components/AppIcon";
 import Image from "../../../components/AppImage";
 import { Property } from "../../../types";
+import { updatedImages, outdatedImagePatterns } from "../constants";
 
 interface PropertyCardProps {
   property?: Property;
@@ -20,24 +21,10 @@ const PropertyCard: React.FC<PropertyCardProps> = ({
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
 
-  // Updated real estate images from multiple stock photography platforms
-  const updatedImages = [
-    "https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop",
-    "https://images.pixabay.com/photo/2016/11/18/17/46/house-1836070_1280.jpg",
-    "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&h=600&fit=crop",
-    "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop",
-    "https://images.pixabay.com/photo/2017/04/10/22/28/residence-2219972_1280.jpg",
-    "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&h=600&fit=crop",
-  ];
-
   // Use updated images if property images are outdated or from common old sources
   const shouldUpdateImages = property?.images?.some(
     (img) =>
-      img?.includes("photo-1545324418-cc1a3fa10c00") ||
-      img?.includes("photo-1396122") ||
-      img?.includes("photo-1438832") ||
-      img?.includes("kitchen-1336160") ||
-      img?.includes("very-old-image-urls") ||
+      outdatedImagePatterns.some((pattern) => img?.includes(pattern)) ||
       !img?.includes("w=800") // Check if image doesn't have proper sizing parameters
   );
 

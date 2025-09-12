@@ -1,5 +1,12 @@
 // src/pages/property-details/components/PropertyTabs.tsx
 import Icon from "../../../components/AppIcon";
+import {
+  propertyTabs,
+  walkScoreLabels,
+  transitScoreLabels,
+  bikeScoreLabels,
+  nearbyPlaceIcons,
+} from "../constants";
 
 interface PropertyHistory {
   event: string;
@@ -50,12 +57,7 @@ const PropertyTabs = ({
   activeTab: string;
   onTabChange: (_tab: string) => void;
 }) => {
-  const tabs: { id: string; label: string; icon: string }[] = [
-    { id: "description", label: "Description", icon: "FileText" },
-    { id: "amenities", label: "Amenities", icon: "Star" },
-    { id: "location", label: "Location", icon: "MapPin" },
-    { id: "schools", label: "Schools", icon: "GraduationCap" },
-  ];
+  const tabs = propertyTabs;
 
   const renderDescription = () => (
     <div className="prose max-w-none">
@@ -135,12 +137,12 @@ const PropertyTabs = ({
             <div className="text-sm text-text-secondary">Walk Score</div>
             <div className="text-xs text-text-secondary mt-1">
               {property.neighborhood.walkScore >= 90
-                ? "Walker's Paradise"
+                ? walkScoreLabels.paradise
                 : property.neighborhood.walkScore >= 70
-                  ? "Very Walkable"
+                  ? walkScoreLabels.veryWalkable
                   : property.neighborhood.walkScore >= 50
-                    ? "Somewhat Walkable"
-                    : "Car-Dependent"}
+                    ? walkScoreLabels.somewhatWalkable
+                    : walkScoreLabels.carDependent}
             </div>
           </div>
 
@@ -151,12 +153,12 @@ const PropertyTabs = ({
             <div className="text-sm text-text-secondary">Transit Score</div>
             <div className="text-xs text-text-secondary mt-1">
               {property.neighborhood.transitScore >= 90
-                ? "Excellent Transit"
+                ? transitScoreLabels.excellent
                 : property.neighborhood.transitScore >= 70
-                  ? "Great Transit"
+                  ? transitScoreLabels.great
                   : property.neighborhood.transitScore >= 50
-                    ? "Good Transit"
-                    : "Some Transit"}
+                    ? transitScoreLabels.good
+                    : transitScoreLabels.some}
             </div>
           </div>
 
@@ -167,12 +169,12 @@ const PropertyTabs = ({
             <div className="text-sm text-text-secondary">Bike Score</div>
             <div className="text-xs text-text-secondary mt-1">
               {property.neighborhood.bikeScore >= 90
-                ? "Biker's Paradise"
+                ? bikeScoreLabels.paradise
                 : property.neighborhood.bikeScore >= 70
-                  ? "Very Bikeable"
+                  ? bikeScoreLabels.veryBikeable
                   : property.neighborhood.bikeScore >= 50
-                    ? "Bikeable"
-                    : "Somewhat Bikeable"}
+                    ? bikeScoreLabels.bikeable
+                    : bikeScoreLabels.somewhatBikeable}
             </div>
           </div>
         </div>
@@ -208,15 +210,9 @@ const PropertyTabs = ({
                   <div className="flex items-center space-x-3">
                     <Icon
                       name={
-                        place.type === "Park"
-                          ? "Trees"
-                          : place.type === "Shopping"
-                            ? "ShoppingBag"
-                            : place.type === "Transit"
-                              ? "Train"
-                              : place.type === "Grocery"
-                                ? "ShoppingCart"
-                                : "MapPin"
+                        nearbyPlaceIcons[
+                          place.type as keyof typeof nearbyPlaceIcons
+                        ] || nearbyPlaceIcons.default
                       }
                       size={16}
                       className="text-primary"

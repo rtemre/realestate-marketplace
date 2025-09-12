@@ -1,6 +1,7 @@
 // src/pages/agent-dashboard/components/LeadManagement.tsx
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
+import { leadColumns, leadColorMap } from "../constants";
 
 interface Lead {
   id: number;
@@ -22,47 +23,7 @@ const LeadManagement = () => {
     sourceColumn: string;
   } | null>(null);
 
-  const columns: Column[] = [
-    {
-      id: "new",
-      title: "New",
-      color: "secondary",
-      leads: [
-        { id: 1, name: "John Smith", property: "123 Oak Street", score: 85 },
-        {
-          id: 2,
-          name: "Sarah Johnson",
-          property: "456 Pine Avenue",
-          score: 92,
-        },
-      ],
-    },
-    {
-      id: "contacted",
-      title: "Contacted",
-      color: "primary",
-      leads: [
-        { id: 3, name: "Mike Davis", property: "789 Maple Drive", score: 78 },
-        { id: 4, name: "Lisa Chen", property: "321 Elm Court", score: 88 },
-      ],
-    },
-    {
-      id: "showing",
-      title: "Showing Scheduled",
-      color: "warning",
-      leads: [
-        { id: 5, name: "Robert Brown", property: "555 Cedar Lane", score: 95 },
-      ],
-    },
-    {
-      id: "offer",
-      title: "Offer Pending",
-      color: "success",
-      leads: [
-        { id: 6, name: "Emily Wilson", property: "777 Birch Road", score: 98 },
-      ],
-    },
-  ];
+  const columns: Column[] = leadColumns;
 
   const handleDragStart = (
     e: React.DragEvent,
@@ -90,13 +51,7 @@ const LeadManagement = () => {
   };
 
   const getColumnColor = (color: string) => {
-    const colorMap: Record<string, string> = {
-      secondary: "border-secondary-300 bg-secondary-100",
-      primary: "border-primary-300 bg-primary-100",
-      warning: "border-warning-300 bg-warning-100",
-      success: "border-success-300 bg-success-100",
-    };
-    return colorMap[color] || colorMap.secondary;
+    return leadColorMap[color] || leadColorMap.secondary;
   };
 
   const getScoreColor = (score: number) => {

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Icon from "../../../components/AppIcon";
 import { Filters, PriceRange } from "../../../types";
+import { propertyTypes, priceRanges, amenitiesList } from "../constants";
 
 const FilterPanel = ({
   isOpen,
@@ -36,45 +37,6 @@ const FilterPanel = ({
     size: false,
     amenities: false,
   });
-
-  const propertyTypes: { value: string; label: string }[] = [
-    { value: "", label: "All Types" },
-    { value: "house", label: "House" },
-    { value: "apartment", label: "Apartment" },
-    { value: "condo", label: "Condo" },
-    { value: "townhouse", label: "Townhouse" },
-    { value: "loft", label: "Loft" },
-    { value: "penthouse", label: "Penthouse" },
-  ];
-
-  const priceRanges: PriceRange[] = [
-    { min: "", max: "", label: "Any Price" },
-    { min: "0", max: "200000", label: "Under $200K" },
-    { min: "200000", max: "400000", label: "$200K - $400K" },
-    { min: "400000", max: "600000", label: "$400K - $600K" },
-    { min: "600000", max: "800000", label: "$600K - $800K" },
-    { min: "800000", max: "1000000", label: "$800K - $1M" },
-    { min: "1000000", max: "", label: "Over $1M" },
-  ];
-
-  const amenitiesList: string[] = [
-    "Parking",
-    "Pool",
-    "Gym",
-    "Pet Friendly",
-    "Balcony",
-    "Garden",
-    "Fireplace",
-    "Air Conditioning",
-    "Heating",
-    "Laundry",
-    "Dishwasher",
-    "Elevator",
-    "Concierge",
-    "Security",
-    "Storage",
-    "Terrace",
-  ];
 
   useEffect(() => {
     setFilters((prev) => ({ ...prev, ...initialFilters }));
