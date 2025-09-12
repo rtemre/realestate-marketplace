@@ -1,32 +1,12 @@
 // src/pages/user-profile-settings/components/AccountSettings.tsx
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
-
-interface User {
-  role?: string;
-}
-
-interface PasswordData {
-  currentPassword: string;
-  newPassword: string;
-  confirmPassword: string;
-}
-
-interface EmailPreferences {
-  listingAlerts: boolean;
-  priceDrops: boolean;
-  newListings: boolean;
-  marketReports: boolean;
-  promotions: boolean;
-}
-
-interface NotificationSettings {
-  showingConfirmations: boolean;
-  messageNotifications: boolean;
-  leadAlerts: boolean;
-  marketingEmails: boolean;
-  smsNotifications: boolean;
-}
+import {
+  User,
+  PasswordData,
+  EmailPreferences,
+  NotificationSettings,
+} from "../../../types";
 
 const AccountSettings = ({
   user,

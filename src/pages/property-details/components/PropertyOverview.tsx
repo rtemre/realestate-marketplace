@@ -1,6 +1,7 @@
 // src/pages/property-details/components/PropertyOverview.tsx
 import Icon from "../../../components/AppIcon";
 import Image from "../../../components/AppImage";
+import { Property } from "../../../types";
 
 const PropertyOverview = ({
   property,
@@ -9,7 +10,7 @@ const PropertyOverview = ({
   onShare,
   onContact,
 }: {
-  property?: any;
+  property?: Property;
   isSaved: boolean;
   onSave: () => void;
   onShare: () => void;
@@ -43,15 +44,16 @@ const PropertyOverview = ({
             <h1 className="text-2xl lg:text-3xl font-bold text-text-primary">
               {property?.title}
             </h1>
-            {property?.daysOnMarket <= 7 && (
-              <span className="bg-success text-white px-2 py-1 rounded-md text-xs font-medium">
-                New
-              </span>
-            )}
+            {property?.daysOnMarket !== undefined &&
+              property.daysOnMarket <= 7 && (
+                <span className="bg-success text-white px-2 py-1 rounded-md text-xs font-medium">
+                  New
+                </span>
+              )}
           </div>
 
           <p className="text-3xl lg:text-4xl font-bold text-primary mb-3">
-            {formatPrice(property?.price)}
+            {property?.price ? formatPrice(property.price) : "Price TBD"}
           </p>
 
           <div className="flex items-center space-x-2 text-text-secondary mb-4">
@@ -121,7 +123,7 @@ const PropertyOverview = ({
         <div className="text-center p-3 bg-background rounded-md">
           <Icon name="Square" size={24} className="text-primary mx-auto mb-2" />
           <p className="text-lg font-semibold text-text-primary">
-            {formatNumber(property?.sqft)}
+            {property?.sqft ? formatNumber(property.sqft) : "N/A"}
           </p>
           <p className="text-sm text-text-secondary">Sq Ft</p>
         </div>
@@ -140,15 +142,20 @@ const PropertyOverview = ({
           </div>
         )}
 
-        {property?.parkingSpaces > 0 && (
-          <div className="text-center p-3 bg-background rounded-md">
-            <Icon name="Car" size={24} className="text-primary mx-auto mb-2" />
-            <p className="text-lg font-semibold text-text-primary">
-              {property.parkingSpaces}
-            </p>
-            <p className="text-sm text-text-secondary">Parking</p>
-          </div>
-        )}
+        {property?.parkingSpaces !== undefined &&
+          property.parkingSpaces > 0 && (
+            <div className="text-center p-3 bg-background rounded-md">
+              <Icon
+                name="Car"
+                size={24}
+                className="text-primary mx-auto mb-2"
+              />
+              <p className="text-lg font-semibold text-text-primary">
+                {property.parkingSpaces}
+              </p>
+              <p className="text-sm text-text-secondary">Parking</p>
+            </div>
+          )}
 
         <div className="text-center p-3 bg-background rounded-md">
           <Icon name="Clock" size={24} className="text-primary mx-auto mb-2" />
@@ -194,8 +201,8 @@ const PropertyOverview = ({
       <div className="lg:hidden mt-6 pt-6 border-t border-border">
         <div className="flex items-center space-x-4">
           <Image
-            src={property?.agent?.avatar}
-            alt={property?.agent?.name}
+            src={property?.agent?.avatar || "/assets/images/no_image.png"}
+            alt={property?.agent?.name || "Agent"}
             className="w-12 h-12 rounded-full object-cover"
           />
           <div className="flex-1">

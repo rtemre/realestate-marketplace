@@ -1,37 +1,18 @@
 // src/pages/agent-dashboard/components/QuickListingForm.tsx
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
-
-interface Photo {
-  id: number;
-  file: File;
-  preview: string;
-}
-
-interface FormData {
-  address: string;
-  city: string;
-  state: string;
-  zipCode: string;
-  price: string;
-  propertyType: string;
-  bedrooms: string;
-  bathrooms: string;
-  squareFootage: string;
-  description: string;
-  mlsIntegration: boolean;
-}
+import { Photo, ListingFormData } from "../../../types";
 
 interface QuickListingFormProps {
   onClose?: () => void;
-  onSubmit?: (_data: FormData & { photos: File[] }) => Promise<void>;
+  onSubmit?: (_data: ListingFormData & { photos: File[] }) => Promise<void>;
 }
 
 const QuickListingForm: React.FC<QuickListingFormProps> = ({
   onClose,
   onSubmit,
 }) => {
-  const [formData, setFormData] = useState<FormData>({
+  const [formData, setFormData] = useState<ListingFormData>({
     address: "",
     city: "",
     state: "",
@@ -129,7 +110,7 @@ const QuickListingForm: React.FC<QuickListingFormProps> = ({
     try {
       const submissionData = {
         ...formData,
-        photos: photos.map((p) => p.file),
+        photos: photos.map((p) => p.file).filter(Boolean) as File[],
       };
 
       await onSubmit?.(submissionData);

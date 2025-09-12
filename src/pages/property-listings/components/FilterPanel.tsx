@@ -1,24 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Icon from "../../../components/AppIcon";
-
-interface Filters {
-  query: string;
-  location: string;
-  propertyType: string;
-  minPrice: string;
-  maxPrice: string;
-  bedrooms: string;
-  bathrooms: string;
-  minSqft: string;
-  maxSqft: string;
-  amenities: string[];
-}
-
-interface PriceRange {
-  min: string;
-  max: string;
-  label: string;
-}
+import { Filters, PriceRange } from "../../../types";
 
 const FilterPanel = ({
   isOpen,

@@ -1,23 +1,7 @@
 // src/pages/user-profile-settings/components/BusinessProfile.tsx
 import React, { useState } from "react";
 import Icon from "../../../components/AppIcon";
-
-interface BusinessData {
-  licenseNumber: string;
-  licenseState: string;
-  licenseExpiry: string;
-  brokerageName: string;
-  brokerageAddress: string;
-  brokeragePhone: string;
-  brokerageWebsite: string;
-  yearsExperience: string;
-  languages: string[];
-  certifications: string[];
-  specializations: string[];
-  serviceAreas: string[];
-  commission: string;
-  availability: string;
-}
+import { BusinessData } from "../../../types";
 
 interface BusinessProfileProps {
   user?: any;

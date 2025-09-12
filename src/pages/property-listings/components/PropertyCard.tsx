@@ -2,26 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../../../components/AppIcon";
 import Image from "../../../components/AppImage";
-
-interface Agent {
-  name?: string;
-  avatar?: string;
-  phone?: string;
-}
-
-interface Property {
-  id?: string | number;
-  title?: string;
-  address?: string;
-  price?: number;
-  bedrooms?: number;
-  bathrooms?: number;
-  sqft?: number;
-  images?: string[];
-  isSaved?: boolean;
-  daysOnMarket?: number;
-  agent?: Agent;
-}
+import { Property } from "../../../types";
 
 interface PropertyCardProps {
   property?: Property;
